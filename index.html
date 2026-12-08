@@ -3,200 +3,275 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DayIA</title>
-<meta name="description" content="DayIA — ferramentas inteligentes para o seu negócio. Apps prontos e sistemas sob medida que organizam e automatizam a sua empresa.">
-<link rel="icon" type="image/png" href="icone-dayia.png">
+<title>DayIA · Ferramentas inteligentes para o seu negócio</title>
+<meta name="description" content="DayIA — ferramentas inteligentes para o seu negócio. Apps prontos, sistemas sob medida e mentoria de IA.">
+<link rel="icon" type="image/png" href="marca-dayia.png">
+<link rel="apple-touch-icon" href="marca-dayia.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Montserrat:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=Bodoni+Moda:ital,opsz,wght@0,6..96,500;1,6..96,500&family=Jost:wght@300;400;500;600&family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@400;500;700&family=Manrope:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: faixa azul-marinho da marca no topo, vitrine de apps em grade, passos em linha, contato no fim. Tema único escuro, igual ao logo. */
+/* Visual claro e editorial: muito respiro, linhas finas, uma cor de destaque. Tudo controlado por variáveis para a escolha de paleta/letra. */
 :root{
-  --navy:#0E2238;      /* fundo exato do logo */
-  --navy-2:#13304D;    /* superfícies */
-  --navy-3:#1B3D60;    /* bordas / hover */
-  --ink:#F3F7FB;       /* texto principal */
-  --muted:#A9BBCE;     /* texto secundário */
-  --sky:#82D2FF;       /* azul-claro do "IA" */
-  --sun:#F4B400;       /* amarelo da pétala */
+  --bg:#FAF8F4; --paper:#FFFFFF; --alt:#F3EFE7; --ink:#17202B; --ink2:#3A4350; --muted:#6F6A62;
+  --line:#E7E1D6; --accent:#B8892A; --accent-soft:#F4EAD4; --on-accent:#FFFFFF; --badge:#0E2238;
+  --f-title:"Playfair Display", Georgia, serif; --f-body:"Montserrat", system-ui, sans-serif;
+  --t-weight:500; --radius:18px; --base:17px;
   --zap:#25D366;
-  --f-display:"Poppins", "Segoe UI", system-ui, sans-serif;
-  --f-body:"Nunito Sans", "Segoe UI", system-ui, sans-serif;
-  color-scheme:dark;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;font-size:var(--base)}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
-body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body{font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;margin:0;background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;font-variation-settings:"WONK" 0,"SOFT" 0;transition:background .35s,color .35s}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1120px;margin:0 auto;padding-inline:20px}
-h1,h2,h3{font-family:var(--f-display);line-height:1.15;text-wrap:balance;margin:0}
-.eyebrow{font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--sun);margin:0 0 12px}
+img{max-width:100%}
+a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:24px}
+h1,h2,h3{font-variation-settings:"WONK" 0,"SOFT" 0;font-family:var(--f-title);font-weight:var(--t-weight);line-height:1.12;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.dest{color:var(--accent);font-style:italic}
+body.uma-cor .dest{color:inherit;font-style:normal}
+body.brilho .dest{background:linear-gradient(100deg,var(--accent) 0%,var(--accent) 38%,#ECCF8A 50%,var(--accent) 62%,var(--accent) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 6s ease-in-out infinite}
+body.uma-cor.brilho .dest{background:none;color:inherit;animation:none}
+@keyframes brilho{0%{background-position:100% 0}60%,100%{background-position:0 0}}
+.kicker{display:inline-flex;align-items:center;gap:10px;font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin:0 0 18px}
+.kicker::before{content:"";width:28px;height:1px;background:var(--accent)}
 
 /* topo */
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(14,34,56,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--navy-3)}
-.bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:12px}
-.bar img{height:38px;width:auto;display:block}
-nav{display:flex;align-items:center;gap:26px;font-weight:600;font-size:15px}
-nav a{text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:10px;justify-content:center;font-family:var(--f-display);font-weight:600;font-size:15px;text-decoration:none;border-radius:999px;padding:12px 22px;border:2px solid transparent;transition:transform .15s ease, background .15s ease}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:20px;height:72px}
+.logo img{height:34px;width:auto;display:block;border-radius:9px}
+nav{display:flex;align-items:center;gap:30px;font-size:.88rem;font-weight:500}
+nav a{text-decoration:none;color:var(--ink2)}
+nav a:hover{color:var(--accent)}
+@media (max-width:860px){nav a:not(.btn){display:none}.logo img{height:30px}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font:600 .9rem var(--f-body);text-decoration:none;border-radius:999px;padding:13px 24px;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s,color .2s,border-color .2s;white-space:nowrap}
 .btn:hover{transform:translateY(-1px)}
-.btn-zap{background:var(--zap);color:#062615}
-.btn-sky{background:var(--sky);color:var(--navy)}
-.btn-line{border-color:var(--navy-3);color:var(--ink)}
-.btn-line:hover{border-color:var(--sky)}
-.btn svg{width:18px;height:18px;flex:none}
-nav .btn{color:#062615;padding:9px 18px}
-@media (max-width:820px){nav a:not(.btn){display:none}.bar img{height:32px}}
+.btn-ink{background:var(--ink);color:var(--bg)}
+.btn-ink:hover{background:var(--accent);color:var(--on-accent)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{border-color:var(--accent);color:var(--accent)}
+.btn .z{width:8px;height:8px;border-radius:50%;background:var(--zap)}
+nav .btn{padding:10px 20px}
 
 /* hero */
-.hero{padding-block:72px 56px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.hero h1{font-size:clamp(34px,5.4vw,58px);font-weight:700;letter-spacing:-.01em}
-.hero h1 span{color:var(--sky)}
-.hero p.lead{color:var(--muted);font-size:19px;max-width:34em;margin:20px 0 30px}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:64px;align-items:center;padding-block:96px 88px}
+.hero h1{font-size:clamp(2.4rem,5.6vw,4.4rem)}
+.hero .lead{font-size:1.12rem;color:var(--ink2);max-width:33em;margin:26px 0 36px}
 .ctas{display:flex;flex-wrap:wrap;gap:12px}
-.selos{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;color:var(--muted);font-size:15px;padding:0;list-style:none}
+.selos{display:flex;flex-wrap:wrap;gap:0;margin:44px 0 0;padding:0;list-style:none;font-size:.86rem;color:var(--muted)}
+.selos{gap:6px 22px}
 .selos li{display:flex;align-items:center;gap:8px}
-.selos li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun)}
-
-/* destaque: vídeo de apresentação */
-#conheca{padding-block:8px 64px}
-.conheca{display:grid;grid-template-columns:minmax(0,360px) 1fr;gap:56px;align-items:center;background:var(--navy-2);border:1px solid var(--navy-3);border-radius:28px;padding:36px}
-.conheca video{width:100%;aspect-ratio:9/16;border-radius:20px;background:#000;display:block;box-shadow:0 30px 60px -28px rgba(0,0,0,.7)}
-.conheca h2{font-size:clamp(28px,3.6vw,40px);margin:6px 0 14px}
-.conheca h2 span{color:var(--sky)}
-.conheca p{color:var(--muted);font-size:18px;margin:0 0 22px;max-width:32em}
-.conheca ul{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px}
-.conheca li{display:flex;gap:12px;align-items:flex-start;font-size:16px}
-.conheca li b{flex:none;width:28px;height:28px;border-radius:50%;background:rgba(244,180,0,.16);color:var(--sun);display:grid;place-items:center;font-size:14px}
-@media (max-width:820px){.conheca{grid-template-columns:1fr;gap:24px;padding:22px}.conheca video{max-width:340px;margin:0 auto;order:2}.conheca>div{order:1}}
-
-/* painel ilustrativo */
-.painel{background:var(--navy-2);border:1px solid var(--navy-3);border-radius:20px;padding:22px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);min-width:0}
-.painel .topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
-.painel .topo strong{font-family:var(--f-display);font-size:15px}
-.painel .topo small{color:var(--muted);font-size:13px}
-.slot{display:grid;grid-template-columns:58px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--navy-3);font-size:15px}
-.slot b{font-family:var(--f-display);font-variant-numeric:tabular-nums;font-weight:600}
-.slot span small{display:block;color:var(--muted);font-size:13px}
-.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(130,210,255,.14);color:var(--sky)}
-.pill.ok{background:rgba(37,211,102,.14);color:#6EE7A2}
-.sobra{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--navy);display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.sobra small{color:var(--muted);font-size:13px}
-.sobra b{font-family:var(--f-display);font-size:22px;color:var(--sun);font-variant-numeric:tabular-nums}
-.exemplo{display:block;margin-top:10px;color:var(--muted);font-size:12px;text-align:right}
-.linha{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--navy-3);text-decoration:none}
-.linha .ico{width:44px;height:44px;border-radius:12px;background:var(--navy);display:grid;place-items:center}
-.linha .ico svg{width:22px;height:22px}
-.linha b{font-family:var(--f-display);font-weight:600;font-size:16px;display:block}
-.linha small{color:var(--muted);font-size:14px}
-.linha:hover b{color:var(--sky)}
-.medida-l .ico{background:var(--navy-3)}
-@media (max-width:900px){.hero{grid-template-columns:1fr;padding-block:48px 40px}}
+.selos li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+.vitrine{background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);padding:30px;box-shadow:0 40px 80px -50px rgba(23,32,43,.35)}
+.vitrine .t{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+.vitrine .t b{font-family:var(--f-title);font-weight:var(--t-weight);font-size:1.25rem}
+.vitrine .t small{color:var(--muted);font-size:.8rem;letter-spacing:.08em;text-transform:uppercase}
+.vitrine a{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:15px 0;border-top:1px solid var(--line);text-decoration:none}
+.vitrine a span b{display:block;font-weight:600;font-size:.98rem}
+.vitrine a span small{color:var(--muted);font-size:.84rem}
+.vitrine a i{font-style:normal;color:var(--muted);transition:transform .2s,color .2s}
+.vitrine a:hover i{transform:translateX(4px);color:var(--accent)}
+@media (max-width:920px){.hero{grid-template-columns:1fr;gap:44px;padding-block:56px 56px}}
 
 /* seções */
-section{padding-block:72px}
-.sec-head{max-width:640px;margin-bottom:36px}
-.sec-head h2{font-size:clamp(28px,3.6vw,40px);font-weight:700}
-.sec-head p{color:var(--muted);margin:14px 0 0}
-.alt{background:var(--navy-2);border-block:1px solid var(--navy-3)}
+section{padding-block:104px}
+.alt{background:var(--alt)}
+.cab{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:56px}
+.cab h2{font-size:clamp(2rem,3.8vw,3rem)}
+.cab p{color:var(--ink2);margin:0;max-width:34em}
+@media (max-width:820px){.cab{grid-template-columns:1fr;gap:18px;margin-bottom:40px}section{padding-block:72px}}
+
+/* vídeo 1 minuto */
+.minuto{display:grid;grid-template-columns:300px 1fr;gap:72px;align-items:center}
+.tela{position:relative;border-radius:28px;overflow:hidden;background:var(--ink);aspect-ratio:9/16;box-shadow:0 40px 80px -40px rgba(23,32,43,.45);border:6px solid var(--paper);cursor:pointer}
+.tela img{width:100%;height:100%;object-fit:cover;display:block}
+.play{position:absolute;inset:auto auto 18px 18px;display:inline-flex;align-items:center;gap:10px;background:var(--paper);color:var(--ink);border:0;border-radius:999px;padding:10px 18px 10px 12px;font:600 .85rem var(--f-body);cursor:pointer;box-shadow:0 10px 24px -10px rgba(0,0,0,.4)}
+.play::before{content:"";width:26px;height:26px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/16px no-repeat}
+.minuto h2{font-size:clamp(2rem,3.8vw,3rem);margin-bottom:22px}
+.minuto ol{list-style:none;padding:0;margin:30px 0 36px;counter-reset:m}
+.minuto li{counter-increment:m;display:grid;grid-template-columns:54px 1fr;padding:16px 0;border-top:1px solid var(--line)}
+.minuto li::before{content:"0" counter(m);font-family:var(--f-title);color:var(--accent);font-size:1.1rem}
+.minuto li b{font-weight:600}
+@media (max-width:820px){.minuto{grid-template-columns:1fr;gap:40px}.tela{max-width:280px;margin:0 auto}}
 
 /* apps */
-.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media (max-width:1060px){.apps{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:700px){.apps{grid-template-columns:1fr}}
-.app{background:var(--navy-2);border:1px solid var(--navy-3);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;min-width:0;scroll-margin-top:90px;transition:border-color .15s ease}
-.app:hover{border-color:var(--sky)}
-.app:target{border-color:var(--sun);box-shadow:0 0 0 3px rgba(244,180,0,.25)}
-.app-medida{background:transparent;border-style:dashed}
-.midia{background:#081626}
-.midia video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#081626;max-width:100%}
-.chips{display:flex;flex-wrap:wrap;gap:8px;padding:10px 14px}
-.chips button{font:600 13px var(--f-body);color:var(--muted);background:transparent;border:1px solid var(--navy-3);border-radius:999px;padding:6px 12px;cursor:pointer}
-.chips button[aria-pressed="true"]{background:var(--sky);border-color:var(--sky);color:var(--navy)}
-.esc{display:flex;flex-direction:column;gap:6px;padding:10px 14px;font-size:13px;color:var(--muted);font-weight:600}
-.esc select{font:600 15px var(--f-body);color:var(--ink);background:var(--navy-2);border:1px solid var(--navy-3);border-radius:10px;padding:9px 10px}
-.corpo{padding:22px 24px 24px;display:flex;flex-direction:column;gap:14px;flex:1}
-.app .nome{display:flex;align-items:center;gap:14px}
-.app .ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--navy)}
-.app .ico svg{width:24px;height:24px}
-.app h3{font-size:21px;font-weight:600}
-.app h3 em{font-style:normal;font-weight:500;color:var(--muted);font-size:14px;display:block;font-family:var(--f-body)}
-.app p{margin:0;color:var(--muted);font-size:16px}
-.preco{margin-top:auto;padding-top:14px;border-top:1px dashed var(--navy-3)}
-.preco .t{display:block;font-size:13px;color:var(--sun);font-weight:700}
-.preco .v{font-family:var(--f-display);font-size:23px;font-weight:700;font-variant-numeric:tabular-nums}
-.preco .v small{font-size:14px;font-weight:500;color:var(--muted)}
-.acoes{display:flex;flex-wrap:wrap;gap:10px}
-.acoes .btn{padding:10px 18px;font-size:14px;flex:1 1 auto}
-.extras{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;font-weight:700}
-.extras a{color:var(--sky);text-decoration:none}
-.extras a:hover{text-decoration:underline}
+.apps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+@media (max-width:1040px){.apps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:660px){.apps{grid-template-columns:1fr}}
+.app{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;scroll-margin-top:96px;transition:box-shadow .25s,transform .25s}
+.app:hover{box-shadow:0 30px 60px -40px rgba(23,32,43,.4);transform:translateY(-3px)}
+.capa{position:relative;aspect-ratio:16/10;background:var(--alt);display:grid;place-items:center;overflow:hidden;cursor:pointer;border:0;padding:0;width:100%}
+.capa img{width:100%;height:100%;object-fit:contain;display:block}
+.capa .play{inset:auto auto 14px 14px}
+.corpo{padding:26px 26px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+.corpo small.cat{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.corpo h3{font-size:1.5rem}
+.corpo p{margin:0;color:var(--ink2);font-size:.94rem}
+.preco{margin-top:auto;padding-top:18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.preco b{font-family:var(--f-title);font-weight:var(--t-weight);font-size:1.45rem;font-variant-numeric:tabular-nums}
+.preco b small{font-family:var(--f-body);font-size:.8rem;color:var(--muted);font-weight:500}
+.preco span{font-size:.8rem;color:var(--muted)}
+.acoes{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.acoes .btn{padding:11px 18px;font-size:.84rem;flex:1 1 auto}
+.mais{font-size:.84rem;font-weight:600;color:var(--accent);text-decoration:none}
+.mais:hover{text-decoration:underline}
+.app-medida{background:transparent;border-style:dashed;justify-content:center}
+
+/* mentoria */
+.mentoria{display:grid;grid-template-columns:1.1fr .9fr;gap:64px;align-items:center;background:linear-gradient(135deg,color-mix(in srgb,var(--accent) 12%,var(--paper)),var(--paper) 70%);color:var(--ink);border:1px solid color-mix(in srgb,var(--accent) 35%,var(--line));border-radius:calc(var(--radius) + 10px);padding:64px}
+.mentoria h2{font-size:clamp(2rem,3.8vw,3rem)}
+.mentoria p{color:var(--ink2);margin:22px 0 32px;max-width:32em}
+.mentoria ul{list-style:none;padding:0;margin:0;display:grid;gap:0}
+.mentoria li{padding:16px 0;border-top:1px solid color-mix(in srgb,var(--accent) 30%,var(--line));display:flex;gap:14px;color:var(--ink2)}
+.mentoria li::before{content:"✦";color:var(--accent)}
+@media (max-width:860px){.mentoria{grid-template-columns:1fr;padding:40px 28px;gap:36px}}
 
 /* portfólio */
-.pf-grade{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.pf{background:var(--navy-2);border:1px solid var(--navy-3);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
-.pf video{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:#081626;max-width:100%}
-.pf-txt{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
-.pf h3{font-size:17px;font-weight:600}
-.tag{align-self:flex-start;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sun)}
-.pf p{margin:0;color:var(--muted);font-size:15px}
-.pf-link{margin-top:auto;padding-top:8px;color:var(--sky);font-weight:700;font-size:14px;text-decoration:none}
-.pf-link:hover{text-decoration:underline}
-@media (max-width:1000px){.pf-grade{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:640px){.pf-grade{grid-template-columns:1fr}}
+.filtros{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px}
+.filtros button{font:500 .84rem var(--f-body);color:var(--ink2);background:transparent;border:1px solid var(--line);border-radius:999px;padding:8px 16px;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pf-grade{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+@media (max-width:1040px){.pf-grade{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:760px){.pf-grade{grid-template-columns:repeat(2,1fr);gap:16px}}
+@media (max-width:460px){.pf-grade{grid-template-columns:1fr}}
+.pf{display:flex;flex-direction:column;gap:12px}
+.pf[hidden]{display:none}
+.pf .capa{border-radius:calc(var(--radius) - 4px);aspect-ratio:4/3}
+.pf .capa img{object-fit:cover}
+.pf small{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.pf h3{font-size:1.12rem}
+.pf p{margin:0;color:var(--muted);font-size:.86rem}
+.pf a{font-size:.84rem;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--accent);align-self:flex-start}
 
-/* passos */
-.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:p;padding:0;margin:0;list-style:none}
-.passos li{counter-increment:p;min-width:0}
-.passos li::before{content:counter(p);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--sky);color:var(--navy);font-family:var(--f-display);font-weight:700;font-size:18px;margin-bottom:16px}
-.passos h3{font-size:20px;font-weight:600;margin-bottom:8px}
-.passos p{margin:0;color:var(--muted)}
-@media (max-width:760px){.passos{grid-template-columns:1fr}}
+
+.ver,.ver-min{display:inline-flex;align-items:center;gap:8px;background:none;border:0;padding:0;font:600 .84rem var(--f-body);color:var(--ink2);cursor:pointer;align-self:flex-start}
+.ver::before{content:"";width:22px;height:22px;border-radius:50%;border:1px solid var(--accent);background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.5 7.5l7 4.5-7 4.5z' fill='%23B8892A'/%3E%3C/svg%3E") center/14px no-repeat}
+.ver:hover,.ver-min:hover{color:var(--accent)}
+.ver-min{margin-top:26px;font-size:.9rem}
+.ver-min .ic{width:30px;height:30px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='white'/%3E%3C/svg%3E") center/16px no-repeat}
+.apps{grid-template-columns:repeat(2,1fr)!important}
+@media (max-width:700px){.apps{grid-template-columns:1fr!important}}
+.app .corpo{padding:34px 34px 30px}
+.outras{margin:36px 0 0;text-align:center;color:var(--muted);font-size:.9rem}
+.outras a{color:var(--ink2);text-decoration:none;border-bottom:1px solid var(--line)}
+.outras a:hover{color:var(--accent);border-color:var(--accent)}
+.pf-grade{grid-template-columns:repeat(3,1fr)!important;gap:0 40px!important}
+@media (max-width:860px){.pf-grade{grid-template-columns:repeat(2,1fr)!important}}
+@media (max-width:520px){.pf-grade{grid-template-columns:1fr!important}}
+.pf{padding:28px 0;border-top:1px solid var(--line);gap:8px}
+.pf .ver{margin-top:4px}
+/* dashboards */
+.dash{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
+.dash h2{font-size:clamp(2rem,3.8vw,3rem)}
+.dash .txt{color:var(--ink2);margin:22px 0 26px;max-width:32em}
+.dash .lista{list-style:none;padding:0;margin:0 0 34px}
+.dash .lista li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink2)}
+.dash .lista li::before{content:"✦";color:var(--accent)}
+.painel-d{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);padding:28px;box-shadow:0 40px 80px -50px rgba(23,32,43,.35)}
+.pd-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:20px}
+.pd-top b{font-family:var(--f-title);font-weight:var(--t-weight);font-size:1.2rem}
+.pd-top span{font-size:.76rem;color:var(--muted)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.kpis div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
+.kpis small{display:block;font-size:.72rem;color:var(--muted)}
+.kpis b{display:block;font-family:var(--f-title);font-weight:var(--t-weight);font-size:clamp(1.05rem,1.6vw,1.3rem);margin:4px 0 2px;white-space:nowrap}
+.kpis em{font-style:normal;font-size:.72rem;color:#3F7D55;font-weight:600}
+.kpis i{display:block;height:6px;border-radius:9px;background:var(--line);margin-top:8px;position:relative;overflow:hidden}
+.kpis i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--accent);border-radius:9px}
+.barras{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;height:170px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.barras div{position:relative;height:var(--h);background:color-mix(in srgb,var(--accent) 22%,var(--paper));border-radius:8px 8px 3px 3px}
+.barras div.on{background:var(--accent)}
+.barras span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:.72rem;color:var(--muted)}
+.painel-d figcaption{margin-top:14px;font-size:.72rem;color:var(--muted);text-align:right}
+@media (max-width:900px){.dash{grid-template-columns:1fr;gap:44px}}
+@media (max-width:480px){.kpis{grid-template-columns:1fr 1fr}.kpis div:last-child{grid-column:1/-1}.painel-d{padding:20px}}
+
+/* como funciona */
+.passos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;list-style:none;padding:0;margin:0;counter-reset:p;border-top:1px solid var(--line)}
+.passos li{counter-increment:p;padding:36px 32px 0 0}
+.passos li+li{padding-left:32px;border-left:1px solid var(--line)}
+.passos li::before{content:"0" counter(p);display:block;font-family:var(--f-title);font-size:3rem;color:var(--accent);line-height:1;margin-bottom:20px}
+.passos h3{font-size:1.35rem;margin-bottom:10px}
+.passos p{margin:0;color:var(--ink2)}
+@media (max-width:760px){.passos{grid-template-columns:1fr}.passos li,.passos li+li{padding:28px 0;border-left:0;border-bottom:1px solid var(--line)}}
 
 /* sob medida */
-.areas{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.areas li{background:var(--navy);border:1px solid var(--navy-3);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px;min-width:0}
-.areas b{font-family:var(--f-display);font-weight:600;font-size:16px;color:var(--ink)}
-.areas span{color:var(--muted);font-size:15px}
-.caixa-medida{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 24px;border:1px dashed var(--sun);border-radius:18px;padding:22px 24px}
-.caixa-medida b{font-family:var(--f-display);font-size:19px}
-.caixa-medida p{margin:4px 0 0;color:var(--muted);max-width:40em}
-@media (max-width:1000px){.areas{grid-template-columns:repeat(2,1fr)}}
+.areas{list-style:none;margin:0 0 48px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line)}
+.areas li{padding:26px 28px 26px 0;border-bottom:1px solid var(--line)}
+.areas b{display:block;font-family:var(--f-title);font-weight:var(--t-weight);font-size:1.15rem;margin-bottom:6px}
+.areas span{color:var(--muted);font-size:.9rem}
+@media (max-width:900px){.areas{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:560px){.areas{grid-template-columns:1fr}}
+.convite{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px 32px;padding:36px 40px;border-radius:var(--radius);background:var(--paper);border:1px solid var(--line)}
+.convite b{font-family:var(--f-title);font-weight:var(--t-weight);font-size:1.6rem}
+.convite p{margin:6px 0 0;color:var(--ink2)}
 
 /* contato */
-.contato{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
-@media (max-width:1000px){.contato{grid-template-columns:repeat(2,1fr)}}
-.canal{border:1px solid var(--navy-3);border-radius:18px;padding:24px;display:flex;flex-direction:column;gap:6px;text-decoration:none;min-width:0}
-.canal:hover{border-color:var(--sky)}
-.canal small{color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.1em;font-weight:700}
-.canal b{font-family:var(--f-display);font-size:19px;font-weight:600;word-break:break-word}
-.canal span{color:var(--muted);font-size:15px}
-@media (max-width:760px){.contato{grid-template-columns:1fr}}
+.canais{border-top:1px solid var(--line)}
+.canal{display:grid;grid-template-columns:180px 1fr auto;gap:24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.canal small{font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.canal b{font-family:var(--f-title);font-weight:var(--t-weight);font-size:1.45rem}
+.canal i{font-style:normal;color:var(--muted);transition:transform .2s,color .2s}
+.canal:hover i{transform:translateX(6px);color:var(--accent)}
+.canal:hover b{color:var(--accent)}
+@media (max-width:640px){.canal{grid-template-columns:1fr auto;gap:4px 16px}.canal small{grid-column:1/-1}}
 
-footer{border-top:1px solid var(--navy-3);padding-block:32px;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
-footer img{height:28px;width:auto;display:block}
+footer{border-top:1px solid var(--line);padding-block:36px;color:var(--muted);font-size:.84rem}
+footer .wrap{display:flex;flex-wrap:wrap;gap:14px 28px;align-items:center;justify-content:space-between}
+footer img{height:28px;border-radius:7px;display:block}
 
-/* abertura: igual à dos apps DayIA (logo no quadro branco cresce, gira, depois "by DayIA") */
-#intro{position:fixed;inset:0;z-index:100;background:var(--navy);display:flex;align-items:center;justify-content:center;transition:opacity .5s ease}
+/* janela de vídeo */
+dialog{border:0;padding:0;background:transparent;max-width:min(92vw,960px);width:100%}
+dialog::backdrop{background:rgba(15,18,22,.72);backdrop-filter:blur(4px)}
+.jan{background:var(--paper);border-radius:var(--radius);overflow:hidden}
+.jan video{display:block;width:100%;max-height:72vh;background:#000}
+.jan .rod{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:14px 18px}
+.jan .rod b{font-family:var(--f-title);font-weight:var(--t-weight);font-size:1.1rem;color:var(--ink)}
+.jan .ops{display:flex;flex-wrap:wrap;gap:6px}
+.jan .ops button{font:500 .8rem var(--f-body);border:1px solid var(--line);background:transparent;color:var(--ink2);border-radius:999px;padding:6px 12px;cursor:pointer}
+.jan .ops button[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.jan select{font:500 .85rem var(--f-body);padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.fechar{position:absolute;top:-46px;right:0;background:var(--paper);color:var(--ink);border:0;width:38px;height:38px;border-radius:50%;font-size:20px;cursor:pointer}
+dialog{position:fixed;overflow:visible}
+
+/* abertura: o logo aparece suave, sem girar */
+#intro{position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;transition:opacity .6s}
 #intro.fim{opacity:0;pointer-events:none}
-#intro .quadro{width:76px;height:76px;background:#fff;border-radius:16px;padding:7px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:cresce 1.4s cubic-bezier(.2,.8,.2,1) forwards}
-#intro .quadro img{width:100%;height:100%;display:block;border-radius:10px}
-#intro .by{position:absolute;display:flex;align-items:center;gap:10px;font-size:22px;color:#CFE2F2;opacity:0;transition:opacity .45s ease}
-#intro .by img{height:40px;width:auto;display:block}
-#intro.passo2 .quadro{opacity:0;transition:opacity .3s}
-#intro.passo2 .by{opacity:1}
-@keyframes cresce{0%{transform:scale(.6) rotate(0);opacity:0}20%{opacity:1}55%{transform:scale(1.6) rotate(0)}100%{transform:scale(1.6) rotate(360deg)}}
-@media (prefers-reduced-motion: reduce){#intro{display:none}}
+#intro{animation:somir .6s ease 2.6s forwards}
+@keyframes somir{to{opacity:0;visibility:hidden;pointer-events:none}}
+#intro .by{opacity:0;transform:scale(.94);animation:surge 1.1s cubic-bezier(.2,.8,.2,1) .15s forwards}
+#intro .by .marca{font-size:clamp(52px,11vw,104px)}#intro .by .marca img{height:52px}
+@keyframes surge{to{opacity:1;transform:none}}
 
-/* botão flutuante */
-.zap-fixo{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:20;width:58px;height:58px;border-radius:50%;background:var(--zap);display:grid;place-items:center;box-shadow:0 10px 24px rgba(0,0,0,.4)}
-.zap-fixo svg{width:30px;height:30px}
-.planos-extra{margin:-4px 0 0;font-size:13.5px;line-height:1.5;opacity:.85}
+.zap-fixo{position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));z-index:30;width:56px;height:56px;border-radius:50%;background:var(--zap);display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.35)}
+.zap-fixo svg{width:28px;height:28px}
+
+
+
+/* o nome DayIA sempre como no logo: "Day" na cor do texto, "IA" dourado */
+.nome{white-space:nowrap;font-weight:600}
+.btn .nome{font-weight:inherit}
+.nome em{font-style:normal;color:var(--accent)}
+body.brilho .nome em{background:linear-gradient(100deg,var(--accent) 0%,var(--accent) 38%,#ECCF8A 50%,var(--accent) 62%,var(--accent) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 6s ease-in-out infinite}
+.btn-ink:hover .nome em,.dest .nome em{color:inherit;background:none;-webkit-text-fill-color:currentColor;animation:none}
+.btn-ink .nome em{color:var(--accent)}
+/* logo */
+.marca{display:inline-flex;align-items:center;gap:.42em;font-family:var(--f-title);font-weight:var(--t-weight);font-size:27px;line-height:1;color:var(--ink);letter-spacing:-.01em;white-space:nowrap}
+.marca img{height:34px;width:auto;border-radius:9px;display:block}
+.marca svg{width:1.3em;height:1.3em;flex:none;display:block}
+.marca.mono svg{width:1.6em;height:1.6em}
+.marca em{font-style:normal;color:var(--accent)}
+.marca .ponto{color:var(--accent)}
+body.brilho .marca em.ia{background:linear-gradient(100deg,var(--accent) 0%,var(--accent) 38%,#ECCF8A 50%,var(--accent) 62%,var(--accent) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:brilho 6s ease-in-out infinite}
+.marca.so-nome{letter-spacing:.14em;text-transform:uppercase;font-size:21px}
+.marca.pe{font-size:22px}.marca.pe img{height:28px}
+
+.logos{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.logos button{display:flex;align-items:center;justify-content:center;min-height:64px;border:1.5px solid #ece7de;border-radius:12px;cursor:pointer;padding:8px;background:var(--bg)}
+.logos button[aria-pressed="true"]{border-color:#17202B;box-shadow:0 0 0 2px #17202B inset}
+.logos .marca{font-size:23px}.logos .marca img{height:30px}.logos .marca.so-nome{font-size:17px}
+.logos small{display:block}
 </style>
 
 <!-- Google Analytics (contador de visitas da DayIA) -->
@@ -206,35 +281,30 @@ window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);
 gtag('js',new Date());gtag('config','G-BEQM24C7RD');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.href,t=(a.textContent||'').trim().slice(0,60);
 if(h.indexOf('wa.me')>-1||h.indexOf('whatsapp.com')>-1)gtag('event','clique_whatsapp',{pagina:location.pathname,texto:t});
-else if(h.indexOf('github.io')>-1)gtag('event','clique_ferramenta',{pagina:location.pathname,texto:t,destino:h});},true);
+else if(h.indexOf('github.io')>-1||h.indexOf('app.dayia.com.br')>-1)gtag('event','clique_ferramenta',{pagina:location.pathname,texto:t,destino:h});},true);
 </script>
-<style id="marca-nova">#intro{background:#FAF8F4!important}#intro .by{color:#6F6A62!important}@keyframes cresce{0%{transform:scale(.6);opacity:0}20%{opacity:1}100%{transform:scale(1.6);opacity:1}}</style>
 </head>
-<body>
+<body class="brilho">
 <div id="intro" aria-hidden="true">
-  <div class="quadro"><img src="data:image/png;base64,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" alt=""></div>
-  <div class="by">by <img src="data:image/png;base64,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" alt=""></div>
+  <div class="by"><span class="marca mono"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset=".38" style="stop-color:var(--accent)"/><stop offset=".5" stop-color="#ECCF8A"/><stop offset=".62" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent)"/><animateTransform attributeName="gradientTransform" type="translate" values="-1.2 0;1.2 0;1.2 0" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#gd1)" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#gd1)" stroke-width=".8" opacity=".6"/><text x="50" y="71" text-anchor="middle" font-size="60" fill="url(#gd1)" style="font-family:var(--f-title);font-weight:var(--t-weight)">D</text></svg><span>Day<em class="ia">IA</em></span></span></div>
 </div>
 <script>
-(function(){
-  var intro=document.getElementById("intro");
-  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches){intro.classList.add("fim");return;}
-  setTimeout(function(){intro.classList.add("passo2");},1500);
-  setTimeout(function(){intro.classList.add("fim");},2700);
-  setTimeout(function(){if(intro.parentNode)intro.parentNode.removeChild(intro);},3400);
-})();
+(function(){var i=document.getElementById("intro"),vista=false;
+ try{vista=!!sessionStorage.getItem("dayia-intro");sessionStorage.setItem("dayia-intro","1");}catch(e){}
+ if(vista||matchMedia("(prefers-reduced-motion: reduce)").matches){i.remove();return;}
+ setTimeout(function(){i.classList.add("fim")},1900);setTimeout(function(){i.remove()},2600);})();
 </script>
 
 <header>
   <div class="wrap bar">
-    <a href="#inicio" aria-label="DayIA, início"><img src="logo-dayia.png" alt="DayIA" width="795" height="223"></a>
+    <a class="logo" href="#inicio" aria-label="DayIA, início"><span class="marca mono"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset=".38" style="stop-color:var(--accent)"/><stop offset=".5" stop-color="#ECCF8A"/><stop offset=".62" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent)"/><animateTransform attributeName="gradientTransform" type="translate" values="-1.2 0;1.2 0;1.2 0" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#gd1)" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#gd1)" stroke-width=".8" opacity=".6"/><text x="50" y="71" text-anchor="middle" font-size="60" fill="url(#gd1)" style="font-family:var(--f-title);font-weight:var(--t-weight)">D</text></svg><span>Day<em class="ia">IA</em></span></span></a>
     <nav aria-label="Menu principal">
-      <a href="#apps">Apps</a>
-      <a href="#portfolio">Portfólio</a>
-      <a href="#como-funciona">Como funciona</a>
+      <a href="#apps">Soluções</a>
+      <a href="#mentoria">Mentoria</a>
+      <a href="#dashboards">Dashboards</a>
       <a href="#sob-medida">Sob medida</a>
       <a href="#contato">Contato</a>
-      <a class="btn btn-zap" href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20as%20ferramentas%20da%20DayIA%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%20com%20um%20or%C3%A7amento%2C%20por%20favor%3F" target="_blank" rel="noopener">WhatsApp</a>
+      <a class="btn btn-ink" data-zap href="#">WhatsApp</a>
     </nav>
   </div>
 </header>
@@ -242,263 +312,166 @@ else if(h.indexOf('github.io')>-1)gtag('event','clique_ferramenta',{pagina:locat
 <main id="inicio">
   <div class="wrap hero">
     <div>
-      <p class="eyebrow">Ferramentas inteligentes para o seu negócio</p>
-      <h1>Tecnologia que trabalha <span>pela sua empresa</span>.</h1>
-      <p class="lead">A DayIA cria aplicativos e sistemas que organizam, automatizam e ajudam a sua empresa a crescer. Comece com um app pronto ou peça uma solução sob medida para a sua operação, no celular ou no computador.</p>
+      <p class="kicker">Ferramentas inteligentes para o seu negócio</p>
+      <h1>Tecnologia que trabalha <span class="dest">pela sua empresa.</span></h1>
+      <p class="lead">A DayIA cria aplicativos e sistemas com inteligência artificial que organizam, automatizam e ajudam a sua empresa a crescer. Comece com um app pronto ou peça uma solução sob medida.</p>
       <div class="ctas">
-        <a class="btn btn-sky" href="#apps">Conhecer os apps</a>
-        <a class="btn btn-line" href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20as%20ferramentas%20da%20DayIA%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%20com%20um%20or%C3%A7amento%2C%20por%20favor%3F" target="_blank" rel="noopener">Falar no WhatsApp</a>
+        <a class="btn btn-ink" href="#apps">Conhecer as soluções</a>
+        <a class="btn btn-line" data-zap href="#">Falar com a DayIA</a>
       </div>
-      <ul class="selos">
-        <li>Teste grátis antes de pagar</li>
-        <li>Tudo pelo painel do app</li>
-        <li>Suporte direto no WhatsApp</li>
-      </ul>
+      <ul class="selos"><li>Teste grátis antes de pagar</li><li>Tudo pelo painel do app</li><li>Suporte direto no WhatsApp</li></ul>
     </div>
-
-    <div class="painel" aria-label="Apps da DayIA">
-      <div class="topo"><strong>Apps DayIA</strong><small>Prontos para usar</small></div>
-      <a class="linha" href="#agenda-facil"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#82D2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></span><span><b>Agenda Fácil</b><small>Agendamento online</small></span></a>
-      <a class="linha" href="#quanto-sobra"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F4B400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2"/></svg></span><span><b>Quanto Sobra</b><small>Preço e lucro de verdade</small></span></a>
-      <a class="linha" href="#atende-facil"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#82D2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2" y="13" width="5" height="7" rx="2"/><rect x="17" y="13" width="5" height="7" rx="2"/></svg></span><span><b>Atende Fácil</b><small>Chamados e suporte</small></span></a>
-      <a class="linha" href="#divulga-facil"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F4B400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></span><span><b>Divulga Fácil</b><small>Posts e redes sociais</small></span></a>
-      <a class="linha" href="#evolui"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F4B400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16l4-5 3 3 5-7"/></svg></span><span><b>Evolui</b><small>Registro diário em 30 dias</small></span></a>
-      <a class="linha" href="#premiacao"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#82D2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></svg></span><span><b>Premiação de Vendas</b><small>Cálculo da premiação da equipe</small></span></a>
-      <a class="linha medida-l" href="#sob-medida"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F3F7FB" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span><span><b>Sob medida</b><small>IA e automação para qualquer área</small></span></a>
+    <div class="vitrine" aria-label="Soluções da DayIA">
+      <div class="t"><b>Soluções DayIA</b><small>Prontas para usar</small></div>
+      <a href="#agenda-facil"><span><b>Agenda Fácil</b><small>Agendamento online</small></span><i>→</i></a>
+      <a href="#divulga-facil"><span><b>Divulga Fácil</b><small>Sua empresa nas redes todo dia</small></span><i>→</i></a>
+      <a href="#atende-facil"><span><b>Atende Fácil</b><small>Chamados e suporte</small></span><i>→</i></a>
+      <a href="#catalogo"><span><b>Catálogo digital</b><small>Pedidos organizados no WhatsApp</small></span><i>→</i></a>
+      <a href="#dashboards"><span><b>Dashboards</b><small>Os números da empresa num painel só</small></span><i>→</i></a>
+      <a href="#sob-medida"><span><b>Tráfego pago</b><small>Anúncios que trazem clientes</small></span><i>→</i></a>
+      <a href="#mentoria"><span><b>Mentoria de IA</b><small>Aprenda a criar os seus apps</small></span><i>→</i></a>
+      <a href="#sob-medida"><span><b>Sob medida</b><small>IA e automação para qualquer área</small></span><i>→</i></a>
     </div>
   </div>
 
-  <section id="conheca">
+  <section id="apps">
     <div class="wrap">
-      <div class="conheca">
-        <video poster="capas/site-dayia.jpg" controls playsinline preload="none" src="painel/videos/site-dayia.mp4"></video>
-        <div>
-          <p class="eyebrow">Conheça a DayIA em 1 minuto</p>
-          <h2>Este site foi criado com <span>inteligência artificial</span></h2>
-          <p>Aperte o play e veja, em menos de um minuto, tudo o que a DayIA faz e como cada ferramenta funciona.</p>
-          <ul>
-            <li><b>1</b><span><strong>Apps prontos</strong> para usar hoje, com teste grátis</span></li>
-            <li><b>2</b><span><strong>Demonstrações</strong> para testar na hora, sem cadastro</span></li>
-            <li><b>3</b><span><strong>Soluções sob medida</strong> com IA e automação, para qualquer área</span></li>
-          </ul>
-          <div class="ctas"><a class="btn btn-sky" href="#apps">Ver as ferramentas</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="apps" class="alt">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Apps</p>
-        <h2>Veja, teste e comece a usar</h2>
-        <p>Assista aos vídeos, abra as demonstrações e teste à vontade. Tudo está liberado aqui, sem precisar pedir nada. Os dados das demonstrações são de exemplo.</p>
+      <div class="cab">
+        <div><p class="kicker">Soluções</p><h2>Veja, teste e <span class="dest">comece a usar.</span></h2></div>
+        <p>Abra as demonstrações e teste à vontade, sem precisar pedir nada. Os dados das demonstrações são de exemplo.</p>
       </div>
       <div class="apps">
         <article class="app" id="agenda-facil">
-          <div class="midia"><video poster="capas/agenda-facil.jpg" id="v-agenda-facil" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/agenda-facil.mp4"></video><div class="chips" role="group" aria-label="Escolha o vídeo"><button type="button" data-video="v-agenda-facil" data-src="https://dailva123.github.io/dayia/videos/agenda-facil.mp4" aria-pressed="true">Apresentação</button><button type="button" data-video="v-agenda-facil" data-src="https://dailva123.github.io/dayia/videos/agenda-facil-painel.mp4" aria-pressed="false">O painel por dentro</button><button type="button" data-video="v-agenda-facil" data-src="https://dailva123.github.io/dayia/videos/agenda-facil-tutorial-2026.mp4" aria-pressed="false">Tutorial: como usar</button></div></div>
+          
           <div class="corpo">
-            <div class="nome">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#82D2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 15l2.5 2.5L16 13"/></svg></div>
-              <h3>Agenda Fácil<em>Agendamento online</em></h3>
-            </div>
-            <p>O cliente agenda sozinho pelo celular, escolhendo o serviço, o profissional e o horário livre. O agendamento aparece na hora no painel, com lembrete pelo WhatsApp, controle de faltas, lista de clientes e resultados do mês.</p>
-            <div class="preco"><span class="t">1º mês grátis · preço de lançamento</span><span class="v">R$ 19,90<small>/mês</small></span><span class="t" style="color:#A9BBCE;font-weight:600">Com o Divulga Fácil junto: R$ 29,80/mês</span></div>
-            <div class="acoes"><a class="btn btn-sky" href="https://dailva123.github.io/dayia/agenda/app/" target="_blank" rel="noopener">Criar minha agenda grátis</a><a class="btn btn-line" href="https://dailva123.github.io/dayia/agenda/" target="_blank" rel="noopener">Ver a demonstração</a></div>
-            <div class="extras"><a href="https://dailva123.github.io/dayia/agenda/guia/" target="_blank" rel="noopener">Guia: como usar →</a><a href="https://dailva123.github.io/dayia/agenda/conheca/" target="_blank" rel="noopener">Como funciona →</a><a href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20as%20ferramentas%20da%20DayIA%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%20com%20um%20or%C3%A7amento%2C%20por%20favor%3F" target="_blank" rel="noopener">Contratar pelo WhatsApp →</a></div>
-          </div>
-        </article>
-        <article class="app" id="quanto-sobra">
-          <div class="midia"><video poster="capas/00-quanto-sobra-geral.jpg" id="v-quanto-sobra" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/00-quanto-sobra-geral.mp4"></video><label class="esc" for="s-quanto-sobra">Vídeo do seu tipo de negócio<select id="s-quanto-sobra" data-video="v-quanto-sobra"><option value="https://dailva123.github.io/dayia/videos/00-quanto-sobra-geral.mp4">Visão geral</option><option value="https://dailva123.github.io/dayia/videos/01-bar.mp4">Bar e restaurante</option><option value="https://dailva123.github.io/dayia/videos/02-pecas.mp4">Peças</option><option value="https://dailva123.github.io/dayia/videos/03-roupas.mp4">Roupas</option><option value="https://dailva123.github.io/dayia/videos/04-mercado.mp4">Mercado</option><option value="https://dailva123.github.io/dayia/videos/05-construcao.mp4">Construção</option><option value="https://dailva123.github.io/dayia/videos/06-autopecas.mp4">Autopeças</option><option value="https://dailva123.github.io/dayia/videos/07-pet.mp4">Pet shop</option><option value="https://dailva123.github.io/dayia/videos/08-eletronicos.mp4">Eletrônicos</option><option value="https://dailva123.github.io/dayia/videos/09-confeitaria.mp4">Confeitaria</option><option value="https://dailva123.github.io/dayia/videos/10-salao.mp4">Salão</option><option value="https://dailva123.github.io/dayia/videos/11-oficina.mp4">Oficina</option><option value="https://dailva123.github.io/dayia/videos/12-servicos.mp4">Serviços</option><option value="https://dailva123.github.io/dayia/videos/13-estetica.mp4">Estética</option><option value="https://dailva123.github.io/dayia/videos/14-imobiliaria.mp4">Imobiliária</option><option value="https://dailva123.github.io/dayia/videos/15-representante.mp4">Representante</option></select></label></div>
-          <div class="corpo">
-            <div class="nome">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F4B400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="3"/><path d="M8 6h8M8 11h2M14 11h2M8 15h2M14 15h2M8 19h2M14 19h2"/></svg></div>
-              <h3>Quanto Sobra<em>Preço e lucro de verdade</em></h3>
-            </div>
-            <p>Descubra quanto realmente sobra no fim do mês e qual preço cobrar. Soma os custos fixos por você e já vem com exemplos prontos para 15 tipos de negócio.</p>
-            <div class="preco"><span class="t">30 dias grátis, sem cartão</span><span class="v">R$ 19,90<small>/mês</small></span></div>
-            <div class="acoes"><a class="btn btn-sky" href="https://dailva123.github.io/quanto-sobra/" target="_blank" rel="noopener">Testar grátis agora</a></div>
-            <div class="extras"><a href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20as%20ferramentas%20da%20DayIA%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%20com%20um%20or%C3%A7amento%2C%20por%20favor%3F" target="_blank" rel="noopener">Contratar pelo WhatsApp →</a></div>
-          </div>
-        </article>
-        <article class="app" id="atende-facil">
-          <div class="midia"><video poster="capas/central-suporte-ao-vivo.jpg" id="v-atende-facil" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/central-suporte-ao-vivo.mp4"></video></div>
-          <div class="corpo">
-            <div class="nome">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#82D2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"/><rect x="2" y="13" width="5" height="7" rx="2"/><rect x="17" y="13" width="5" height="7" rx="2"/><path d="M20 20a4 4 0 0 1-4 3h-3"/></svg></div>
-              <h3>Atende Fácil<em>Chamados e suporte</em></h3>
-            </div>
-            <p>Chamados com prazo por prioridade, inventário de equipamentos e painel de resultados. O chamado aparece na hora na tela do técnico, com aviso sonoro, conversa com o cliente e acesso remoto ao computador.</p>
-            <div class="preco"><span class="t">Teste à vontade</span><span class="v">Sob consulta</span></div>
-            <div class="acoes"><a class="btn btn-sky" href="https://dailva123.github.io/dayia/suporte/" target="_blank" rel="noopener">Testar o sistema</a><a class="btn btn-line" href="https://dailva123.github.io/dayia/suporte/ao-vivo/" target="_blank" rel="noopener">Ver ao vivo</a></div>
-            <div class="extras"><a href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20as%20ferramentas%20da%20DayIA%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%20com%20um%20or%C3%A7amento%2C%20por%20favor%3F" target="_blank" rel="noopener">Contratar pelo WhatsApp →</a></div>
+            <small class="cat">Agendamento online</small>
+            <h3>Agenda Fácil</h3>
+            <p>O cliente agenda sozinho pelo celular e o horário aparece na hora no painel, com lembrete, controle de faltas, lista de clientes e resultados do mês.</p>
+            <div class="preco"><b>R$ 19,90<small> /mês</small></b><span>1º mês grátis</span></div>
+            <div class="acoes"><a class="btn btn-ink" href="https://app.dayia.com.br/agenda/app/" target="_blank" rel="noopener">Criar minha agenda</a><a class="btn btn-line" href="https://app.dayia.com.br/agenda/" target="_blank" rel="noopener">Demonstração</a></div>
+            <a class="mais" href="https://app.dayia.com.br/agenda/guia/" target="_blank" rel="noopener">Guia: como usar →</a>
           </div>
         </article>
         <article class="app" id="divulga-facil">
-          <div class="midia"><video poster="capas/divulga-facil.jpg" id="v-divulga-facil" controls playsinline preload="none" src="painel/videos/divulga-facil.mp4"></video><div class="chips" role="group" aria-label="Escolha o vídeo"><button type="button" data-video="v-divulga-facil" data-src="painel/videos/divulga-facil.mp4" aria-pressed="true">Apresentação</button><button type="button" data-video="v-divulga-facil" data-src="painel/videos/divulga-facil-planos.mp4" aria-pressed="false">Planos e preços</button></div></div>
+          
           <div class="corpo">
-            <div class="nome">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F4B400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1z"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/></svg></div>
-              <h3>Divulga Fácil<em>Sua empresa nas redes todo dia</em></h3>
-            </div>
-            <p>Todos os posts da empresa num painel só: vídeo, legenda pronta e um botão para abrir cada rede. Você marca onde já postou e ainda tem mensagens prontas para responder clientes. Se preferir, a DayIA prepara ou publica por você.</p>
-            <div class="preco"><span class="t">7 dias grátis</span><span class="v">R$ 29,90<small>/mês</small></span></div>
-            <p class="planos-extra"><b>DayIA Prepara</b> R$ 129,90/mês: a gente prepara, você só aperta postar.<br><b>DayIA Posta</b> R$ 159,90/mês: a gente publica por você, sem passar senha.</p>
-            <div class="acoes"><a class="btn btn-sky" href="divulga-facil/" target="_blank" rel="noopener">Começar grátis</a><a class="btn btn-line" href="demos/divulga-facil/" target="_blank" rel="noopener">Ver a demonstração</a></div>
-            <div class="extras"><a href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Vi%20o%20Divulga%20F%C3%A1cil%20no%20site%20da%20DayIA%20e%20gostaria%20de%20saber%20mais." target="_blank" rel="noopener">Quero que a DayIA poste por mim →</a></div>
+            <small class="cat">Redes sociais</small>
+            <h3>Divulga Fácil</h3>
+            <p>Todos os posts da empresa num painel só: vídeo, legenda pronta e um botão para cada rede. Se preferir, a DayIA prepara ou publica por você.</p>
+            <div class="preco"><b>R$ 29,90<small> /mês</small></b><span>7 dias grátis</span></div>
+            <div class="acoes"><a class="btn btn-ink" href="divulga-facil/" target="_blank" rel="noopener">Começar grátis</a><a class="btn btn-line" href="demos/divulga-facil/" target="_blank" rel="noopener">Demonstração</a></div>
+            <a class="mais" data-zap="Ol%C3%A1%2C%20tudo%20bem%3F%20Vi%20o%20Divulga%20F%C3%A1cil%20no%20site%20da%20DayIA%20e%20gostaria%20de%20saber%20mais." href="#">Quero que a DayIA poste por mim →</a>
           </div>
         </article>
-        <article class="app" id="evolui">
-          <div class="midia"><video poster="capas/16-evolui-com-voz.jpg" id="v-evolui" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/16-evolui-com-voz.mp4"></video></div>
+        <article class="app" id="atende-facil">
+          
           <div class="corpo">
-            <div class="nome">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F4B400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M6 16l4-5 3 3 5-7"/><path d="M15 7h3v3"/></svg></div>
-              <h3>Evolui<em>Registro diário em 30 dias</em></h3>
-            </div>
-            <p>Ciclos de 30 dias, um registro por dia. Acompanhe a evolução sem pressa. Explore o app inteiro de graça e só pague quando quiser salvar.</p>
-            <div class="preco"><span class="t">Explore grátis</span><span class="v">R$ 15,90<small> pagamento único</small></span></div>
-            <div class="acoes"><a class="btn btn-sky" href="https://dailva123.github.io/evolui/" target="_blank" rel="noopener">Abrir o app</a></div>
-            <div class="extras"><a href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20as%20ferramentas%20da%20DayIA%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%20com%20um%20or%C3%A7amento%2C%20por%20favor%3F" target="_blank" rel="noopener">Contratar pelo WhatsApp →</a></div>
+            <small class="cat">Chamados e suporte</small>
+            <h3>Atende Fácil</h3>
+            <p>Chamados com prazo por prioridade, inventário de equipamentos e painel de resultados. O chamado aparece na hora na tela do técnico.</p>
+            <div class="preco"><b>Sob consulta</b><span>Teste à vontade</span></div>
+            <div class="acoes"><a class="btn btn-ink" href="https://app.dayia.com.br/suporte/" target="_blank" rel="noopener">Testar o sistema</a><a class="btn btn-line" href="https://app.dayia.com.br/suporte/ao-vivo/" target="_blank" rel="noopener">Ver ao vivo</a></div>
           </div>
         </article>
-        <article class="app" id="catalogo-artesa">
-          <div class="midia"><video poster="capas/catalogo-artesa.jpg" controls playsinline preload="none" src="painel/videos/catalogo-artesa.mp4"></video></div>
+        <article class="app" id="catalogo">
+          
           <div class="corpo">
-            <div class="nome">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#82D2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg></div>
-              <h3>Catálogo para artesãs<em>A cliente escolhe, o pedido chega pronto</em></h3>
-            </div>
-            <p>Peças com foto e preço, personalização com nome, data e cor, desconto por quantidade e o pedido organizado no WhatsApp. Do seu lado, um painel com encomendas, sinal, entregas, aniversários e promoções.</p>
-            <div class="preco"><span class="t">1º mês grátis · preço de lançamento</span><span class="v">R$ 19,90<small>/mês nos 6 primeiros meses</small></span></div>
-            <div class="acoes"><a class="btn btn-sky" href="demos/catalogo-artesa.html" target="_blank" rel="noopener">Testar a demonstração</a></div>
-            <div class="extras"><a href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%21%20Vi%20o%20cat%C3%A1logo%20digital%20para%20artes%C3%A3s%20no%20site%20da%20DayIA%20e%20quero%20saber%20mais%20sobre%20ter%20o%20meu." target="_blank" rel="noopener">Quero o meu pelo WhatsApp →</a></div>
+            <small class="cat">Vendas e encomendas</small>
+            <h3>Catálogo digital</h3>
+            <p>Peças com foto e preço, personalização e o pedido organizado no WhatsApp. Do seu lado, um painel com encomendas, entregas e promoções.</p>
+            <div class="preco"><b>R$ 19,90<small> /mês</small></b><span>1º mês grátis</span></div>
+            <div class="acoes"><a class="btn btn-ink" href="demos/catalogo-artesa.html" target="_blank" rel="noopener">Testar a demonstração</a></div>
           </div>
         </article>
-        <article class="app" id="premiacao">
-          <div class="midia"><video poster="capas/premiacao-curto.jpg" id="v-premiacao" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/premiacao-curto.mp4"></video><div class="chips" role="group" aria-label="Escolha o vídeo"><button type="button" data-video="v-premiacao" data-src="https://dailva123.github.io/dayia/videos/premiacao-curto.mp4" aria-pressed="true">Resumo (1 min)</button><button type="button" data-video="v-premiacao" data-src="https://dailva123.github.io/dayia/videos/video-premiacao.mp4" aria-pressed="false">Completo (4 min)</button></div></div>
-          <div class="corpo">
-            <div class="nome">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#82D2FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 21h8M9 17h6"/></svg></div>
-              <h3>Premiação de Vendas<em>Metas e premiação da equipe</em></h3>
-            </div>
-            <p>O gestor lança as vendas do mês, o sistema calcula a premiação de cada vendedor e da equipe de apoio e comemora cada meta batida com o time.</p>
-            <div class="preco"><span class="t">Ajustado às suas regras</span><span class="v">Sob consulta</span></div>
-            <div class="acoes"><a class="btn btn-sky" href="demos/premiacao.html" target="_blank" rel="noopener">Testar a demonstração</a></div>
-            <div class="extras"><a href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20as%20ferramentas%20da%20DayIA%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%20com%20um%20or%C3%A7amento%2C%20por%20favor%3F" target="_blank" rel="noopener">Contratar pelo WhatsApp →</a></div>
-          </div>
-        </article>
-        <article class="app app-medida">
-          <div class="corpo">
-            <div class="nome">
-              <div class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#F4B400" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></div>
-              <h3>Sob medida<em>Um sistema feito para você</em></h3>
-            </div>
-            <p>Inteligência artificial, automação, painéis, integrações e aplicativos para qualquer área da empresa: vendas, financeiro, estoque, atendimento, RH e muito mais.</p>
-            <div class="preco"><span class="t">Conversa sem compromisso</span><span class="v">Sob consulta</span></div>
-            <div class="acoes"><a class="btn btn-line" href="#sob-medida">Saber mais</a></div>
-          </div>
-        </article>
+      </div>
+      <p class="outras">Outras ferramentas: <a href="https://dailva123.github.io/quanto-sobra/" target="_blank" rel="noopener">Quanto Sobra</a> · <a href="demos/premiacao.html" target="_blank" rel="noopener">Premiação de Vendas</a> · <a href="https://dailva123.github.io/evolui/" target="_blank" rel="noopener">Evolui</a></p>
+    </div>
+  </section>
+
+  <section id="mentoria" style="padding-top:0">
+    <div class="wrap">
+      <div class="mentoria">
+        <div>
+          <p class="kicker">Mentoria DayIA</p>
+          <h2>Aprenda a usar a IA para criar <span class="dest">os seus próprios apps.</span></h2>
+          <p>Do zero ao primeiro aplicativo funcionando, sem precisar saber programar. Você aprende o passo a passo que a DayIA usa todos os dias.</p>
+          <div class="ctas"><a class="btn btn-ink" href="mentoria/">Conhecer a mentoria</a></div>
+        </div>
+        <ul>
+          <li>Como conversar com a IA para ela criar o que você quer</li>
+          <li>Criar apps, sites e painéis com a sua marca</li>
+          <li>Colocar no ar com domínio próprio</li>
+          <li>Automatizar posts e redes sociais</li>
+        </ul>
       </div>
     </div>
   </section>
 
-  <section id="portfolio">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Portfólio</p>
-        <h2>Tecnologia que se adapta a qualquer área</h2>
-        <p>Estes são exemplos reais de ferramentas criadas pela DayIA para vendas, fiscal, logística, qualidade e área técnica. A mesma tecnologia, com inteligência artificial e automação, pode ser aplicada a saúde, educação, indústria, comércio, serviços, finanças, RH ou qualquer outro setor. Assista ao vídeo e abra cada uma para testar. As demonstrações usam uma empresa fictícia e ficam melhores no computador.</p>
+  <section id="dashboards" class="alt">
+    <div class="wrap dash">
+      <div>
+        <p class="kicker">Dashboards</p>
+        <h2>Os números da sua empresa <span class="dest">num painel só.</span></h2>
+        <p class="txt">A DayIA cria dashboards que juntam as informações da sua empresa e mostram, em tempo real, o que está indo bem e o que precisa de atenção. Tudo claro, bonito e fácil de entender, no computador ou no celular.</p>
+        <ul class="lista">
+          <li>Vendas, faturamento e metas do mês</li>
+          <li>Clientes novos, ativos e os que pararam de comprar</li>
+          <li>Financeiro: entradas, saídas e quanto sobra</li>
+          <li>Atendimento, estoque, equipe e o que a sua empresa precisar</li>
+        </ul>
+        <a class="btn btn-ink" data-zap="Ol%C3%A1%21%20Vi%20os%20dashboards%20no%20site%20da%20DayIA%20e%20gostaria%20de%20saber%20mais." href="#">Quero um dashboard</a>
       </div>
-      <div class="pf-grade">
-        <article class="pf">
-          <video poster="capas/site-dayia.jpg" controls playsinline preload="none" src="painel/videos/site-dayia.mp4"></video>
-          <div class="pf-txt"><span class="tag">Sites</span><h3>Este site</h3><p>Criado do zero com inteligência artificial: apresenta as ferramentas, os vídeos e as demonstrações da DayIA num lugar só.</p><a class="pf-link" href="#apps">Ver as ferramentas →</a></div>
-        </article>
-        <article class="pf">
-          <video poster="capas/ferramenta-central.jpg" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/ferramenta-central.mp4"></video>
-          <div class="pf-txt"><span class="tag">Vendas</span><h3>Central de Vendas</h3><p>Quem contatar hoje em cada carteira, com histórico de compras, contatos e mensagens prontas.</p><a class="pf-link" href="https://dailva123.github.io/dayia/ferramentas/central-vendas.html" target="_blank" rel="noopener">Abrir e testar →</a></div>
-        </article>
-        <article class="pf">
-          <video poster="capas/ferramenta-estrategia.jpg" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/ferramenta-estrategia.mp4"></video>
-          <div class="pf-txt"><span class="tag">Vendas</span><h3>Estratégia de Vendas</h3><p>Painel de cada vendedor: em quais clientes focar e quais reativar.</p><a class="pf-link" href="https://dailva123.github.io/dayia/ferramentas/estrategia-painel.html" target="_blank" rel="noopener">Abrir e testar →</a></div>
-        </article>
-        <article class="pf">
-          <video poster="capas/ferramenta-reativacao.jpg" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/ferramenta-reativacao.mp4"></video>
-          <div class="pf-txt"><span class="tag">Vendas</span><h3>Reativação de clientes por marca</h3><p>Quem parou de comprar uma marca, com contatos e mensagens prontas.</p><a class="pf-link" href="https://dailva123.github.io/dayia/ferramentas/reativacao-marca.html" target="_blank" rel="noopener">Abrir e testar →</a></div>
-        </article>
-        <article class="pf">
-          <video poster="capas/ferramenta-apollo.jpg" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/ferramenta-apollo.mp4"></video>
-          <div class="pf-txt"><span class="tag">Marketing e prospecção</span><h3>Contatos para prospecção</h3><p>Contatos encontrados para cada cliente, com e-mail ou WhatsApp pronto para enviar.</p><a class="pf-link" href="https://dailva123.github.io/dayia/ferramentas/central-vendas.html" target="_blank" rel="noopener">Abrir e testar →</a></div>
-        </article>
-        <article class="pf">
-          <video poster="capas/ferramenta-grade.jpg" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/ferramenta-grade.mp4"></video>
-          <div class="pf-txt"><span class="tag">Fiscal</span><h3>Cadastro na Grade de Tributação</h3><p>Mostra a grade de saída e a tributação certas na hora de cadastrar o item.</p><a class="pf-link" href="https://dailva123.github.io/dayia/ferramentas/grade-tributacao.html" target="_blank" rel="noopener">Abrir e testar →</a></div>
-        </article>
-        <article class="pf">
-          <video poster="capas/ferramenta-saquinho.jpg" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/ferramenta-saquinho.mp4"></video>
-          <div class="pf-txt"><span class="tag">Logística</span><h3>Etiqueta de Saquinho</h3><p>Lê o orçamento ou pedido e imprime a etiqueta da peça, com registro de quem separou.</p><a class="pf-link" href="https://dailva123.github.io/dayia/ferramentas/etiqueta-saquinho.html" target="_blank" rel="noopener">Abrir e testar →</a></div>
-        </article>
-        <article class="pf">
-          <video poster="capas/ferramenta-certificado.jpg" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/ferramenta-certificado.mp4"></video>
-          <div class="pf-txt"><span class="tag">Qualidade</span><h3>Certificado de Qualidade</h3><p>Lê a nota fiscal em PDF e gera o certificado de qualidade, em português ou inglês.</p><a class="pf-link" href="https://dailva123.github.io/dayia/ferramentas/certificado-qualidade.html" target="_blank" rel="noopener">Abrir e testar →</a></div>
-        </article>
-        <article class="pf">
-          <video poster="capas/ferramenta-certificado-cliente.jpg" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/ferramenta-certificado-cliente.mp4"></video>
-          <div class="pf-txt"><span class="tag">Qualidade</span><h3>Certificado no modelo do cliente</h3><p>Gera o certificado no modelo exclusivo exigido por um cliente específico.</p><a class="pf-link" href="https://dailva123.github.io/dayia/ferramentas/certificado-exclusivo.html" target="_blank" rel="noopener">Abrir e testar →</a></div>
-        </article>
-        <article class="pf">
-          <video poster="capas/ferramenta-sedex.jpg" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/ferramenta-sedex.mp4"></video>
-          <div class="pf-txt"><span class="tag">Logística</span><h3>Etiqueta Sedex e Declaração de Conteúdo</h3><p>Busca o cliente pelo código ou nome e monta a etiqueta e a declaração.</p><a class="pf-link" href="https://dailva123.github.io/dayia/ferramentas/etiqueta-sedex.html" target="_blank" rel="noopener">Abrir e testar →</a></div>
-        </article>
-        <article class="pf">
-          <video poster="capas/ferramenta-roscas.jpg" controls playsinline preload="none" src="https://dailva123.github.io/dayia/videos/ferramenta-roscas.mp4"></video>
-          <div class="pf-txt"><span class="tag">Área técnica</span><h3>Identificador de Roscas</h3><p>Tabelas BSP, BSPT, NPT, UNC, UNF, métrica, JIC e outras para descobrir a rosca da peça.</p><a class="pf-link" href="demos/roscas.html" target="_blank" rel="noopener">Abrir e testar →</a></div>
-        </article>
-      </div>
+      <figure class="painel-d" aria-label="Exemplo de dashboard com dados fictícios">
+        <div class="pd-top"><b>Resultados de novembro</b><span>Atualizado agora</span></div>
+        <div class="kpis">
+          <div><small>Faturamento</small><b>R$ 184,6 mil</b><em>+12% no mês</em></div>
+          <div><small>Clientes ativos</small><b>1.248</b><em>+86 novos</em></div>
+          <div><small>Meta do mês</small><b>92%</b><i style="--v:92%"></i></div>
+        </div>
+        <div class="barras" aria-hidden="true">
+          <div style="--h:48%"><span>Jun</span></div><div style="--h:56%"><span>Jul</span></div><div style="--h:52%"><span>Ago</span></div><div style="--h:68%"><span>Set</span></div><div style="--h:74%"><span>Out</span></div><div class="on" style="--h:88%"><span>Nov</span></div>
+        </div>
+        <figcaption>Exemplo com dados fictícios</figcaption>
+      </figure>
     </div>
   </section>
 
   <section id="como-funciona">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Como funciona</p>
-        <h2>Do primeiro contato ao app funcionando</h2>
+      <div class="cab">
+        <div><p class="kicker">Como funciona</p><h2>Do primeiro contato <span class="dest">ao app funcionando.</span></h2></div>
       </div>
       <ol class="passos">
-        <li><h3>Escolha o app</h3><p>Veja qual ferramenta combina com o seu negócio. Se tiver dúvida, chame no WhatsApp que a gente ajuda.</p></li>
+        <li><h3>Escolha a solução</h3><p>Veja qual ferramenta combina com o seu negócio. Na dúvida, chame no WhatsApp que a gente ajuda.</p></li>
         <li><h3>Teste grátis</h3><p>Use de verdade, com os seus dados, antes de pagar qualquer coisa.</p></li>
-        <li><h3>Configure pelo painel</h3><p>Tudo se ajusta dentro do próprio app, sem complicação. Se preferir, a gente configura para você.</p></li>
+        <li><h3>Configure pelo painel</h3><p>Tudo se ajusta dentro do próprio app. Se preferir, a gente configura para você.</p></li>
       </ol>
     </div>
   </section>
 
   <section id="sob-medida" class="alt">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Sob medida</p>
-        <h2>Tecnologia para cada área da sua empresa</h2>
-        <p>Com inteligência artificial e automação, a DayIA cria soluções novas ou adapta as ferramentas deste site à rotina, às regras e à identidade da sua empresa. Veja algumas áreas em que podemos ajudar:</p>
+      <div class="cab">
+        <div><p class="kicker">Sob medida</p><h2>Tecnologia para cada área <span class="dest">da sua empresa.</span></h2></div>
+        <p>Com inteligência artificial e automação, a DayIA cria soluções novas ou adapta as ferramentas deste site à rotina, às regras e à identidade da sua empresa.</p>
       </div>
-      <ul class="areas"><li><b>Inteligência artificial</b><span>Assistentes que respondem clientes, leem documentos, resumem e-mails e ajudam a equipe a decidir.</span></li><li><b>Vendas e relacionamento</b><span>Carteira de clientes, funil de vendas, reativação, metas e premiação da equipe.</span></li><li><b>Atendimento e suporte</b><span>Chamados, WhatsApp, respostas automáticas e acompanhamento de prazos.</span></li><li><b>Financeiro</b><span>Precificação, custos, fluxo de caixa, cobranças e relatórios de lucro.</span></li><li><b>Estoque e logística</b><span>Controle de estoque, separação de pedidos, etiquetas, expedição e rastreio.</span></li><li><b>Qualidade e documentos</b><span>Certificados, laudos, contratos e documentos gerados automaticamente.</span></li><li><b>Pessoas e RH</b><span>Escalas, ponto, avaliações, treinamentos e comunicação interna.</span></li><li><b>Marketing e redes sociais</b><span>Conteúdo, campanhas, captação de clientes e acompanhamento de resultados.</span></li><li><b>Painéis e indicadores</b><span>Os números da empresa em tempo real, num painel fácil de entender.</span></li><li><b>Automação de processos</b><span>Tarefas repetitivas feitas sozinhas: cadastros, envios, avisos e relatórios.</span></li><li><b>Integrações</b><span>Ligação com os sistemas que a empresa já usa: ERP, e-mail, WhatsApp e lojas virtuais.</span></li><li><b>Sites e aplicativos</b><span>Sites, portais do cliente e aplicativos instaláveis no celular, com a sua marca.</span></li></ul>
-      <div class="caixa-medida">
-        <div><b>Tem um desafio diferente?</b><p>Conte o que você precisa. Marcamos uma conversa rápida e mandamos a proposta. Valor sob consulta.</p></div>
-        <a class="btn btn-zap" href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20as%20ferramentas%20da%20DayIA%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%20com%20um%20or%C3%A7amento%2C%20por%20favor%3F" target="_blank" rel="noopener">Falar sobre meu projeto</a>
+      <ul class="areas"><li><b>Inteligência artificial</b><span>Assistentes que respondem clientes, leem documentos e ajudam a equipe a decidir.</span></li><li><b>Vendas e relacionamento</b><span>Carteira de clientes, funil, reativação, metas e premiação.</span></li><li><b>Atendimento e suporte</b><span>Chamados, respostas automáticas e acompanhamento de prazos.</span></li><li><b>Financeiro</b><span>Precificação, custos, fluxo de caixa e relatórios de lucro.</span></li><li><b>Automação de processos</b><span>Cadastros, envios, avisos e relatórios feitos sozinhos.</span></li><li><b>Sites e aplicativos</b><span>Sites e apps instaláveis no celular, com a sua marca.</span></li><li><b>Tráfego pago</b><span>Anúncios no Google, Instagram e Facebook para a sua empresa ser encontrada por quem procura.</span></li><li><b>Marketing e redes sociais</b><span>Conteúdo, vídeos e posts programados, com acompanhamento de resultados.</span></li><li><b>Painéis e indicadores</b><span>Os números da empresa em tempo real, fáceis de entender.</span></li></ul>
+      <div class="convite">
+        <div><b>Tem um desafio diferente?</b><p>Conte o que você precisa. Marcamos uma conversa rápida e mandamos a proposta.</p></div>
+        <a class="btn btn-ink" data-zap href="#">Falar sobre meu projeto</a>
       </div>
     </div>
   </section>
 
   <section id="contato">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="eyebrow">Contato</p>
-        <h2>Fale com a DayIA</h2>
-      </div>
-      <div class="contato">
-        <a class="canal" href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20as%20ferramentas%20da%20DayIA%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%20com%20um%20or%C3%A7amento%2C%20por%20favor%3F" target="_blank" rel="noopener"><small>WhatsApp</small><b>(19) 99938-9118</b><span>Resposta rápida em horário comercial</span></a>
-        <a class="canal" href="https://www.instagram.com/dayia.app/" target="_blank" rel="noopener"><small>Instagram</small><b>@dayia.app</b><span>Novidades e vídeos dos apps</span></a>
-        <a class="canal" href="https://www.tiktok.com/@day.ia5" target="_blank" rel="noopener"><small>TikTok</small><b>@day.ia5</b><span>Vídeos curtos mostrando os apps</span></a>
-        <a class="canal" href="https://www.youtube.com/@dayia.oficial" target="_blank" rel="noopener"><small>YouTube</small><b>@dayia.oficial</b><span>Vídeos e tutoriais das ferramentas</span></a>
-        <a class="canal" href="https://www.facebook.com/search/top?q=DayIA" target="_blank" rel="noopener"><small>Facebook</small><b>DayIA</b><span>Siga a nossa página</span></a>
+      <div class="cab"><div><p class="kicker">Contato</p><h2>Fale com a DayIA.</h2></div><p>Resposta rápida em horário comercial. Siga também as nossas redes para ver as novidades.</p></div>
+      <div class="canais">
+        <a class="canal" data-zap href="#"><small>WhatsApp</small><b>(19) 99938-9118</b><i>→</i></a>
+        <a class="canal" href="https://www.instagram.com/dayia.app/" target="_blank" rel="noopener"><small>Instagram</small><b>@dayia.app</b><i>→</i></a>
+        <a class="canal" href="https://www.tiktok.com/@day.ia5" target="_blank" rel="noopener"><small>TikTok</small><b>@day.ia5</b><i>→</i></a>
+        <a class="canal" href="https://www.youtube.com/@dayia.oficial" target="_blank" rel="noopener"><small>YouTube</small><b>@dayia.oficial</b><i>→</i></a>
+        <a class="canal" href="https://www.facebook.com/search/top?q=DayIA" target="_blank" rel="noopener"><small>Facebook</small><b>DayIA</b><i>→</i></a>
       </div>
     </div>
   </section>
@@ -506,22 +479,35 @@ else if(h.indexOf('github.io')>-1)gtag('event','clique_ferramenta',{pagina:locat
 
 <footer>
   <div class="wrap">
-    <img src="logo-dayia.png" alt="DayIA" width="795" height="223">
+    <span class="marca mono pe"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gd2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset=".38" style="stop-color:var(--accent)"/><stop offset=".5" stop-color="#ECCF8A"/><stop offset=".62" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent)"/><animateTransform attributeName="gradientTransform" type="translate" values="-1.2 0;1.2 0;1.2 0" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#gd2)" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#gd2)" stroke-width=".8" opacity=".6"/><text x="50" y="71" text-anchor="middle" font-size="60" fill="url(#gd2)" style="font-family:var(--f-title);font-weight:var(--t-weight)">D</text></svg><span>Day<em class="ia">IA</em></span></span>
     <span>© 2026 DayIA · dayia.com.br · Ferramentas inteligentes para o seu negócio</span>
   </div>
 </footer>
 
-<script>
-document.addEventListener('click',function(e){var b=e.target.closest('.chips button');if(!b)return;var v=document.getElementById(b.dataset.video);
-  b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed','false')});b.setAttribute('aria-pressed','true');
-  v.src=b.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){});});
-document.addEventListener('change',function(e){var s=e.target.closest('select[data-video]');if(!s)return;var v=document.getElementById(s.dataset.video);
-  v.src=s.value;var p=v.play();if(p&&p.catch)p.catch(function(){});});
-</script>
 
-<a class="zap-fixo" href="https://api.whatsapp.com/send?phone=5519999389118&text=Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20as%20ferramentas%20da%20DayIA%20pelo%20portf%C3%B3lio%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%20com%20um%20or%C3%A7amento%2C%20por%20favor%3F" target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+<a class="zap-fixo" data-zap href="#" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.4.7 4.7 1.9 6.7L3 29l6.8-2.2c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.9-.6-5.6-1.6l-.4-.2-4 1.3 1.3-3.9-.3-.4a10.4 10.4 0 1 1 9 4.8zm5.7-7.8c-.3-.2-1.9-.9-2.1-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.5c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg>
 </a>
+
+<script>
+/* links do WhatsApp (api.whatsapp.com para os emojis não virarem "?") */
+var ZAP="https://api.whatsapp.com/send?phone=5519999389118&text=";
+var MSG="Ol%C3%A1%2C%20tudo%20bem%3F%20Conheci%20a%20DayIA%20pelo%20site%20e%20gostaria%20de%20saber%20mais.%20Poderia%20me%20ajudar%2C%20por%20favor%3F";
+document.querySelectorAll("[data-zap]").forEach(function(a){a.href=ZAP+(a.dataset.zap||MSG);a.target="_blank";a.rel="noopener";});
+
+
+
+/* pinta o nome DayIA em todo o texto do site */
+(function(){var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+  if(!/DayIA/.test(n.nodeValue))return NodeFilter.FILTER_REJECT;
+  var e=n.parentElement;if(!e||e.closest("script,style,.marca,.nome,#esc,#esc-btn,dialog,.canal"))return NodeFilter.FILTER_REJECT;return NodeFilter.FILTER_ACCEPT;}});
+ var ns=[];while(w.nextNode())ns.push(w.currentNode);
+ ns.forEach(function(n){var f=document.createDocumentFragment();n.nodeValue.split(/(DayIA)/).forEach(function(t){
+   if(t==="DayIA"){var s=document.createElement("span");s.className="nome";s.appendChild(document.createTextNode(t.slice(0,3)));var em=document.createElement("em");em.textContent=t.slice(3);s.appendChild(em);f.appendChild(s);}
+   else if(t)f.appendChild(document.createTextNode(t));});n.parentNode.replaceChild(f,n);});
+ document.querySelectorAll('.btn').forEach(function(b){if(!b.querySelector('.nome'))return;var s=document.createElement('span');Array.from(b.childNodes).forEach(function(c){if(!(c.classList&&c.classList.contains('z')))s.appendChild(c);});b.appendChild(s);});})();
+
+</script>
 
 </body>
 </html>
