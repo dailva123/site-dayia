@@ -162,30 +162,68 @@ section{padding-block:104px}
 .pf{padding:28px 0;border-top:1px solid var(--line);gap:8px}
 .pf .ver{margin-top:4px}
 /* dashboards */
-.dash{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-.dash h2{font-size:clamp(2rem,3.8vw,3rem)}
-.dash .txt{color:var(--ink2);margin:22px 0 26px;max-width:32em}
-.dash .lista{list-style:none;padding:0;margin:0 0 34px}
-.dash .lista li{display:flex;gap:12px;padding:12px 0;border-top:1px solid var(--line);color:var(--ink2)}
-.dash .lista li::before{content:"✦";color:var(--accent)}
-.painel-d{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--radius) + 6px);padding:28px;box-shadow:0 40px 80px -50px rgba(23,32,43,.35)}
-.pd-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:20px}
-.pd-top b{font-family:var(--f-title);font-weight:var(--t-weight);font-size:1.2rem}
-.pd-top span{font-size:.76rem;color:var(--muted)}
-.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:24px}
-.kpis div{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
-.kpis small{display:block;font-size:.72rem;color:var(--muted)}
-.kpis b{display:block;font-family:var(--f-title);font-weight:var(--t-weight);font-size:clamp(1.05rem,1.6vw,1.3rem);margin:4px 0 2px;white-space:nowrap}
-.kpis em{font-style:normal;font-size:.72rem;color:#3F7D55;font-weight:600}
-.kpis i{display:block;height:6px;border-radius:9px;background:var(--line);margin-top:8px;position:relative;overflow:hidden}
-.kpis i::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--v);background:var(--accent);border-radius:9px}
-.barras{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;align-items:end;height:170px;padding-bottom:22px;border-bottom:1px solid var(--line)}
-.barras div{position:relative;height:var(--h);background:color-mix(in srgb,var(--accent) 22%,var(--paper));border-radius:8px 8px 3px 3px}
-.barras div.on{background:var(--accent)}
-.barras span{position:absolute;bottom:-22px;left:0;right:0;text-align:center;font-size:.72rem;color:var(--muted)}
-.painel-d figcaption{margin-top:14px;font-size:.72rem;color:var(--muted);text-align:right}
-@media (max-width:900px){.dash{grid-template-columns:1fr;gap:44px}}
-@media (max-width:480px){.kpis{grid-template-columns:1fr 1fr}.kpis div:last-child{grid-column:1/-1}.painel-d{padding:20px}}
+.dash-cab{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:end;margin-bottom:44px}
+.dash-cab h2{font-size:clamp(2rem,3.8vw,3rem)}
+.dash-cab p{color:var(--ink2);margin:0}
+.dash-pe{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 28px;list-style:none;padding:0;margin:40px 0 34px;border-top:1px solid var(--line)}
+.dash-pe li{padding:18px 0 0;color:var(--ink2);font-size:.92rem}
+.dash-pe li b{display:block;font-family:var(--f-title);font-weight:var(--t-weight);font-size:1.1rem;color:var(--ink);margin-bottom:4px}
+@media (max-width:900px){.dash-cab{grid-template-columns:1fr;gap:16px}.dash-pe{grid-template-columns:1fr 1fr;gap:0 20px}}
+@media (max-width:520px){.dash-pe{grid-template-columns:1fr}}
+.painel-d{margin:0;background:var(--paper);border:1px solid var(--line);border-radius:calc(var(--radius) + 8px);padding:26px;box-shadow:0 50px 90px -60px rgba(23,32,43,.45),0 2px 0 rgba(255,255,255,.6) inset}
+.pd-top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:20px}
+.pd-top b{display:block;font-family:var(--f-title);font-weight:var(--t-weight);font-size:1.35rem}
+.pd-top span{font-size:.76rem;color:var(--muted);display:inline-flex;align-items:center;gap:7px}
+.vivo{width:8px;height:8px;border-radius:50%;background:#3F9D6A;box-shadow:0 0 0 0 rgba(63,157,106,.5);animation:vivo 2s infinite}
+@keyframes vivo{70%{box-shadow:0 0 0 7px rgba(63,157,106,0)}100%{box-shadow:0 0 0 0 rgba(63,157,106,0)}}
+.per{display:flex;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:4px}
+.per span{font-size:.74rem;font-weight:600;color:var(--ink2);padding:6px 12px;border-radius:999px}
+.per span.on{background:var(--ink);color:var(--paper)}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:14px}
+.k{position:relative;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:14px 14px 10px;overflow:hidden}
+.k small{display:block;font-size:.72rem;color:var(--muted);font-weight:500}
+.k b{display:block;font-family:var(--f-title);font-weight:var(--t-weight);font-size:clamp(1.05rem,1.7vw,1.4rem);margin:6px 0 2px;white-space:nowrap}
+.k .up{font-size:.7rem;font-weight:700;color:#3F7D55}
+.sp{display:block;width:100%;height:28px;margin-top:6px}
+.sp polyline{fill:none;stroke:var(--accent);stroke-width:2;vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.pd-mid{display:grid;grid-template-columns:1.7fr 1fr;gap:14px;margin-bottom:14px}
+.pd-bot{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.bloco{border:1px solid var(--line);border-radius:14px;padding:16px 16px 12px;min-width:0}
+.bt{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.bt b{font-size:.86rem;font-weight:600}
+.bt span{font-size:.72rem;color:var(--muted)}
+.lg{display:inline-flex;align-items:center;gap:6px}.lg i{width:14px;height:3px;border-radius:2px;display:inline-block;margin-left:6px}
+.lg i.a{background:var(--accent)}.lg i.b{background:var(--line);height:2px;border-top:2px dashed color-mix(in srgb,var(--ink) 35%,transparent);background:none}
+.graf{display:block;width:100%;height:auto}
+.graf .gl{stroke:var(--line);stroke-width:1}
+.graf .ax{font:500 10px var(--f-body);fill:var(--muted)}
+.graf .l1{fill:none;stroke:var(--accent);stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.graf .l2{fill:none;stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:1.6;stroke-dasharray:5 5}
+.graf .pt{fill:var(--paper);stroke:var(--accent);stroke-width:3}
+.graf .pt2{fill:var(--accent);opacity:.15}
+.graf .tip{fill:var(--ink)}
+.graf .tip1{font:500 10px var(--f-body);fill:color-mix(in srgb,var(--paper) 70%,transparent)}
+.graf .tip2{font:700 12px var(--f-body);fill:var(--paper)}
+.rs{display:flex;align-items:center;gap:14px;flex-wrap:wrap;justify-content:center;padding-top:6px}
+.rosca{width:min(150px,100%);height:auto}
+.rosca circle{fill:none;stroke-width:18}
+.rosca .d0{stroke:var(--bg)}.rosca .d1{stroke:var(--accent)}.rosca .d2{stroke:color-mix(in srgb,var(--accent) 55%,var(--paper))}.rosca .d3{stroke:color-mix(in srgb,var(--ink) 75%,var(--paper))}
+.rosca .rv{font:600 20px var(--f-title);fill:var(--ink)}.rosca .rl{font:500 9.5px var(--f-body);fill:var(--muted)}
+.leg{list-style:none;padding:0;margin:0;display:grid;gap:8px;font-size:.8rem;color:var(--ink2);min-width:130px}
+.leg li{display:flex;align-items:center;gap:8px}.leg li b{margin-left:auto;color:var(--ink)}
+.leg i{width:10px;height:10px;border-radius:3px}.leg i.d1{background:var(--accent)}.leg i.d2{background:color-mix(in srgb,var(--accent) 55%,var(--paper))}.leg i.d3{background:color-mix(in srgb,var(--ink) 75%,var(--paper))}
+.mbar{height:12px;border-radius:99px;background:var(--bg);border:1px solid var(--line);overflow:hidden;margin:14px 0 10px}
+.mbar em{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 70%,var(--paper)),var(--accent))}
+.mrow{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font-size:.78rem;color:var(--muted)}
+.mrow b{font-family:var(--f-title);font-size:1.3rem;color:var(--ink);font-weight:var(--t-weight);margin-right:4px}
+.top{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px}
+.top li{display:grid;grid-template-columns:minmax(0,1.1fr) 1.4fr 40px;gap:10px;align-items:center;font-size:.8rem;color:var(--ink2)}
+.top i{display:block;height:8px;border-radius:9px;background:var(--bg);overflow:hidden}
+.top i em{display:block;height:100%;background:var(--accent);border-radius:9px}
+.top b{text-align:right;color:var(--ink)}
+.painel-d figcaption{margin-top:12px;font-size:.72rem;color:var(--muted);text-align:right}
+@media (max-width:900px){.pd-mid,.pd-bot{grid-template-columns:1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.painel-d{padding:16px}.per span{padding:5px 9px}}
 
 /* como funciona */
 .passos{display:grid;grid-template-columns:repeat(3,1fr);gap:0;list-style:none;padding:0;margin:0;counter-reset:p;border-top:1px solid var(--line)}
@@ -408,31 +446,37 @@ else if(h.indexOf('github.io')>-1||h.indexOf('app.dayia.com.br')>-1)gtag('event'
   </section>
 
   <section id="dashboards" class="alt">
-    <div class="wrap dash">
-      <div>
-        <p class="kicker">Dashboards</p>
-        <h2>Os números da sua empresa <span class="dest">num painel só.</span></h2>
-        <p class="txt">A DayIA cria dashboards que juntam as informações da sua empresa e mostram, em tempo real, o que está indo bem e o que precisa de atenção. Tudo claro, bonito e fácil de entender, no computador ou no celular.</p>
-        <ul class="lista">
-          <li>Vendas, faturamento e metas do mês</li>
-          <li>Clientes novos, ativos e os que pararam de comprar</li>
-          <li>Financeiro: entradas, saídas e quanto sobra</li>
-          <li>Atendimento, estoque, equipe e o que a sua empresa precisar</li>
-        </ul>
-        <a class="btn btn-ink" data-zap="Ol%C3%A1%21%20Vi%20os%20dashboards%20no%20site%20da%20DayIA%20e%20gostaria%20de%20saber%20mais." href="#">Quero um dashboard</a>
+    <div class="wrap">
+      <div class="dash-cab">
+        <div><p class="kicker">Dashboards</p><h2>Os números da sua empresa <span class="dest">num painel só.</span></h2></div>
+        <p>A DayIA cria dashboards que juntam as informações da sua empresa e mostram, em tempo real, o que está indo bem e o que precisa de atenção. Claro, bonito e fácil de entender, no computador ou no celular.</p>
       </div>
       <figure class="painel-d" aria-label="Exemplo de dashboard com dados fictícios">
-        <div class="pd-top"><b>Resultados de novembro</b><span>Atualizado agora</span></div>
-        <div class="kpis">
-          <div><small>Faturamento</small><b>R$ 184,6 mil</b><em>+12% no mês</em></div>
-          <div><small>Clientes ativos</small><b>1.248</b><em>+86 novos</em></div>
-          <div><small>Meta do mês</small><b>92%</b><i style="--v:92%"></i></div>
+        <div class="pd-top"><div><b>Visão geral</b><span><i class="vivo"></i>Ao vivo · atualizado agora</span></div><div class="per"><span>Hoje</span><span>7 dias</span><span class="on">Mês</span><span>Ano</span></div></div>
+        <div class="kpis"><div class="k"><small>Faturamento</small><b>R$ 184,6 mil</b><span class="up">▲ +12%</span><svg viewBox="0 0 100 30" preserveAspectRatio="none" class="sp"><polyline points="0.0,28.0 12.5,24.6 25.0,28.0 37.5,21.1 50.0,17.7 62.5,21.1 75.0,14.3 87.5,10.9 100.0,4.0"/></svg></div><div class="k"><small>Pedidos</small><b>1.932</b><span class="up">▲ +8%</span><svg viewBox="0 0 100 30" preserveAspectRatio="none" class="sp"><polyline points="0.0,23.2 12.5,28.0 25.0,18.4 37.5,18.4 50.0,13.6 62.5,13.6 75.0,8.8 87.5,8.8 100.0,4.0"/></svg></div><div class="k"><small>Ticket médio</small><b>R$ 95,50</b><span class="up">▲ +3%</span><svg viewBox="0 0 100 30" preserveAspectRatio="none" class="sp"><polyline points="0.0,16.0 12.5,16.0 25.0,28.0 37.5,16.0 50.0,16.0 62.5,4.0 75.0,16.0 87.5,4.0 100.0,4.0"/></svg></div><div class="k"><small>Clientes novos</small><b>86</b><span class="up">▲ +21%</span><svg viewBox="0 0 100 30" preserveAspectRatio="none" class="sp"><polyline points="0.0,28.0 12.5,24.6 25.0,24.6 37.5,21.1 50.0,17.7 62.5,17.7 75.0,14.3 87.5,10.9 100.0,4.0"/></svg></div></div>
+        <div class="pd-mid">
+          <div class="bloco"><div class="bt"><b>Faturamento por mês</b><span class="lg"><i class="a"></i>Este ano <i class="b"></i>Ano passado</span></div><svg viewBox="0 0 640 240" class="graf" role="img" aria-label="Faturamento por mês: este ano acima do ano passado">
+<defs><linearGradient id="ar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--accent);stop-opacity:.28"/><stop offset="1" style="stop-color:var(--accent);stop-opacity:0"/></linearGradient></defs>
+<line x1="40" x2="628" y1="212.0" y2="212.0" class="gl"/><text x="32" y="216.0" class="ax" text-anchor="end">0</text><line x1="40" x2="628" y1="162.5" y2="162.5" class="gl"/><text x="32" y="166.5" class="ax" text-anchor="end">50</text><line x1="40" x2="628" y1="113.0" y2="113.0" class="gl"/><text x="32" y="117.0" class="ax" text-anchor="end">100</text><line x1="40" x2="628" y1="63.5" y2="63.5" class="gl"/><text x="32" y="67.5" class="ax" text-anchor="end">150</text><line x1="40" x2="628" y1="14.0" y2="14.0" class="gl"/><text x="32" y="18.0" class="ax" text-anchor="end">200</text><text x="40.0" y="232" class="ax" text-anchor="middle">Jan</text><text x="93.5" y="232" class="ax" text-anchor="middle">Fev</text><text x="146.9" y="232" class="ax" text-anchor="middle">Mar</text><text x="200.4" y="232" class="ax" text-anchor="middle">Abr</text><text x="253.8" y="232" class="ax" text-anchor="middle">Mai</text><text x="307.3" y="232" class="ax" text-anchor="middle">Jun</text><text x="360.7" y="232" class="ax" text-anchor="middle">Jul</text><text x="414.2" y="232" class="ax" text-anchor="middle">Ago</text><text x="467.6" y="232" class="ax" text-anchor="middle">Set</text><text x="521.1" y="232" class="ax" text-anchor="middle">Out</text><text x="574.5" y="232" class="ax" text-anchor="middle">Nov</text><text x="628.0" y="232" class="ax" text-anchor="middle">Dez</text>
+<path d="M40.0 132.8 L93.5 128.8 L146.9 129.8 L200.4 124.9 L253.8 120.9 L307.3 118.0 L360.7 114.0 L414.2 110.0 L467.6 105.1 L521.1 101.1 L574.5 95.2 L628.0 82.3" class="l2"/><path d="M40.0 120.9 L93.5 115.0 L146.9 118.0 L200.4 109.0 L253.8 101.1 L307.3 104.1 L360.7 92.2 L414.2 85.3 L467.6 79.3 L521.1 67.5 L574.5 55.6 L628.0 28.8 L628.0 212.0 L40.0 212.0 Z" fill="url(#ar)"/><path d="M40.0 120.9 L93.5 115.0 L146.9 118.0 L200.4 109.0 L253.8 101.1 L307.3 104.1 L360.7 92.2 L414.2 85.3 L467.6 79.3 L521.1 67.5 L574.5 55.6 L628.0 28.8" class="l1"/>
+<circle cx="628.0" cy="28.8" r="5" class="pt"/><circle cx="628.0" cy="28.8" r="11" class="pt2"/>
+<g transform="translate(510.0 20.8)"><rect width="104" height="40" rx="8" class="tip"/><text x="10" y="16" class="tip1">Dezembro</text><text x="10" y="32" class="tip2">R$ 185 mil</text></g>
+</svg></div>
+          <div class="bloco"><div class="bt"><b>Vendas por canal</b></div><div class="rs"><svg viewBox="0 0 140 140" class="rosca" role="img" aria-label="Vendas por canal"><g transform="rotate(-90 70 70)"><circle r="54" cx="70" cy="70" class="d0"/><circle r="54" cx="70" cy="70" class="d1" stroke-dasharray="140.5 339.3" stroke-dashoffset="0.0"/><circle r="54" cx="70" cy="70" class="d2" stroke-dasharray="110.0 339.3" stroke-dashoffset="-142.5"/><circle r="54" cx="70" cy="70" class="d3" stroke-dasharray="82.8 339.3" stroke-dashoffset="-254.5"/></g><text x="70" y="66" text-anchor="middle" class="rv">1.932</text><text x="70" y="84" text-anchor="middle" class="rl">pedidos</text></svg><ul class="leg"><li><i class="d1"></i>Site<b>42%</b></li><li><i class="d2"></i>WhatsApp<b>33%</b></li><li><i class="d3"></i>Loja física<b>25%</b></li></ul></div></div>
         </div>
-        <div class="barras" aria-hidden="true">
-          <div style="--h:48%"><span>Jun</span></div><div style="--h:56%"><span>Jul</span></div><div style="--h:52%"><span>Ago</span></div><div style="--h:68%"><span>Set</span></div><div style="--h:74%"><span>Out</span></div><div class="on" style="--h:88%"><span>Nov</span></div>
+        <div class="pd-bot">
+          <div class="bloco meta"><div class="bt"><b>Meta de dezembro</b><span>R$ 200 mil</span></div><div class="mbar"><em style="width:92%"></em></div><div class="mrow"><span><b>92%</b> atingido</span><span>Faltam R$ 15,4 mil · 23 dias</span></div></div>
+          <div class="bloco"><div class="bt"><b>Mais vendidos</b></div><ul class="top"><li><span>Kit Premium</span><i><em style="width:91%"></em></i><b>38%</b></li><li><span>Plano Mensal</span><i><em style="width:65%"></em></i><b>27%</b></li><li><span>Serviço Completo</span><i><em style="width:46%"></em></i><b>19%</b></li><li><span>Avulso</span><i><em style="width:38%"></em></i><b>16%</b></li></ul></div>
         </div>
         <figcaption>Exemplo com dados fictícios</figcaption>
       </figure>
+      <ul class="dash-pe">
+        <li><b>Vendas e metas</b>Faturamento, pedidos e quanto falta para bater a meta.</li>
+        <li><b>Clientes</b>Novos, ativos e os que pararam de comprar.</li>
+        <li><b>Financeiro</b>Entradas, saídas e quanto sobra no fim do mês.</li>
+        <li><b>O que você precisar</b>Atendimento, estoque, equipe, anúncios e muito mais.</li>
+      </ul>
+      <a class="btn btn-ink" data-zap="Ol%C3%A1%21%20Vi%20os%20dashboards%20no%20site%20da%20DayIA%20e%20gostaria%20de%20saber%20mais." href="#">Quero um dashboard</a>
     </div>
   </section>
 
