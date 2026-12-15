@@ -340,7 +340,21 @@ footer{background:#0D0D0D;color:#EDE6D8}header nav a:not(.btn):hover,header nav 
 .vitrine a:hover i,.vitrine a:focus-visible i{background:#B8892A;border-color:#B8892A;transform:translateX(3px)!important}
 .vitrine a:hover i::after,.vitrine a:focus-visible i::after{border-color:#fff}
 .vitrine a:hover span b{color:#8C6A1F}
-.btn-ink{border:2px solid #D8B45E!important;box-shadow:0 0 0 3px rgba(216,180,94,.15)}.btn-ink:hover,.btn-ink:active{border-color:#B8892A!important}</style><style>.btn-ink{background:#141414!important}</style></head>
+.btn-ink{border:2px solid #D8B45E!important;box-shadow:0 0 0 3px rgba(216,180,94,.15)}.btn-ink:hover,.btn-ink:active{border-color:#B8892A!important}</style><style>.btn-ink{background:#141414!important}</style><style>
+.menu-btn{display:none;width:44px;height:44px;border:1.5px solid #D8B45E;border-radius:12px;background:transparent;flex-direction:column;justify-content:center;align-items:center;gap:5px;cursor:pointer;padding:0}
+.menu-btn span{display:block;width:20px;height:2px;background:#D8B45E;border-radius:2px;transition:transform .25s,opacity .25s}
+header.aberto .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.aberto .menu-btn span:nth-child(2){opacity:0}
+header.aberto .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media (max-width:860px){
+ .menu-btn{display:flex}
+ header{position:sticky}
+ header nav{display:none}
+ header.aberto nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;background:#141414;padding:6px 24px 18px;box-shadow:0 18px 30px -12px rgba(0,0,0,.5)}
+ header.aberto nav a:not(.btn){display:block!important;padding:15px 2px;border-bottom:1px solid #2E2E2E;font-size:1.08rem}
+ header.aberto nav a:not(.btn):last-of-type{border-bottom:0}
+}
+</style></head>
 <body class="brilho">
 <div id="intro" aria-hidden="true">
   <div class="by"><span class="marca mono"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset=".38" style="stop-color:var(--accent)"/><stop offset=".5" stop-color="#ECCF8A"/><stop offset=".62" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent)"/><animateTransform attributeName="gradientTransform" type="translate" values="-1.2 0;1.2 0;1.2 0" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#gd1)" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#gd1)" stroke-width=".8" opacity=".6"/><text x="50" y="71" text-anchor="middle" font-size="60" fill="url(#gd1)" style="font-family:var(--f-title);font-weight:var(--t-weight)">D</text></svg><span>Day<em class="ia">IA</em></span></span></div>
@@ -355,6 +369,7 @@ footer{background:#0D0D0D;color:#EDE6D8}header nav a:not(.btn):hover,header nav 
 <header>
   <div class="wrap bar">
     <a class="logo" href="#inicio" aria-label="DayIA, início"><span class="marca mono"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset=".38" style="stop-color:var(--accent)"/><stop offset=".5" stop-color="#ECCF8A"/><stop offset=".62" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent)"/><animateTransform attributeName="gradientTransform" type="translate" values="-1.2 0;1.2 0;1.2 0" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#gd1)" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#gd1)" stroke-width=".8" opacity=".6"/><text x="50" y="71" text-anchor="middle" font-size="60" fill="url(#gd1)" style="font-family:var(--f-title);font-weight:var(--t-weight)">D</text></svg><span>Day<em class="ia">IA</em></span></span></a>
+    <button class="menu-btn" type="button" aria-label="Abrir o menu" aria-expanded="false"><span></span><span></span><span></span></button>
     <nav aria-label="Menu principal">
       <a href="#servicos">Serviços</a>
       <a href="#mentoria">Mentoria</a>
@@ -583,5 +598,5 @@ document.querySelectorAll("[data-zap]").forEach(function(a){a.href=ZAP+(a.datase
 
 </script>
 
-<script>document.querySelectorAll("header nav a[href^='#']").forEach(function(a){a.addEventListener("click",function(){document.querySelectorAll("header nav a.on").forEach(function(x){x.classList.remove("on")});a.classList.add("on")})});</script></body>
+<script>document.querySelectorAll("header nav a[href^='#']").forEach(function(a){a.addEventListener("click",function(){document.querySelectorAll("header nav a.on").forEach(function(x){x.classList.remove("on")});a.classList.add("on")})});</script><script>(function(){var h=document.querySelector("header"),b=h&&h.querySelector(".menu-btn");if(!b)return;b.addEventListener("click",function(){var a=h.classList.toggle("aberto");b.setAttribute("aria-expanded",a)});h.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("aberto");b.setAttribute("aria-expanded","false")})})})();</script></body>
 </html>
