@@ -322,7 +322,24 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 if(h.indexOf('wa.me')>-1||h.indexOf('whatsapp.com')>-1)gtag('event','clique_whatsapp',{pagina:location.pathname,texto:t});
 else if(h.indexOf('github.io')>-1||h.indexOf('app.dayia.com.br')>-1)gtag('event','clique_ferramenta',{pagina:location.pathname,texto:t,destino:h});},true);
 </script>
-</head>
+<style id="prevA">:root{--bg:#EFE6D6;--alt:#E5D9C3;--paper:#FBF8F2;--ink2:#262C35;--muted:#4D4840;--line:#D8CBB3}
+header{background:#EFE6D6!important}</style><style id="prevB">
+#mentoria,#dashboards,#contato,header{--bg:#18283D;--alt:#18283D;--paper:#22344C;--ink:#F5F0E6;--ink2:#E2DBCE;--muted:#C2B9AA;--line:#34465E}
+#mentoria,#dashboards,#contato{background:#18283D;color:#F5F0E6}
+header{background:#18283D!important;color:#F5F0E6} header nav a:not(.btn){color:#F5F0E6!important} header .btn-ink{background:transparent!important;color:#D8B45E!important;border:1.5px solid #D8B45E!important}
+#mentoria .btn-ink,#dashboards .btn-ink,#contato .btn-ink{background:#B8892A;color:#fff;border-color:#B8892A}
+#mentoria .mentoria{background:#22344C;border-color:#34465E}
+footer{background:#121E2E;color:#EDE6D8}header nav a:not(.btn):hover,header nav a:not(.btn):active,header nav a:not(.btn):focus-visible,header nav a.on{color:#D8B45E!important}header nav a:not(.btn){transition:color .2s}header .btn-ink:hover,header .btn-ink:active,header .btn-ink:focus-visible,.btn-ink:hover,.btn-ink:active{background:#B8892A!important;border-color:#B8892A!important;color:#fff!important}.btn-ink{transition:background .2s,border-color .2s}.zap-fixo{background:#25D366!important;border:2px solid #fff;width:56px!important;height:56px!important;transition:transform .2s}.zap-fixo svg,.zap-fixo svg *{fill:#fff;color:#fff}.zap-fixo:hover,.zap-fixo:active{transform:scale(1.08)}footer .marca{color:#F5F0E6!important}body .dest,body.brilho .dest{font-style:normal!important;background:none!important;-webkit-text-fill-color:currentColor!important;color:#B8892A!important;animation:none!important}.vitrine a{padding:14px 14px;margin:0 -14px;border-radius:14px;border-top:1px solid var(--line);transition:background .25s}
+.vitrine a+a{margin-top:2px}
+.vitrine a i{font-size:0;flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid #D8B45E;position:relative;transition:background .25s,border-color .25s,transform .25s!important}
+.vitrine a i::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;border-right:2px solid #B8892A;border-top:2px solid #B8892A;transform:translate(-65%,-50%) rotate(45deg);transition:border-color .25s}
+.vitrine a span b{transition:color .25s}
+.vitrine a:hover,.vitrine a:focus-visible{background:#F4EAD4;border-top-color:transparent}
+.vitrine a:hover+a{border-top-color:transparent}
+.vitrine a:hover i,.vitrine a:focus-visible i{background:#B8892A;border-color:#B8892A;transform:translateX(3px)!important}
+.vitrine a:hover i::after,.vitrine a:focus-visible i::after{border-color:#fff}
+.vitrine a:hover span b{color:#8C6A1F}
+.btn-ink{border:2px solid #D8B45E!important;box-shadow:0 0 0 3px rgba(216,180,94,.15)}.btn-ink:hover,.btn-ink:active{border-color:#B8892A!important}</style></head>
 <body class="brilho">
 <div id="intro" aria-hidden="true">
   <div class="by"><span class="marca mono"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gd1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset=".38" style="stop-color:var(--accent)"/><stop offset=".5" stop-color="#ECCF8A"/><stop offset=".62" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent)"/><animateTransform attributeName="gradientTransform" type="translate" values="-1.2 0;1.2 0;1.2 0" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#gd1)" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#gd1)" stroke-width=".8" opacity=".6"/><text x="50" y="71" text-anchor="middle" font-size="60" fill="url(#gd1)" style="font-family:var(--f-title);font-weight:var(--t-weight)">D</text></svg><span>Day<em class="ia">IA</em></span></span></div>
@@ -343,7 +360,6 @@ else if(h.indexOf('github.io')>-1||h.indexOf('app.dayia.com.br')>-1)gtag('event'
       <a href="#sob-medida">Sob medida</a>
       <a href="#apps">Soluções</a>
       <a href="#contato">Contato</a>
-      <a class="btn btn-ink" data-zap href="#">WhatsApp</a>
     </nav>
   </div>
 </header>
@@ -566,5 +582,5 @@ document.querySelectorAll("[data-zap]").forEach(function(a){a.href=ZAP+(a.datase
 
 </script>
 
-</body>
+<script>document.querySelectorAll("header nav a[href^='#']").forEach(function(a){a.addEventListener("click",function(){document.querySelectorAll("header nav a.on").forEach(function(x){x.classList.remove("on")});a.classList.add("on")})});</script></body>
 </html>
