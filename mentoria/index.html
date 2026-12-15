@@ -282,7 +282,25 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 if(h.indexOf('wa.me')>-1||h.indexOf('whatsapp.com')>-1)gtag('event','clique_whatsapp',{pagina:location.pathname,texto:t});
 else if(h.indexOf('github.io')>-1||h.indexOf('app.dayia.com.br')>-1)gtag('event','clique_ferramenta',{pagina:location.pathname,texto:t,destino:h});},true);
 </script>
-</head>
+<style>
+.fcont{margin:56px auto 0;max-width:640px;background:#141414;border:2px solid #D8B45E;border-radius:22px;padding:34px 30px;color:#F5F0E6;box-shadow:0 24px 50px -28px rgba(0,0,0,.5)}
+.fcont .k{margin:0 0 6px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#D8B45E;font-weight:700}
+.fcont h3{margin:0 0 8px;font-size:1.7rem;color:#F5F0E6}
+.fcont .sub{margin:0 0 22px;color:#D9D2C5}
+.fcont label{display:block;font-weight:600;margin:0 0 7px;color:#F5F0E6}
+.fcont label span{color:#B9B1A3;font-weight:400}
+.fcont input,.fcont textarea{width:100%;box-sizing:border-box;padding:15px 16px;border-radius:12px;border:1.5px solid #D8B45E;background:#1E1E1E;color:#fff;font:inherit;font-size:1.05rem;margin-bottom:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fcont input::placeholder{color:#8F877A}
+.fcont input:focus{border-color:#ECCF8A;box-shadow:0 0 0 3px rgba(216,180,94,.25)}
+.fcont .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fcont button{width:100%;padding:17px;border:1.5px solid #D8B45E;border-radius:999px;background:#B8892A;color:#fff;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;transition:background .2s}
+.fcont button:hover{background:#A6781F}
+.fcont button[disabled]{opacity:.7;cursor:wait}
+.fcont .nota{margin:12px 0 0;text-align:center;font-size:.85rem;color:#B9B1A3}
+.fcont .erro{color:#F2B8A8;font-size:.92rem;margin:-6px 0 12px;display:none}
+.fcont .ok{display:none;text-align:center;padding:10px 0}
+.fcont .ok b{display:block;font-size:1.5rem;color:#D8B45E;margin-bottom:8px}
+</style></head>
 <body class="brilho">
 <div id="intro" aria-hidden="true"><div class="by"><span class="marca mono"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="gd3" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--accent)"/><stop offset=".38" style="stop-color:var(--accent)"/><stop offset=".5" stop-color="#ECCF8A"/><stop offset=".62" style="stop-color:var(--accent)"/><stop offset="1" style="stop-color:var(--accent)"/><animateTransform attributeName="gradientTransform" type="translate" values="-1.2 0;1.2 0;1.2 0" keyTimes="0;.6;1" dur="6s" repeatCount="indefinite"/></linearGradient></defs><circle cx="50" cy="50" r="46" fill="none" stroke="url(#gd3)" stroke-width="3"/><circle cx="50" cy="50" r="40" fill="none" stroke="url(#gd3)" stroke-width=".8" opacity=".6"/><text x="50" y="71" text-anchor="middle" font-size="60" fill="url(#gd3)" style="font-family:var(--f-title);font-weight:var(--t-weight)">D</text></svg><span>Day<em class="ia">IA</em></span></span></div></div>
 <script>
@@ -345,7 +363,25 @@ else if(h.indexOf('github.io')>-1||h.indexOf('app.dayia.com.br')>-1)gtag('event'
         <li><h3>Aulas práticas</h3><p>Encontros online, de onde você estiver, ou presenciais em Campinas e região, sempre fazendo no seu próprio projeto.</p></li>
         <li><h3>Você sai sabendo fazer</h3><p>No fim, o seu app ou site está pronto, e você sabe criar outros sozinho.</p></li>
       </ol>
-      <div class="convite" style="margin-top:56px">
+      <form class="fcont" id="fcont" novalidate>
+        <div class="campos">
+          <p class="k">Prefere que a gente chame você?</p>
+          <h3>Deixe o seu WhatsApp</h3>
+          <p class="sub">A Day chama você para explicar como funciona a mentoria, sem compromisso.</p>
+          <label for="fc-nome">Seu nome</label>
+          <input id="fc-nome" name="nome" autocomplete="name" maxlength="80" placeholder="Como você se chama?" required>
+          <label for="fc-tel">Seu WhatsApp</label>
+          <input id="fc-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(00) 00000-0000" required>
+          <label for="fc-obj">O que você quer aprender? <span>(opcional)</span></label>
+          <input id="fc-obj" name="obj" maxlength="300" placeholder="Ex.: usar IA no trabalho, criar um site...">
+          <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="erro" id="fc-erro"></p>
+          <button type="submit">Quero que me chamem</button>
+          <p class="nota">Seus dados ficam só com a DayIA.</p>
+        </div>
+        <div class="ok" id="fc-ok"><b>Recebido!</b>A Day vai chamar você no WhatsApp em breve.</div>
+      </form>
+      <div class="convite" style="margin-top:32px">
         <div><b>Quer aprender a criar com IA?</b><p>Chame no WhatsApp e conte o seu objetivo. O valor depende dos temas escolhidos.</p></div>
         <a class="btn btn-ink" data-zap href="#">Falar com a DayIA</a>
       </div>
@@ -374,5 +410,20 @@ document.querySelectorAll("[data-zap]").forEach(function(a){a.href=ZAP+(a.datase
    else if(t)f.appendChild(document.createTextNode(t));});n.parentNode.replaceChild(f,n);});
  document.querySelectorAll('.btn').forEach(function(b){if(!b.querySelector('.nome'))return;var s=document.createElement('span');Array.from(b.childNodes).forEach(function(c){if(!(c.classList&&c.classList.contains('z')))s.appendChild(c);});b.appendChild(s);});})();
 </script>
-</body>
+<script>
+(function(){var URL_CONTATO="https://script.google.com/macros/s/AKfycbzlBIkQayUaR3VjctsBA_x7n4BR3xtjPP-lrJhxkJNfCphkhDA6OTFywLkP4AQuTVXQdw/exec";var f=document.getElementById("fcont");if(!f)return;
+var tel=f.querySelector("#fc-tel"),er=f.querySelector("#fc-erro");
+tel.addEventListener("input",function(){var d=tel.value.replace(/\D/g,"").slice(0,11),r=d;
+ if(d.length>2)r="("+d.slice(0,2)+") "+d.slice(2);if(d.length>7)r="("+d.slice(0,2)+") "+d.slice(2,d.length-4)+"-"+d.slice(-4);tel.value=r;});
+f.addEventListener("submit",function(e){e.preventDefault();er.style.display="none";
+ var nome=f.nome.value.trim(),t=tel.value.replace(/\D/g,"");
+ if(nome.length<2){er.textContent="Escreva o seu nome.";er.style.display="block";f.nome.focus();return;}
+ if(t.length<10){er.textContent="Confira o seu WhatsApp, com DDD.";er.style.display="block";tel.focus();return;}
+ var b=f.querySelector("button");b.disabled=true;b.textContent="Enviando...";
+ fetch(URL_CONTATO,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nome:nome,tel:t,obj:f.obj.value.trim(),site:f.site.value,origem:"Mentoria"})})
+ .then(function(){f.querySelector(".campos").style.display="none";document.getElementById("fc-ok").style.display="block";
+   try{gtag("event","formulario_mentoria",{pagina:location.pathname})}catch(x){}})
+ .catch(function(){b.disabled=false;b.textContent="Quero que me chamem";er.textContent="Não deu para enviar agora. Tente de novo ou chame no WhatsApp.";er.style.display="block";});
+});})();
+</script></body>
 </html>
