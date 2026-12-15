@@ -371,7 +371,7 @@ else if(h.indexOf('github.io')>-1||h.indexOf('app.dayia.com.br')>-1)gtag('event'
           <label for="fc-nome">Seu nome</label>
           <input id="fc-nome" name="nome" autocomplete="name" maxlength="80" placeholder="Como você se chama?" required>
           <label for="fc-tel">Seu WhatsApp</label>
-          <input id="fc-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(00) 00000-0000" required>
+          <input id="fc-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="20" placeholder="DDD + número: (11) 91234-5678" required>
           <label for="fc-obj">O que você quer aprender? <span>(opcional)</span></label>
           <input id="fc-obj" name="obj" maxlength="300" placeholder="Ex.: usar IA no trabalho, criar um site...">
           <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -413,10 +413,10 @@ document.querySelectorAll("[data-zap]").forEach(function(a){a.href=ZAP+(a.datase
 <script>
 (function(){var URL_CONTATO="https://script.google.com/macros/s/AKfycbzlBIkQayUaR3VjctsBA_x7n4BR3xtjPP-lrJhxkJNfCphkhDA6OTFywLkP4AQuTVXQdw/exec";var f=document.getElementById("fcont");if(!f)return;
 var tel=f.querySelector("#fc-tel"),er=f.querySelector("#fc-erro");
-tel.addEventListener("input",function(){var d=tel.value.replace(/\D/g,"").slice(0,11),r=d;
+tel.addEventListener("input",function(){var d=tel.value.replace(/\D/g,"");if(d.length>11&&d.indexOf("55")===0)d=d.slice(2);if(d.length>11&&d.charAt(0)==="0")d=d.slice(1);d=d.slice(0,11);var r=d;
  if(d.length>2)r="("+d.slice(0,2)+") "+d.slice(2);if(d.length>7)r="("+d.slice(0,2)+") "+d.slice(2,d.length-4)+"-"+d.slice(-4);tel.value=r;});
 f.addEventListener("submit",function(e){e.preventDefault();er.style.display="none";
- var nome=f.nome.value.trim(),t=tel.value.replace(/\D/g,"");
+ var nome=f.nome.value.trim(),t=tel.value.replace(/\D/g,"");if(t.length>11&&t.indexOf("55")===0)t=t.slice(2);
  if(nome.length<2){er.textContent="Escreva o seu nome.";er.style.display="block";f.nome.focus();return;}
  if(t.length<10){er.textContent="Confira o seu WhatsApp, com DDD.";er.style.display="block";tel.focus();return;}
  var b=f.querySelector("button");b.disabled=true;b.textContent="Enviando...";
