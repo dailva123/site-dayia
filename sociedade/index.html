@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0E2238;--navy2:#13314d;--sky:#82D2FF;--sun:#F4B400;--bg:#F4F7FB;--card:#fff;--line:#DCE5EF;--txt:#1b2b3d;--muted:#5c6f84;--ok:#1FA855;--bad:#D64545;--you:#0E2238;--her:#1565C0}
+:root{--navy:#141414;--navy2:#13314d;--sky:#82D2FF;--sun:#F4B400;--bg:#F8F3EA;--card:#fff;--line:#DCE5EF;--txt:#1b2b3d;--muted:#5c6f84;--ok:#1FA855;--bad:#D64545;--you:#141414;--her:#1565C0}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--txt);font:16px/1.5 "Nunito Sans",system-ui,sans-serif}
@@ -18,7 +18,7 @@ header{background:var(--navy);color:#fff;padding:22px 16px 18px}
 .top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .top img{height:44px}
 .top h1{color:#fff;font-size:22px}
-.top p{margin:2px 0 0;color:#CFE2F2;font-size:14px}
+.top p{margin:2px 0 0;color:#EADFC9;font-size:14px}
 .tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px;align-items:center}
 .tools input[type=search]{flex:1;min-width:220px;border:0;border-radius:12px;padding:12px 14px;font:inherit}
 .pct{display:flex;align-items:center;gap:8px;background:var(--navy2);border-radius:12px;padding:6px 12px;color:#fff;font-weight:700}
@@ -54,7 +54,7 @@ tfoot td{font-weight:800;background:#F8FAFD;border-bottom:0}
 .card{border-radius:14px;padding:14px 16px;background:var(--bg);border:1px solid var(--line)}
 .card small{display:block;color:var(--muted);font-weight:700;font-size:13px}
 .card b{display:block;font:800 24px Poppins;color:var(--navy);margin-top:2px}
-.card.y{background:var(--navy)}.card.y small{color:#CFE2F2}.card.y b{color:#fff}
+.card.y{background:var(--navy)}.card.y small{color:#EADFC9}.card.y b{color:#fff}
 .card.h{background:#E3F0FC;border-color:#B9D8F5}.card.h b{color:var(--her)}
 .card .pos{color:var(--ok)}.card .neg{color:var(--bad)}
 .row-acts{margin-top:12px;display:flex;gap:8px;flex-wrap:wrap}
@@ -75,7 +75,7 @@ mark{background:#FFE58A;border-radius:3px}
 .resumo{margin-top:14px;border-radius:14px;background:var(--navy);color:#fff;padding:16px 18px;font-size:16px}
 .resumo b{color:var(--sun)}.resumo .big{font:800 26px Poppins,sans-serif;color:#fff;display:block;margin:4px 0}
 .resumo .lado{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}.resumo .lado div{flex:1;min-width:130px;background:rgba(255,255,255,.1);border-radius:10px;padding:10px 12px}
-.resumo .lado small{display:block;color:#CFE2F2;font-weight:700;font-size:13px}.resumo .lado strong{font:800 20px Poppins,sans-serif}
+.resumo .lado small{display:block;color:#EADFC9;font-weight:700;font-size:13px}.resumo .lado strong{font:800 20px Poppins,sans-serif}
 details.hist{margin-top:14px}details.hist summary{cursor:pointer;font-weight:800;color:var(--navy);padding:8px 0}
 footer{color:var(--muted);font-size:13px;text-align:center;padding:10px 16px 30px}
 @media (max-width:640px){header{padding:18px 0 14px}.top h1{font-size:19px}section{padding:16px;border-radius:14px}.card b{font-size:21px}}
@@ -285,7 +285,7 @@ function caixa(){
   var fm=document.getElementById("fatMes");if(document.activeElement!==fm){var f=(S.meses[MES]||{}).f;fm.value=f?br(num(f)):""}
   var r=somaMes(MES,a);
   var msg=!r.tem?'Ainda não foi anotado quanto ela pagou neste mês. Por enquanto a parte dela é <b>'+pctTxt(b)+'</b>.'
-    :'Ela pagou <b>'+R(r.pago)+'</b> de <b>'+R(r.deve)+'</b>. A parte dela neste mês fica:<span class="big">'+pctTxt(r.pe)+(Math.abs(r.pe-b)>1e-9?' <small style="font-size:15px;font-weight:600;color:#CFE2F2">(em vez de '+pctTxt(b)+')</small>':'')+'</span>';
+    :'Ela pagou <b>'+R(r.pago)+'</b> de <b>'+R(r.deve)+'</b>. A parte dela neste mês fica:<span class="big">'+pctTxt(r.pe)+(Math.abs(r.pe-b)>1e-9?' <small style="font-size:15px;font-weight:600;color:#EADFC9">(em vez de '+pctTxt(b)+')</small>':'')+'</span>';
   msg+='<div class="lado"><div><small>Sua parte do que entrou</small><strong>'+R(r.fa-r.ela)+'</strong></div><div><small>Parte dela do que entrou</small><strong>'+R(r.ela)+'</strong></div></div>';
   document.getElementById("resumo").innerHTML=msg;
   var ms={};ms[mesAtual()]=1;Object.keys(S.pagos).forEach(function(m){ms[m]=1});Object.keys(S.meses).forEach(function(m){ms[m]=1});

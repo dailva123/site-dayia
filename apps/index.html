@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Central DayIA"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Montserrat:wght@400;500;600;700&display=swap">
 <style>
-:root{--bg:#F3F5F9;--ink:#0E2238;--muted:#5A6B80;--line:#E2E7EF;--navy:#0E2238;--sun:#F4B400;--skyl:#82D2FF;
+:root{--bg:#F3F5F9;--ink:#141414;--muted:#5A6B80;--line:#E2E7EF;--navy:#141414;--sun:#F4B400;--skyl:#82D2FF;
   --f-d:"Poppins","Segoe UI",system-ui,sans-serif;--f-b:"Nunito Sans","Segoe UI",system-ui,sans-serif;color-scheme:light}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--f-b);-webkit-font-smoothing:antialiased}
@@ -22,7 +22,7 @@ h1,h2{font-family:var(--f-d);margin:0;letter-spacing:-.01em}
 #intro.fim{opacity:0;pointer-events:none}
 #intro .quadro{width:76px;height:76px;background:#fff;border-radius:16px;padding:7px;box-shadow:0 10px 30px rgba(0,0,0,.3);animation:cresce 1.4s cubic-bezier(.2,.8,.2,1) forwards}
 #intro .quadro img{width:100%;height:100%;display:block;border-radius:10px}
-#intro .by{position:absolute;display:flex;align-items:center;gap:10px;font-size:22px;color:#CFE2F2;opacity:0;transition:opacity .45s ease}
+#intro .by{position:absolute;display:flex;align-items:center;gap:10px;font-size:22px;color:#EADFC9;opacity:0;transition:opacity .45s ease}
 #intro .by img{height:40px;width:auto;display:block}
 #intro.passo2 .quadro{opacity:0;transition:opacity .3s}
 #intro.passo2 .by{opacity:1}
@@ -67,21 +67,21 @@ dialog h3{font:600 19px var(--f-d);margin:0 0 8px}dialog ol{padding-left:20px;ma
 .ok{border:0;background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;font-weight:800;cursor:pointer;float:right}
 @media (max-width:420px){.topo .lg{display:none}.topo .sm{display:inline}.topo small{display:none}.topo b{font-size:16px}.topo img{height:26px}.inst{padding:6px 10px}}
 @media (min-width:600px){.grade{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}.app i{width:72px;height:72px;font-size:35px}}
-.dest{background:linear-gradient(160deg,#0E2238,#1B3A5E);color:#fff;border-radius:20px;padding:16px;margin-bottom:26px;box-shadow:0 10px 30px rgba(14,34,56,.25)}
-.dest h2{color:#fff;margin-bottom:4px}.dest .sub{color:#B9CCE2;font-size:14px;margin:0 0 12px}
+.dest{background:linear-gradient(160deg,#141414,#1B3A5E);color:#fff;border-radius:20px;padding:16px;margin-bottom:26px;box-shadow:0 10px 30px rgba(14,34,56,.25)}
+.dest h2{color:#fff;margin-bottom:4px}.dest .sub{color:#D8CBB3;font-size:14px;margin:0 0 12px}
 .dest .vb{display:flex;gap:14px;flex-wrap:wrap;align-items:flex-start}
 .dest video{width:150px;aspect-ratio:9/16;border-radius:14px;background:#000;flex:0 0 auto}
 .dest .lado{flex:1;min-width:200px}
-.dest .tt{font-weight:800;font-size:17px;margin-bottom:2px}.dest .ft{color:#B9CCE2;font-size:13px;margin-bottom:12px}
+.dest .tt{font-weight:800;font-size:17px;margin-bottom:2px}.dest .ft{color:#D8CBB3;font-size:13px;margin-bottom:12px}
 .dest .bt{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:14px;padding:13px;font:800 15.5px var(--f-b,inherit);cursor:pointer;margin-bottom:8px}
 .dest .wa{background:#25D366;color:#0B2E18}.dest .cp{background:rgba(255,255,255,.12);color:#fff}
 .dest details{margin-top:6px}.dest summary{cursor:pointer;font-weight:700;color:#F4B400;font-size:14px}
 .dest pre{white-space:pre-wrap;font:14px/1.45 inherit;background:rgba(255,255,255,.08);border-radius:12px;padding:12px;margin:8px 0 0}
 .dest .av{background:#FBF0D9;color:#8A5A12;border-radius:12px;padding:10px 12px;font-size:13.5px;margin-top:8px}
-#toastC{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#0E2238;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+#toastC{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#141414;color:#fff;padding:10px 16px;border-radius:999px;font-weight:700;font-size:14px;z-index:99;box-shadow:0 10px 30px rgba(0,0,0,.3)}
 </style>
 <style id="tema-central">
-:root{--bg:#FAF8F4;--ink:#17202B;--muted:#6F6A62;--line:#E7E1D6;--navy:#17202B;--sun:#B8892A;--skyl:#D9C59A;--f-d:"Playfair Display",Georgia,serif;--f-b:"Montserrat","Segoe UI",system-ui,sans-serif}
+:root{--bg:#FAF8F4;--ink:#141414;--muted:#6F6A62;--line:#E7E1D6;--navy:#141414;--sun:#B8892A;--skyl:#D9C59A;--f-d:"Playfair Display",Georgia,serif;--f-b:"Montserrat","Segoe UI",system-ui,sans-serif}
 body{font-variant-numeric:lining-nums;font-size:14.5px}
 header{background:#FAF8F4!important;color:var(--ink)!important;border-bottom:1px solid #E2D2AC}
 .topo .mono{width:46px;height:46px;flex:none;display:block}
@@ -98,9 +98,9 @@ h2{font-weight:600}
 .cd .s{color:#8A6518!important;font-weight:700!important}
 .cd .ab{background:#fff!important;border:1px solid #B8892A;color:#8A6518!important;font-weight:700!important}
 .app span,.app small{font-weight:600!important}
-.ok{background:#17202B!important}
+.ok{background:#141414!important}
 dialog::backdrop{background:rgba(23,32,43,.45)!important}
-#toastC{background:#17202B!important}
+#toastC{background:#141414!important}
 .dest{background:#fff!important;color:var(--ink)!important;border:1px solid #D9C59A;box-shadow:none!important}
 .dest h2{color:var(--ink)!important}.dest .sub,.dest .ft{color:var(--muted)!important}
 .dest .cp{background:#F3EFE7!important;color:var(--ink)!important}.dest summary{color:#8A6518!important}.dest pre{background:#F3EFE7!important}
@@ -142,7 +142,7 @@ var D={"apps": [{"id": "painel", "n": "Painel da Day", "s": "Posts, agenda e lin
         h+='<section class="dest"><h2>'+(v.h?esc(v.h):'🎬 Vídeo para enviar')+'</h2><p class="sub">'+(v.sub?esc(v.sub):'O vídeo novo e a mensagem pronta. Toque em enviar e escolha o cliente no WhatsApp.')+'</p>'+
           '<div class="vb">'+(v.img?'<a href="'+esc(v.v)+'" target="_blank" rel="noopener"><img src="'+esc(v.v)+'" alt="Os modelos de cartão" style="width:150px;aspect-ratio:9/16;object-fit:cover;object-position:top;border-radius:14px;display:block;background:#fff"></a>':'<video controls playsinline preload="metadata" src="'+esc(v.v)+'#t=2.5"></video>')+'<div class="lado">'+
           '<div class="tt">'+esc(v.t)+'</div><div class="ft">'+esc(v.f)+'</div>'+
-          '<button class="bt wa" type="button" data-env="'+i+'">'+(v.arq&&v.arq.length?'📲 1. Enviar foto + mensagem':(v.img?'📲 Enviar foto + mensagem':'📲 Enviar vídeo + mensagem'))+'</button>'+(v.arq&&v.arq.length?'<button class="bt cp" type="button" data-pdf="'+i+'" style="background:#fff;color:#0E2238">📎 2. Enviar o PDF</button><a class="bt cp" style="background:#fff;color:#0E2238;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=Segue%20o%20arquivo%20para%20impress%C3%A3o%20%28PDF%20com%20os%205%20modelos%2C%20frente%20e%20verso%2C%203%20mm%20de%20sangria%29%3A%0Ahttps%3A//dayia.com.br/cartoes/cartoes-dayia.pdf">🔗 Ou mande o link do PDF</a>':'')+'<button class="bt cp" type="button" data-cop="'+i+'">📋 Copiar só a mensagem</button>'+
+          '<button class="bt wa" type="button" data-env="'+i+'">'+(v.arq&&v.arq.length?'📲 1. Enviar foto + mensagem':(v.img?'📲 Enviar foto + mensagem':'📲 Enviar vídeo + mensagem'))+'</button>'+(v.arq&&v.arq.length?'<button class="bt cp" type="button" data-pdf="'+i+'" style="background:#fff;color:#141414">📎 2. Enviar o PDF</button><a class="bt cp" style="background:#fff;color:#141414;text-decoration:none;text-align:center" target="_blank" rel="noopener" href="https://api.whatsapp.com/send?text=Segue%20o%20arquivo%20para%20impress%C3%A3o%20%28PDF%20com%20os%205%20modelos%2C%20frente%20e%20verso%2C%203%20mm%20de%20sangria%29%3A%0Ahttps%3A//dayia.com.br/cartoes/cartoes-dayia.pdf">🔗 Ou mande o link do PDF</a>':'')+'<button class="bt cp" type="button" data-cop="'+i+'">📋 Copiar só a mensagem</button>'+
           '<details><summary>Ver a mensagem</summary><pre>'+esc(v.m)+'</pre></details>'+
           (PODE?'':'<div class="av">Para mandar o vídeo direto no WhatsApp, abra a Central no <b>Chrome</b> (Android) ou no <b>Safari</b> (iPhone), ou pela Central instalada no celular.</div>')+
           '</div></div></section>';hD+=h;h=h0});
@@ -191,8 +191,8 @@ var D={"apps": [{"id": "painel", "n": "Painel da Day", "s": "Posts, agenda e lin
 })();
 </script>
 <script>
-function passo2(t){var e=document.getElementById("passo2");if(!e){e=document.createElement("div");e.id="passo2";e.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:999;background:#0E2238;color:#fff;border-radius:16px;padding:14px;box-shadow:0 12px 34px rgba(0,0,0,.35);font:600 15px system-ui,sans-serif;text-align:center";document.body.appendChild(e)}
- e.innerHTML='✅ Vídeo enviado! Agora mande a mensagem na mesma conversa:<br><button type="button" style="margin-top:10px;width:100%;border:0;border-radius:12px;padding:13px;background:#1FA855;color:#fff;font:800 16px system-ui,sans-serif">💬 2. Enviar a mensagem</button><button type="button" style="margin-top:6px;background:none;border:0;color:#CFE2F2;font:600 13px system-ui,sans-serif">fechar</button>';
+function passo2(t){var e=document.getElementById("passo2");if(!e){e=document.createElement("div");e.id="passo2";e.style.cssText="position:fixed;left:12px;right:12px;bottom:16px;z-index:999;background:#141414;color:#fff;border-radius:16px;padding:14px;box-shadow:0 12px 34px rgba(0,0,0,.35);font:600 15px system-ui,sans-serif;text-align:center";document.body.appendChild(e)}
+ e.innerHTML='✅ Vídeo enviado! Agora mande a mensagem na mesma conversa:<br><button type="button" style="margin-top:10px;width:100%;border:0;border-radius:12px;padding:13px;background:#1FA855;color:#fff;font:800 16px system-ui,sans-serif">💬 2. Enviar a mensagem</button><button type="button" style="margin-top:6px;background:none;border:0;color:#EADFC9;font:600 13px system-ui,sans-serif">fechar</button>';
  var b=e.querySelectorAll("button");e.hidden=false;
  b[0].onclick=function(){if(navigator.share)navigator.share({text:t}).catch(function(){});else location.href="https://api.whatsapp.com/send?text="+encodeURIComponent(t);e.hidden=true};
  b[1].onclick=function(){e.hidden=true}}
