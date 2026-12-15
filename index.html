@@ -354,6 +354,24 @@ header.aberto .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45d
  header.aberto nav a:not(.btn){display:block!important;padding:15px 2px;border-bottom:1px solid #2E2E2E;font-size:1.08rem}
  header.aberto nav a:not(.btn):last-of-type{border-bottom:0}
 }
+</style><style>
+.fcont{margin:56px auto 0;max-width:640px;background:#141414;border:2px solid #D8B45E;border-radius:22px;padding:34px 30px;color:#F5F0E6;box-shadow:0 24px 50px -28px rgba(0,0,0,.5)}
+.fcont .fk{margin:0 0 6px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:#D8B45E;font-weight:700}
+.fcont h3{margin:0 0 8px;font-size:1.7rem;color:#F5F0E6}
+.fcont .sub{margin:0 0 22px;color:#D9D2C5}
+.fcont label{display:block;font-weight:600;margin:0 0 7px;color:#F5F0E6}
+.fcont label span{color:#B9B1A3;font-weight:400}
+.fcont input,.fcont textarea{width:100%;box-sizing:border-box;padding:15px 16px;border-radius:12px;border:1.5px solid #D8B45E;background:#1E1E1E;color:#fff;font:inherit;font-size:1.05rem;margin-bottom:16px;outline:none;transition:border-color .2s,box-shadow .2s}
+.fcont input::placeholder{color:#8F877A}
+.fcont input:focus{border-color:#ECCF8A;box-shadow:0 0 0 3px rgba(216,180,94,.25)}
+.fcont .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.fcont button{width:100%;padding:17px;border:1.5px solid #D8B45E;border-radius:999px;background:#B8892A;color:#fff;font:inherit;font-weight:800;font-size:1.1rem;cursor:pointer;transition:background .2s}
+.fcont button:hover{background:#A6781F}
+.fcont button[disabled]{opacity:.7;cursor:wait}
+.fcont .nota{margin:12px 0 0;text-align:center;font-size:.85rem;color:#B9B1A3}
+.fcont .erro{color:#F2B8A8;font-size:.92rem;margin:-6px 0 12px;display:none}
+.fcont .ok{display:none;text-align:center;padding:10px 0}
+.fcont .ok b{display:block;font-size:1.5rem;color:#D8B45E;margin-bottom:8px}
 </style></head>
 <body class="brilho">
 <div id="intro" aria-hidden="true">
@@ -474,6 +492,24 @@ header.aberto .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45d
           <li>Automatizar posts e redes sociais</li>
         </ul>
       </div>
+      <form class="fcont" id="fcont" novalidate style="margin-top:28px">
+        <div class="campos">
+          <p class="fk">Prefere que a gente chame você?</p>
+          <h3>Deixe o seu WhatsApp</h3>
+          <p class="sub">A Day chama você para explicar como funciona a mentoria, sem compromisso.</p>
+          <label for="fc-nome">Seu nome</label>
+          <input id="fc-nome" name="nome" autocomplete="name" maxlength="80" placeholder="Como você se chama?" required>
+          <label for="fc-tel">Seu WhatsApp</label>
+          <input id="fc-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" maxlength="16" placeholder="(00) 00000-0000" required>
+          <label for="fc-obj">O que você quer aprender? <span>(opcional)</span></label>
+          <input id="fc-obj" name="obj" maxlength="300" placeholder="Ex.: usar IA no trabalho, criar um site...">
+          <input class="hp" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <p class="erro" id="fc-erro"></p>
+          <button type="submit">Quero que me chamem</button>
+          <p class="nota">Seus dados ficam só com a DayIA.</p>
+        </div>
+        <div class="ok" id="fc-ok"><b>Recebido!</b>A Day vai chamar você no WhatsApp em breve.</div>
+      </form>
     </div>
   </section>
 
@@ -598,5 +634,20 @@ document.querySelectorAll("[data-zap]").forEach(function(a){a.href=ZAP+(a.datase
 
 </script>
 
-<script>document.querySelectorAll("header nav a[href^='#']").forEach(function(a){a.addEventListener("click",function(){document.querySelectorAll("header nav a.on").forEach(function(x){x.classList.remove("on")});a.classList.add("on")})});</script><script>(function(){var h=document.querySelector("header"),b=h&&h.querySelector(".menu-btn");if(!b)return;b.addEventListener("click",function(){var a=h.classList.toggle("aberto");b.setAttribute("aria-expanded",a)});h.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("aberto");b.setAttribute("aria-expanded","false")})})})();</script></body>
+<script>document.querySelectorAll("header nav a[href^='#']").forEach(function(a){a.addEventListener("click",function(){document.querySelectorAll("header nav a.on").forEach(function(x){x.classList.remove("on")});a.classList.add("on")})});</script><script>(function(){var h=document.querySelector("header"),b=h&&h.querySelector(".menu-btn");if(!b)return;b.addEventListener("click",function(){var a=h.classList.toggle("aberto");b.setAttribute("aria-expanded",a)});h.querySelectorAll("nav a").forEach(function(a){a.addEventListener("click",function(){h.classList.remove("aberto");b.setAttribute("aria-expanded","false")})})})();</script><script>
+(function(){var URL_CONTATO="https://script.google.com/macros/s/AKfycbzlBIkQayUaR3VjctsBA_x7n4BR3xtjPP-lrJhxkJNfCphkhDA6OTFywLkP4AQuTVXQdw/exec";var f=document.getElementById("fcont");if(!f)return;
+var tel=f.querySelector("#fc-tel"),er=f.querySelector("#fc-erro");
+tel.addEventListener("input",function(){var d=tel.value.replace(/\D/g,"").slice(0,11),r=d;
+ if(d.length>2)r="("+d.slice(0,2)+") "+d.slice(2);if(d.length>7)r="("+d.slice(0,2)+") "+d.slice(2,d.length-4)+"-"+d.slice(-4);tel.value=r;});
+f.addEventListener("submit",function(e){e.preventDefault();er.style.display="none";
+ var nome=f.nome.value.trim(),t=tel.value.replace(/\D/g,"");
+ if(nome.length<2){er.textContent="Escreva o seu nome.";er.style.display="block";f.nome.focus();return;}
+ if(t.length<10){er.textContent="Confira o seu WhatsApp, com DDD.";er.style.display="block";tel.focus();return;}
+ var b=f.querySelector("button");b.disabled=true;b.textContent="Enviando...";
+ fetch(URL_CONTATO,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify({nome:nome,tel:t,obj:f.obj.value.trim(),site:f.site.value,origem:"Mentoria (site principal)"})})
+ .then(function(){f.querySelector(".campos").style.display="none";document.getElementById("fc-ok").style.display="block";
+   try{gtag("event","formulario_mentoria",{pagina:location.pathname})}catch(x){}})
+ .catch(function(){b.disabled=false;b.textContent="Quero que me chamem";er.textContent="Não deu para enviar agora. Tente de novo ou chame no WhatsApp.";er.style.display="block";});
+});})();
+</script></body>
 </html>
