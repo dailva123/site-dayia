@@ -36,7 +36,7 @@ nav a:hover{color:var(--red)}
 .mb i{display:block;width:26px;height:3px;background:#fff;margin:5px 0;border-radius:2px}
 /* hero */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:120px 0 70px;
-background:linear-gradient(90deg,rgba(5,5,6,.96) 0%,rgba(5,5,6,.82) 45%,rgba(5,5,6,.55) 100%),linear-gradient(0deg,#0B0B0C 0%,transparent 35%),url(img/ringue.jpg) center/cover no-repeat,radial-gradient(1000px 600px at 78% 40%,rgba(227,21,31,.35),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(158,11,18,.35),transparent 60%),linear-gradient(180deg,#050505,#0B0B0C)}
+background:linear-gradient(90deg,rgba(5,5,6,.96) 0%,rgba(5,5,6,.82) 45%,rgba(5,5,6,.55) 100%),linear-gradient(0deg,#0B0B0C 0%,transparent 35%),url(img/ringue-v2.jpg) center/cover no-repeat,radial-gradient(1000px 600px at 78% 40%,rgba(227,21,31,.35),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(158,11,18,.35),transparent 60%),linear-gradient(180deg,#050505,#0B0B0C)}
 .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.025) 60px 62px)}
 .hg{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:50px;align-items:center}
 .hero h1{font-size:clamp(46px,7.4vw,96px);font-weight:700}
@@ -334,6 +334,32 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
 .isl b{display:block;font-size:14px}.isl small{color:#888}
 .isl .st{font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;background:#eef9f1;color:#0E7A3A}
 .isl .st.u{background:#f1f1f4;color:#666}
+.plw{display:grid;grid-template-columns:1fr 300px;gap:14px;max-width:1180px;margin:0 auto}
+.pl{max-width:1180px}
+.kb{position:absolute;inset:0;overflow:hidden}.kb img{width:100%;height:100%;object-fit:cover;animation:kb 18s ease-in-out infinite alternate;filter:saturate(1.05) contrast(1.05)}
+@keyframes kb{0%{transform:scale(1.05) translate(0,0)}50%{transform:scale(1.18) translate(-3%,2%)}100%{transform:scale(1.1) translate(3%,-2%)}}
+.scan{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.7),transparent 40%,transparent 80%,rgba(0,0,0,.4))}
+.viewers{position:absolute;top:16px;left:118px;background:rgba(0,0,0,.6);font-size:13px;font-weight:700;padding:6px 12px;border-radius:6px;display:flex;align-items:center;gap:6px}
+.wm{position:absolute;top:12px;right:14px;width:54px;height:54px;clip-path:circle(40.7% at 50% 50%);scale:1.225;opacity:.9}
+.lt{position:absolute;left:4%;right:4%;bottom:46px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;background:linear-gradient(90deg,rgba(10,10,11,.92),rgba(30,6,8,.92),rgba(10,10,11,.92));border:1px solid rgba(255,255,255,.12);border-radius:10px;overflow:hidden}
+.ltf{display:flex;align-items:center;gap:10px;padding:8px 12px}.ltf.r{justify-content:flex-end}
+.ltf img{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #8C9098}
+.ltf b{font-family:Oswald,Arial,sans-serif;text-transform:uppercase;font-size:18px}
+.ltm{text-align:center;background:var(--red);padding:6px 16px;line-height:1.1}
+.ltm small{display:block;font-size:10px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.ltm b{font-family:Oswald,Arial,sans-serif;font-size:16px}.clk{display:block;font-family:Oswald,Arial,sans-serif;font-size:24px}
+.dm{position:absolute;left:0;right:0;bottom:12px;text-align:center;font-size:12px;font-weight:700;color:#E9C46A}
+.chat{background:linear-gradient(180deg,#1E1E22,#141416);border:1px solid var(--line);border-radius:16px;display:flex;flex-direction:column;overflow:hidden;max-height:100%}
+.cth{padding:14px 16px;border-bottom:1px solid var(--line);font-family:Oswald,Arial,sans-serif;text-transform:uppercase;letter-spacing:.06em}
+.ctm{flex:1;overflow:auto;padding:12px 14px;font-size:14px;min-height:240px}
+.ctm div{margin-bottom:9px;animation:fd .3s}.ctm b{color:#ff5a61;margin-right:6px}.ctl{color:var(--mute)}
+@keyframes fd{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.cti{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.cti input{flex:1;min-width:0;padding:10px;border-radius:8px;border:1px solid var(--line);background:#111;color:#fff;font-size:14px}
+.cti button{background:var(--red);border:0;color:#fff;font-weight:800;border-radius:8px;padding:0 12px;cursor:pointer}
+.cti button:disabled,.cti input:disabled{opacity:.5}
+.pnote{text-align:center;color:var(--mute);margin-top:16px}
+@media(max-width:900px){.plv{aspect-ratio:4/3}.plw{grid-template-columns:1fr}.chat{max-height:300px}.ltf b{font-size:13px}.ltf img{width:30px;height:30px}.lt{bottom:34px;left:2%;right:2%}.clk{font-size:18px}.ltm small{display:none}.viewers{left:auto;right:12px;top:auto;bottom:auto;top:52px}.wm{display:none}.dm{font-size:10px;bottom:8px}}
 </style>
 </head>
 <body>
@@ -453,12 +479,20 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
 
 <section class="sec alt" id="aovivo"><div class="wrap">
  <div class="sh rv"><div><div class="k">Pay per view</div><h2>Assista ao vivo aqui no site</h2></div><p>A transmissão passa aqui mesmo, liberada só para quem comprou o pay per view.</p></div>
- <div class="pl rv" id="pl">
-  <div class="plv"><img src="img/ringue.jpg" alt=""><div class="plg"></div>
-   <div class="lock" id="lock"><div class="lk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div><h3>Transmissão exclusiva</h3><p>Para assistir, compre o pay per view. O acesso é liberado na hora.</p><div class="lb"><a class="btn r" href="#comprar" data-ck="ppv">Comprar pay per view</a><button class="btn o" type="button" id="jac">Já comprei</button></div><div class="cod" id="cod"><input placeholder="Digite o seu código de acesso" id="codi"><button class="btn r" type="button" id="codb">Entrar</button></div></div>
-   <div class="onair" id="onair"><span class="live"><i></i>AO VIVO</span><div class="pp"><svg width="44" height="44" viewBox="0 0 24 24" fill="#fff"><path d="M7 4.5v15l12-7.5z"/></svg></div><div class="pn">Aqui entra a transmissão da plataforma que a Revolution Thai já usa</div></div>
+ <div class="pl rv" id="pl"><div class="plw">
+  <div class="plv"><img src="img/ringue-v2.jpg" alt=""><div class="plg"></div>
+   <div class="lock" id="lock"><div class="lk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg></div><h3>Transmissão exclusiva</h3><p>Para assistir, compre o pay per view. O acesso é liberado na hora.</p><div class="lb"><a class="btn r" href="#comprar" data-ck="ppv">Comprar pay per view</a><button class="btn o" type="button" id="jac">Já comprei</button></div><div class="cod" id="cod"><input placeholder="Código de acesso (ex.: RT5-1234)" id="codi"><button class="btn r" type="button" id="codb">Entrar</button></div></div>
+   <div class="onair" id="onair">
+    <div class="kb"><img src="img/ringue-v2.jpg" alt=""></div><div class="scan"></div>
+    <span class="live"><i></i>AO VIVO</span><span class="viewers" id="vw"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><b>1.284</b> assistindo</span>
+    <img class="wm" src="logo-rt.jpg" alt="">
+    <div class="lt"><div class="ltf"><img src="img/bruxo-v2.jpg" alt=""><b>O Bruxo</b></div><div class="ltm"><small>Disputa de cinturão | 60 kg</small><b>ROUND <span id="rd">1</span></b><span class="clk" id="clk">3:00</span></div><div class="ltf r"><b>Allan Turbo</b><img src="img/allan-v2.jpg" alt=""></div></div>
+    <div class="dm">Demonstração: no dia do evento, aqui passa a transmissão de verdade</div>
+   </div>
   </div>
- </div>
+  <div class="chat" id="chat"><div class="cth">Chat ao vivo</div><div class="ctm" id="ctm"><div class="ctl">O chat abre quando a transmissão começa.</div></div><div class="cti"><input placeholder="Escreva no chat" id="cti" disabled><button type="button" id="ctb" disabled>Enviar</button></div></div>
+ </div></div>
+ <p class="pnote rv">Depois da compra, o acesso é liberado na hora com o código que chega no e-mail. Cada código funciona em um aparelho por vez.</p>
 </div></section>
 
 <section class="sec" id="ingressos"><div class="wrap">
@@ -641,12 +675,21 @@ function alertBox(){var b=document.getElementById("ckt");b.style.color="#ff5a5f"
 document.getElementById("ckn2").onclick=function(){var q=document.getElementById("qr");if(!q.childNodes.length){var h="";for(var y=0;y<21;y++)for(var x=0;x<21;x++){var f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);var b=f?((x%6==0||y%6==0||(x>1&&x<5&&y>1&&y<5)||(x>15&&x<19&&y>1&&y<5)||(x>1&&x<5&&y>15&&y<19)||x==20&&y<7||y==20&&x<7||x==14&&y<7||y==14&&x<7)&&!(x==6&&y>6)):((x*7+y*13+x*y)%3==0);h+='<i class="'+(b?"b":"")+'"></i>'}q.innerHTML=h}ckStep(3)};
 document.getElementById("ckn3").onclick=function(){var c="RT5-"+Math.floor(1000+Math.random()*9000);var msg=[];if(CK.ing)msg.push(CK.ing+" ingresso"+(CK.ing>1?"s":""));if(CK.ppv)msg.push("pay per view");document.getElementById("ckok").textContent="Você comprou "+msg.join(" e ")+". O comprovante chega no seu e-mail e no WhatsApp.";document.getElementById("tkt").innerHTML="<b>REVOLUTION THAI | 5 ANOS</b><br>20 de março de 2027 | Clube Fonte São Paulo<br>Código: <b>"+c+"</b>"+(CK.ppv?"<br><span style='color:#3DDC84;font-weight:700'>Pay per view liberado neste aparelho</span>":"");if(CK.ppv)unlock();ckStep(4)};
 document.getElementById("ckn4").onclick=function(){ckClose();if(CK.ppv)document.getElementById("aovivo").scrollIntoView({behavior:"smooth"})};
-function unlock(){document.getElementById("lock").style.display="none";document.getElementById("onair").style.display="block"}
+function unlock(){document.getElementById("lock").style.display="none";document.getElementById("onair").style.display="block";liveStart()}
 document.getElementById("jac").onclick=function(){document.getElementById("cod").style.display="flex"};
 document.getElementById("codb").onclick=function(){if(document.getElementById("codi").value.trim().length>2)unlock();else document.getElementById("codi").focus()};
 (function(){var V=[["Marcos Vieira","2 ingressos","Pix"],["Aline Souza","1 ingresso + PPV","Cartão"],["Rodrigo Lima","Pay per view","Pix"],["Paula Mendes","3 ingressos","Pix"]];var used=0;
 function r(){document.getElementById("ilist").innerHTML=V.map(function(v,i){return '<div class="isl"><div><b>'+v[0]+'</b><small>'+v[1]+' | '+v[2]+'</small></div><span class="st'+(i<used?"":" u")+'">'+(i<used?"Entrou":"Pago")+'</span></div>'}).join("");document.getElementById("ie").textContent=used*2}
 r();document.getElementById("ival").onclick=function(){if(used<V.length)used++;r();var o=document.getElementById("iok");o.style.display="block";setTimeout(function(){o.style.display="none"},1600)}})();
+var LV={t:180,r:1,on:false,vw:1284};
+var CHATS=[["Marcos","VAMOOOO BRUXO!"],["Aline","Que luta!"],["Rodrigo","Allan tá muito rápido hoje"],["Paula","Assistindo de Sorocaba"],["Leo","Esse joelho foi forte"],["Bia","Melhor evento de Campinas"],["Gui","Round equilibrado"],["Rafa","CT Sangue Bom na torcida"]];var ci=0;
+function liveStart(){if(LV.on)return;LV.on=true;document.getElementById("ctm").innerHTML="";document.getElementById("cti").disabled=false;document.getElementById("ctb").disabled=false;
+ setInterval(function(){LV.t--;if(LV.t<0){LV.r=LV.r>=5?1:LV.r+1;LV.t=180;document.getElementById("rd").textContent=LV.r}var m=Math.floor(LV.t/60),sx=LV.t%60;document.getElementById("clk").textContent=m+":"+(sx<10?"0":"")+sx;
+  if(Math.random()<.3){LV.vw+=Math.floor(Math.random()*7)-2;document.querySelector("#vw b").textContent=LV.vw.toLocaleString("pt-BR")}},1000);
+ setInterval(function(){var c=CHATS[ci++%CHATS.length];addChat(c[0],c[1])},2200)}
+function addChat(n,t){var box=document.getElementById("ctm");var d=document.createElement("div");d.innerHTML="<b>"+n+"</b>"+t.replace(/</g,"&lt;");box.appendChild(d);box.scrollTop=box.scrollHeight;while(box.children.length>40)box.removeChild(box.firstChild)}
+document.getElementById("ctb").onclick=function(){var i=document.getElementById("cti");if(i.value.trim()){addChat("Você",i.value.trim());i.value=""}};
+document.getElementById("cti").onkeydown=function(e){if(e.key=="Enter")document.getElementById("ctb").click()};
 </script>
 </body>
 </html>
