@@ -240,6 +240,39 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
 .cd2.on{border-color:var(--red);background:linear-gradient(160deg,#3a0709,#141416 70%)}
 .cd2.on b{color:var(--red)}.cd2.on em{color:#E9C46A;font-weight:700}
 @media(max-width:900px){.fog{grid-template-columns:1fr 1fr}.fvs{grid-column:1/-1;order:-1;padding:0}.fp img{max-width:100%}.fn b{font-size:26px}.cal{grid-template-columns:1fr 1fr}.cd2 b{font-size:54px}.sp{grid-template-columns:repeat(2,1fr)}}
+.pst{display:grid;grid-template-columns:1fr 1fr;gap:28px;max-width:960px;margin:34px auto 0}
+.pst figure{margin:0;background:#141416;border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -25px rgba(227,21,31,.45);transition:.3s}
+.pst figure:hover{transform:translateY(-6px);border-color:var(--red)}
+.pst img{width:100%;display:block}
+.pst figcaption{padding:16px 20px}
+.pst figcaption b{display:block;font-family:Oswald,Arial,sans-serif;text-transform:uppercase;font-size:22px;letter-spacing:.03em}
+.pst figcaption span{color:var(--red);font-weight:800;font-size:13px;letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:700px){.pst{grid-template-columns:1fr}}
+.av svg{display:block}
+.avw{position:relative;display:inline-block}
+.ftag{position:absolute;left:50%;bottom:-8px;transform:translateX(-50%);white-space:nowrap;background:#2a2a30;border:1px solid #3a3a42;color:#C9CDD4;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;padding:2px 8px;border-radius:20px}
+.ath .avw{margin-bottom:22px}.ath .ftag{left:0;transform:none}.ath .avw .av{margin-bottom:0}.mh .avw .av{margin:0}
+.up{display:flex!important;gap:16px;align-items:center;border:1.5px dashed #3a3a42;border-radius:10px;padding:16px;cursor:pointer;text-transform:none!important;letter-spacing:0!important;font-weight:400!important;font-size:16px!important;color:#fff!important}
+.up:hover{border-color:var(--red)}
+.upi{width:56px;height:56px;border-radius:50%;background:#111113;display:flex;align-items:center;justify-content:center;flex:0 0 56px}
+.up small{color:var(--mute)}
+.fog{grid-template-columns:minmax(0,340px) auto minmax(0,340px);justify-content:center;gap:40px;align-items:center}
+.fcard{position:relative;border-radius:16px;overflow:hidden;padding:3px;background:linear-gradient(160deg,#F2F3F5,#8C9098 35%,#E3151F 70%,#5e070b);box-shadow:0 40px 80px -30px rgba(227,21,31,.7)}
+.fcard img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:13px}
+.fcb{position:absolute;left:3px;right:3px;bottom:3px;padding:60px 20px 20px;border-radius:0 0 13px 13px;background:linear-gradient(180deg,transparent,rgba(10,10,11,.92) 55%);text-align:center}
+.fcb small{display:block;color:#ff3b44;font-weight:800;letter-spacing:.22em;text-transform:uppercase;font-size:12px}
+.fcb b{font-family:Oswald,Arial,sans-serif;font-size:clamp(28px,3.4vw,44px);text-transform:uppercase;line-height:1;letter-spacing:.02em}
+.co{max-width:720px;margin:50px auto 0;text-align:center}
+.cot{font-family:Oswald,Arial,sans-serif;text-transform:uppercase;letter-spacing:.24em;color:var(--mute);font-size:14px;margin-bottom:14px}
+.com{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;background:linear-gradient(180deg,#1E1E22,#141416);border:1px solid var(--line);border-radius:14px;padding:16px 20px}
+.mini{display:flex;align-items:center;gap:14px;text-align:left}
+.mini.r{justify-content:flex-end;text-align:right}
+.mini img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:2px solid #8C9098}
+.mini small{display:block;color:#ff3b44;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase}
+.mini b{font-family:Oswald,Arial,sans-serif;font-size:24px;text-transform:uppercase}
+.mvs{font-family:Oswald,Arial,sans-serif;font-size:30px;color:var(--red);line-height:1}
+.mvs small{display:block;font-size:11px;color:var(--mute);letter-spacing:.1em;margin-top:4px;font-family:Inter,Arial,sans-serif;font-weight:700;text-transform:uppercase}
+@media(max-width:900px){.fog{grid-template-columns:1fr 1fr;gap:14px}.com{grid-template-columns:1fr;gap:8px}.mini,.mini.r{justify-content:center;text-align:center;flex-direction:column}.mini.r{flex-direction:column-reverse}.mini img{width:64px;height:64px}.fcb{padding:40px 8px 12px}.fcb b{font-size:22px}.fcb small{font-size:10px;letter-spacing:.12em}}
 </style>
 </head>
 <body>
@@ -282,9 +315,17 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
 <section class="fo" id="principal"><div class="wrap">
  <div style="text-align:center" class="rv"><div class="k" style="justify-content:center">Luta principal | Edição de 5 anos</div></div>
  <div class="fog rv">
-  <div class="fp l"><img src="img/bruxo-p.jpg" alt="O Bruxo"><div class="fn"><small>Fofo Team</small><b>O Bruxo</b></div></div>
+  <div class="fcard"><img src="img/bruxo-card.jpg" alt="O Bruxo"><div class="fcb"><small>Fofo Team</small><b>O Bruxo</b></div></div>
   <div class="fvs"><div class="belt2">Disputa de cinturão</div><div class="vsb">VS</div><div class="fc">Categoria 60 kg</div><div class="fd">20 de março de 2027<br>Clube Fonte São Paulo, Campinas</div><a class="btn r" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener">Garanta seu ingresso</a></div>
-  <div class="fp r"><img src="img/allan-p.jpg" alt="Allan Turbo"><div class="fn"><small>Contini Fight</small><b>Allan Turbo</b></div></div>
+  <div class="fcard"><img src="img/allan-card.jpg" alt="Allan Turbo"><div class="fcb"><small>Contini Fight</small><b>Allan Turbo</b></div></div>
+ </div>
+ <div class="co rv">
+  <div class="cot">Também no card</div>
+  <div class="com">
+   <div class="mini"><img src="img/pink.jpg" alt=""><div><small>Foguinho Thai</small><b>João Pink</b></div></div>
+   <div class="mvs">VS<small>64 kg Profissional</small></div>
+   <div class="mini r"><div><small>CT Porto MT</small><b>Mini Porto</b></div><img src="img/porto.jpg" alt=""></div>
+  </div>
  </div>
 </div></section>
 
@@ -295,7 +336,7 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
 </div></section>
 
 <section class="sec alt" id="atletas"><div class="wrap">
- <div class="sh rv"><div><div class="k">Atletas</div><h2>Quem luta na Revolution</h2></div><p>Clique em um atleta para ver o cartel completo e o histórico de lutas.</p></div>
+ <div class="sh rv"><div><div class="k">Atletas</div><h2>Quem luta na Revolution</h2></div><p>Clique em um atleta para ver o cartel completo e o histórico de lutas. Cada atleta aparece com a foto enviada no cadastro.</p></div>
  <div class="tools">
   <div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Buscar atleta ou academia"></div>
   <select id="fc"></select>
@@ -315,7 +356,7 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
   <h2 style="font-size:clamp(34px,4.6vw,54px);margin-top:10px">Lançou no celular, apareceu no site</h2>
   <p style="color:var(--silver);font-size:19px;margin-top:18px">A organização usa um aplicativo próprio para cadastrar atletas, montar os eventos e lançar os resultados. Tudo aparece aqui na hora, e o cartel e o ranking se atualizam sozinhos.</p>
   <ul>
-   <li><i>1</i>Cadastro de atletas com foto, peso, categoria e academia</li>
+   <li><i>1</i>Cadastro de atletas com foto (tirada na hora pelo celular ou escolhida da galeria), peso, categoria e academia</li>
    <li><i>2</i>Montagem do card de cada evento</li>
    <li><i>3</i>Resultado lançado direto do ringue</li>
    <li><i>4</i>Inscrições do site chegam para aprovação</li>
@@ -364,6 +405,7 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
   <div class="f"><label>Categoria</label><select id="fcat" required></select></div>
   <div class="f"><label>Academia / equipe</label><input placeholder="Nome da academia" required></div>
   <div class="f"><label>Cidade</label><input placeholder="Cidade" required></div>
+  <div class="f full"><label>Foto do atleta</label><label class="up"><input type="file" accept="image/*" hidden><span class="upi"><svg viewBox="0 0 24 24" width="34" height="34" fill="#9aa0a8"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.4-7.2 8.5-7.2s7.7 2.6 8.5 7.2z"/></svg></span><span><b>Enviar foto</b><br><small>Foto de rosto ou de luta. Ela aparece na sua página de atleta.</small></span></label></div>
   <div class="f"><label>WhatsApp</label><input inputmode="tel" placeholder="(19) 91234-5678" required></div>
   <div class="f full"><button class="btn r" style="justify-content:center;width:100%;font-size:17px;padding:18px">Enviar inscrição</button></div>
   <div class="fok" id="fok"><div class="ck"><svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div><h3 style="font-size:30px">Inscrição enviada!</h3><p style="color:var(--silver)">A organização da Revolution Thai vai analisar e falar com você pelo WhatsApp.</p></div>
@@ -436,18 +478,18 @@ function ini(n){return n.split(" ").map(function(p){return p[0]}).slice(0,2).joi
 function rec(id){var v=BASE[id][0],d=BASE[id][1];F.forEach(function(f){if(!f.w)return;if(f.a==id||f.b==id){f.w==id?v++:d++}});return{v:v,d:d}}
 var curE="e12",curR=2;
 function evs(){$("#evs").innerHTML=E.map(function(e){return '<button class="chip'+(e.id==curE?' on':'')+'" data-e="'+e.id+'">'+e.n+(e.fut?' | Próxima':'')+'</button>'}).join("")}
-function side(id,w,r,fut){var a=ga(id),cls="fs"+(r?" r":"")+(fut?"":(w==id?" w":" l"));return '<div class="'+cls+'"><div class="av">'+(a.img?'<img src="'+a.img+'" alt="">':ini(a.n))+'</div><div><div class="n"'+(a.h?'':' data-a="'+id+'"')+'>'+a.n+'</div><div class="a">'+(a.h?'':'"'+a.ap+'" | ')+a.ac+'</div></div></div>'}
+function side(id,w,r,fut){var a=ga(id),cls="fs"+(r?" r":"")+(fut?"":(w==id?" w":" l"));return '<div class="'+cls+'"><div class="av">'+(a.img?'<img src="'+a.img+'" alt="">':'<svg viewBox="0 0 24 24" width="58%" height="58%" fill="#6b6f78"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.4-7.2 8.5-7.2s7.7 2.6 8.5 7.2z"/></svg>')+'</div><div><div class="n"'+(a.h?'':' data-a="'+id+'"')+'>'+a.n+'</div><div class="a">'+(a.h?'':'"'+a.ap+'" | ')+a.ac+'</div></div></div>'}
 function fights(hl){var ev=E.find(function(e){return e.id==curE});var list=F.filter(function(f){return f.e==curE});
  $("#fights").innerHTML='<div style="color:var(--mute);margin-bottom:14px;font-weight:600;display:flex;gap:8px;align-items:center"><svg class=\"ico\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg> '+ev.d+' | Clube Fonte São Paulo, Campinas</div>'+list.map(function(f,i){var fut=!f.w,pend=fut&&!ev.fut;var c=ga(f.a).c;
  return '<div class="fight'+(hl===F.indexOf(f)?' new':'')+'">'+(f.t?'<div class="win" style="left:50%;transform:translateX(-50%)">'+f.t.toUpperCase()+'</div>':'')+side(f.a,f.w,0,fut)+'<div class="mid">'+(fut?'<div class="vs">VS</div><div class="c">'+(pend?'<b style="color:#E6C77A">Aguardando resultado</b><br>':'')+CATS[c]+'</div>':'<div class="vs">VITÓRIA</div><div class="m">'+f.m+'</div><div class="c">Round '+f.r+' | '+CATS[c]+'</div><button class="shr" data-s="'+F.indexOf(f)+'"><svg class=\"ico\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7.5 7.5 12 3l4.5 4.5\"/></svg> Compartilhar</button>')+'</div>'+side(f.b,f.w,1,fut)+'</div>'}).join("")}
 function athletes(){var q=$("#q").value.toLowerCase(),c=$("#fc").value;
  var l=A.filter(function(a){return !a.h&&(c===""||a.c==c)&&(a.n+" "+a.ap+" "+a.ac).toLowerCase().indexOf(q)>=0});
- $("#ag").innerHTML=l.length?l.map(function(a){var r=rec(a.id);return '<div class="ath" data-a="'+a.id+'"><div class="av">'+ini(a.n)+'</div><h3>'+a.n+'</h3><div class="cat">'+CATS[a.c]+'</div><div class="ac">"'+a.ap+'" | '+a.ac+'</div><div class="rec"><span class="v"><b>'+r.v+'</b>Vitórias</span><span class="d"><b>'+r.d+'</b>Derrotas</span><span><b>'+(r.v+r.d)+'</b>Lutas</span></div></div>'}).join(""):'<div style="color:var(--mute)">Nenhum atleta encontrado.</div>'}
+ $("#ag").innerHTML=l.length?l.map(function(a){var r=rec(a.id);return '<div class="ath" data-a="'+a.id+'"><div class="avw"><div class="av"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="#6b6f78"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.4-7.2 8.5-7.2s7.7 2.6 8.5 7.2z"/></svg></div><span class="ftag">Foto do atleta</span></div><h3>'+a.n+'</h3><div class="cat">'+CATS[a.c]+'</div><div class="ac">"'+a.ap+'" | '+a.ac+'</div><div class="rec"><span class="v"><b>'+r.v+'</b>Vitórias</span><span class="d"><b>'+r.d+'</b>Derrotas</span><span><b>'+(r.v+r.d)+'</b>Lutas</span></div></div>'}).join(""):'<div style="color:var(--mute)">Nenhum atleta encontrado.</div>'}
 function ranking(){$("#rcats").innerHTML=CATS.slice(0,5).map(function(c,i){return '<button class="chip'+(i==curR?' on':'')+'" data-r="'+i+'">'+c+'</button>'}).join("");
  var l=A.filter(function(a){return a.c==curR}).map(function(a){var r=rec(a.id);return{a:a,v:r.v,d:r.d,p:r.v*3-r.d}}).sort(function(x,y){return y.p-x.p||y.v-x.v});
  $("#rk").innerHTML='<div class="rr h"><div>#</div><div>Atleta</div><div>V-D</div><div>Pontos</div></div>'+l.map(function(x,i){return '<div class="rr" data-a="'+x.a.id+'"><div class="pos">'+(i+1)+'</div><div><b style="font-size:18px">'+x.a.n+'</b>'+(i==0?'<span class="belt">CAMPEÃO</span>':'')+'<div style="color:var(--mute);font-size:14px">'+x.a.ac+'</div></div><div style="font-weight:800">'+x.v+'-'+x.d+'</div><div class="os" style="font-size:22px">'+x.p+'</div></div>'}).join("")}
 function modal(id){var a=ga(id),r=rec(id);var h=F.filter(function(f){return f.w&&(f.a==id||f.b==id)}).map(function(f){var o=ga(f.a==id?f.b:f.a),ev=E.find(function(e){return e.id==f.e});var v=f.w==id;return '<div><span><span class="tagv '+(v?'v':'d')+'">'+(v?'V':'D')+'</span> vs '+o.n+'</span><span style="color:var(--mute)">'+f.m+' | R'+f.r+' | '+ev.n+'</span></div>'}).join("");
- $("#mc").innerHTML='<button class="x" onclick="cm()">×</button><div class="mh"><div class="av">'+ini(a.n)+'</div><div><div class="k" style="font-size:12px">'+CATS[a.c]+'</div><h3>'+a.n+'</h3><div style="color:var(--silver)">"'+a.ap+'" | '+a.ac+' | '+a.ci+'</div></div></div><div class="mb2"><div class="rec"><span class="v"><b>'+r.v+'</b>Vitórias</span><span class="d"><b>'+r.d+'</b>Derrotas</span><span><b>'+(r.v+r.d)+'</b>Lutas</span></div><div class="os" style="margin-top:24px;font-size:20px">Lutas na Revolution</div><div class="hist">'+(h||'<div style="color:var(--mute)">Ainda sem lutas registradas.</div>')+'</div><button class="btn r" style="margin-top:22px;width:100%;justify-content:center" onclick="alert(\'Na versão final, abre o compartilhamento no WhatsApp e no Instagram.\')"><svg class=\"ico\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7.5 7.5 12 3l4.5 4.5\"/></svg> Compartilhar perfil</button></div>';$("#mo").classList.add("on")}
+ $("#mc").innerHTML='<button class="x" onclick="cm()">×</button><div class="mh"><div class="avw"><div class="av"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="#6b6f78"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.4-7.2 8.5-7.2s7.7 2.6 8.5 7.2z"/></svg></div><span class="ftag">Foto do atleta</span></div><div><div class="k" style="font-size:12px">'+CATS[a.c]+'</div><h3>'+a.n+'</h3><div style="color:var(--silver)">"'+a.ap+'" | '+a.ac+' | '+a.ci+'</div></div></div><div class="mb2"><div class="rec"><span class="v"><b>'+r.v+'</b>Vitórias</span><span class="d"><b>'+r.d+'</b>Derrotas</span><span><b>'+(r.v+r.d)+'</b>Lutas</span></div><div class="os" style="margin-top:24px;font-size:20px">Lutas na Revolution</div><div class="hist">'+(h||'<div style="color:var(--mute)">Ainda sem lutas registradas.</div>')+'</div><button class="btn r" style="margin-top:22px;width:100%;justify-content:center" onclick="alert(\'Na versão final, abre o compartilhamento no WhatsApp e no Instagram.\')"><svg class=\"ico\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7.5 7.5 12 3l4.5 4.5\"/></svg> Compartilhar perfil</button></div>';$("#mo").classList.add("on")}
 function cm(){$("#mo").classList.remove("on")}
 $("#mo").addEventListener("click",function(e){if(e.target.id=="mo")cm()});
 document.addEventListener("click",function(e){var t=e.target.closest("[data-e],[data-r],[data-a],[data-s]");if(!t)return;
