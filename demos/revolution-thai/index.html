@@ -30,13 +30,13 @@ header.s{background:rgba(8,8,9,.92);backdrop-filter:blur(10px);border-bottom:1px
 .brand b{font-family:Oswald,Arial,sans-serif;font-weight:700;font-size:20px;letter-spacing:.06em;line-height:1}
 .brand small{display:block;font-family:Oswald,Arial,sans-serif;color:var(--red);font-size:12px;letter-spacing:.3em}
 nav{display:flex;gap:26px;align-items:center}
-nav a{font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--silver)}
+nav a{white-space:nowrap;font-weight:700;font-size:14px;text-transform:uppercase;letter-spacing:.08em;color:var(--silver)}
 nav a:hover{color:var(--red)}
 .mb{display:none;background:none;border:0;cursor:pointer;padding:8px}
 .mb i{display:block;width:26px;height:3px;background:#fff;margin:5px 0;border-radius:2px}
 /* hero */
 .hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;padding:120px 0 70px;
-background:radial-gradient(1000px 600px at 78% 40%,rgba(227,21,31,.35),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(158,11,18,.35),transparent 60%),linear-gradient(180deg,#050505,#0B0B0C)}
+background:linear-gradient(90deg,rgba(5,5,6,.96) 0%,rgba(5,5,6,.82) 45%,rgba(5,5,6,.55) 100%),linear-gradient(0deg,#0B0B0C 0%,transparent 35%),url(img/ringue.jpg) center/cover no-repeat,radial-gradient(1000px 600px at 78% 40%,rgba(227,21,31,.35),transparent 60%),radial-gradient(700px 500px at 10% 90%,rgba(158,11,18,.35),transparent 60%),linear-gradient(180deg,#050505,#0B0B0C)}
 .hero:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 60px,rgba(255,255,255,.025) 60px 62px)}
 .hg{position:relative;display:grid;grid-template-columns:1.25fr .9fr;gap:50px;align-items:center}
 .hero h1{font-size:clamp(46px,7.4vw,96px);font-weight:700}
@@ -151,7 +151,7 @@ select{padding:16px 18px;border-radius:8px;border:1.5px solid var(--line);backgr
 .fok{display:none;grid-column:1/-1;text-align:center;padding:30px}
 .fok .ck{width:76px;height:76px;border-radius:50%;background:var(--red);margin:0 auto 16px;display:flex;align-items:center;justify-content:center}
 /* sponsors */
-.sp{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sp{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
 .sp div{border:1.5px dashed #3a3a40;border-radius:10px;height:110px;display:flex;align-items:center;justify-content:center;color:var(--mute);font-family:Oswald,Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;font-size:15px;text-align:center;padding:10px}
 .spc{margin-top:26px;display:flex;justify-content:space-between;align-items:center;gap:20px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:26px 30px;flex-wrap:wrap}
 /* contato */
@@ -210,6 +210,36 @@ footer a b{color:#C9A55C}
 h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero h1 span{background:linear-gradient(180deg,#FF3B44,#C10F18);-webkit-background-clip:text;background-clip:text;color:transparent}
 .ph .ok:before{content:"✓ "}
+
+.av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.av{overflow:hidden}
+.tick{background:#0E0E10;border-bottom:1px solid var(--line);overflow:hidden;white-space:nowrap}
+.tk{display:inline-flex;animation:mq 32s linear infinite;padding:16px 0}
+.tk span{font-family:Oswald,Arial,sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.18em;color:var(--silver);font-size:15px;padding:0 26px;display:inline-flex;align-items:center;gap:26px}
+.tk span:after{content:"";width:7px;height:7px;background:var(--red);transform:rotate(45deg);display:inline-block;margin-left:26px}
+@keyframes mq{to{transform:translateX(-50%)}}
+.fo{padding:90px 0 40px;background:radial-gradient(700px 380px at 50% 60%,rgba(227,21,31,.28),transparent 70%),#0B0B0C;overflow:hidden}
+.fog{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;margin-top:30px}
+.fp{position:relative}
+.fp img{width:100%;max-width:400px;display:block;-webkit-mask-image:radial-gradient(ellipse 46% 50% at 50% 46%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 46% 50% at 50% 46%,#000 62%,transparent 100%);filter:contrast(1.08) saturate(.85) brightness(.95)}
+.fp.l img{margin-left:auto}.fp.r img{margin-right:auto}
+.fn{position:absolute;bottom:18px;left:0;right:0;text-align:center}
+.fn small{display:block;color:var(--red);font-weight:800;letter-spacing:.2em;text-transform:uppercase;font-size:13px}
+.fn b{font-family:Oswald,Arial,sans-serif;font-size:clamp(30px,4vw,52px);text-transform:uppercase;line-height:1;text-shadow:0 6px 30px #000}
+.fvs{text-align:center;padding:0 10px 40px;align-self:center}
+.belt2{display:inline-block;background:linear-gradient(90deg,#B30F17,#E3151F);font-weight:800;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:7px 16px;border-radius:4px}
+.vsb{font-family:Oswald,Arial,sans-serif;font-size:clamp(60px,8vw,110px);font-weight:700;line-height:1;margin:14px 0 6px;background:linear-gradient(180deg,#fff,#9da2aa);-webkit-background-clip:text;background-clip:text;color:transparent}
+.fc{font-family:Oswald,Arial,sans-serif;text-transform:uppercase;letter-spacing:.12em;font-size:20px}
+.fd{color:var(--mute);margin:12px 0 22px;font-size:15px}
+.cal{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cd2{background:linear-gradient(180deg,#1E1E22,#141416);border:1px solid var(--line);border-radius:14px;padding:28px 24px;position:relative;overflow:hidden}
+.cd2 small{font-weight:800;text-transform:uppercase;letter-spacing:.18em;color:var(--mute);font-size:13px}
+.cd2 b{display:block;font-family:Oswald,Arial,sans-serif;font-size:76px;line-height:1;margin:8px 0}
+.cd2 span{font-weight:800;font-size:17px;display:block}
+.cd2 em{font-style:normal;color:var(--mute);font-size:14px}
+.cd2.on{border-color:var(--red);background:linear-gradient(160deg,#3a0709,#141416 70%)}
+.cd2.on b{color:var(--red)}.cd2.on em{color:#E9C46A;font-weight:700}
+@media(max-width:900px){.fog{grid-template-columns:1fr 1fr}.fvs{grid-column:1/-1;order:-1;padding:0}.fp img{max-width:100%}.fn b{font-size:26px}.cal{grid-template-columns:1fr 1fr}.cd2 b{font-size:54px}.sp{grid-template-columns:repeat(2,1fr)}}
 </style>
 </head>
 <body>
@@ -217,7 +247,7 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
 <header id="hd"><div class="wrap hd">
  <a class="brand" href="#inicio"><img src="logo-rt.jpg" alt="Revolution Thai"><div><b>REVOLUTION THAI</b><small>CHAMPIONSHIP</small></div></a>
  <nav id="nav">
-  <a href="#resultados">Resultados</a><a href="#atletas">Atletas</a><a href="#ranking">Ranking</a><a href="#ingressos">Ingressos</a><a href="#inscricao">Inscrição</a>
+  <a href="#principal">Destaque</a><a href="#resultados">Resultados</a><a href="#atletas">Atletas</a><a href="#ranking">Ranking</a><a href="#calendario">Calendário</a><a href="#inscricao">Inscrição</a>
   <a class="btn r" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener" style="padding:11px 20px">Ingressos</a>
  </nav>
  <button class="mb" id="mb" aria-label="Menu"><i></i><i></i><i></i></button>
@@ -245,6 +275,18 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
  <div><b data-n="11.6" data-s=" mil">0</b><span>Seguidores</span></div>
  <div><b data-n="1484">0</b><span>Publicações</span></div>
 </div></div>
+
+
+<div class="tick"><div class="tk"><span>Edição de 5 anos</span><span>20 de março de 2027</span><span>Clube Fonte São Paulo</span><span>Campinas</span><span>Disputa de cinturão</span><span>Pay per view</span><span>Edição de 5 anos</span><span>20 de março de 2027</span><span>Clube Fonte São Paulo</span><span>Campinas</span><span>Disputa de cinturão</span><span>Pay per view</span></div></div>
+
+<section class="fo" id="principal"><div class="wrap">
+ <div style="text-align:center" class="rv"><div class="k" style="justify-content:center">Luta principal | Edição de 5 anos</div></div>
+ <div class="fog rv">
+  <div class="fp l"><img src="img/bruxo-p.jpg" alt="O Bruxo"><div class="fn"><small>Fofo Team</small><b>O Bruxo</b></div></div>
+  <div class="fvs"><div class="belt2">Disputa de cinturão</div><div class="vsb">VS</div><div class="fc">Categoria 60 kg</div><div class="fd">20 de março de 2027<br>Clube Fonte São Paulo, Campinas</div><a class="btn r" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener">Garanta seu ingresso</a></div>
+  <div class="fp r"><img src="img/allan-p.jpg" alt="Allan Turbo"><div class="fn"><small>Contini Fight</small><b>Allan Turbo</b></div></div>
+ </div>
+</div></section>
 
 <section class="sec" id="resultados"><div class="wrap">
  <div class="sh rv"><div><div class="k">Resultados</div><h2>Card de lutas</h2></div><p>Todos os resultados oficiais, atualizados logo após cada luta.</p></div>
@@ -293,6 +335,17 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
  </div></div>
 </div></section>
 
+
+<section class="sec alt" id="calendario"><div class="wrap">
+ <div class="sh rv"><div><div class="k">Calendário 2027</div><h2>Marque na agenda</h2></div><p>Quatro edições em 2027. A próxima é a comemoração de 5 anos da Revolution Thai.</p></div>
+ <div class="cal rv">
+  <div class="cd2 on"><small>Março</small><b>20</b><span>Edição de 5 anos</span><em>Ingressos à venda</em></div>
+  <div class="cd2"><small>Junho</small><b>05</b><span>Revolution Thai</span><em>Em breve</em></div>
+  <div class="cd2"><small>Agosto</small><b>21</b><span>Revolution Thai</span><em>Em breve</em></div>
+  <div class="cd2"><small>Novembro</small><b>06</b><span>Revolution Thai</span><em>Em breve</em></div>
+ </div>
+</div></section>
+
 <section class="sec" id="ingressos"><div class="wrap">
  <div class="sh rv"><div><div class="k">Ao vivo</div><h2>Assista de perto ou de casa</h2></div></div>
  <div class="ppv">
@@ -319,7 +372,7 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
 
 <section class="sec" id="patrocinadores"><div class="wrap">
  <div class="sh rv"><div><div class="k">Patrocinadores</div><h2>Quem apoia a Revolution</h2></div></div>
- <div class="sp rv"><div>Enigma Sexy</div><div>TV Combate</div><div>Maximum</div><div>HRDN Muay Thai</div><div>Açaí do Villa</div><div>Rei Fight</div><div>JC</div><div style="border-color:var(--red);color:#fff">Sua marca aqui</div></div>
+ <div class="sp rv"><div>Enigma Sexy</div><div>TV Combate</div><div>Maximum Boxing</div><div>JC Ambulâncias</div><div>HRDN Muay Thai</div><div>Oficina do Hambúrguer</div><div>Açaí do Villa</div><div>DR7 Sports</div><div>Rei Fight</div><div style="border-color:var(--red);color:#fff">Sua marca aqui</div></div>
  <div class="spc rv"><div><div class="os" style="font-size:26px">Coloque a sua marca no ringue</div><div style="color:var(--mute)">Milhares de pessoas no evento, no pay per view e nas redes.</div></div><a class="btn r" href="https://wa.me/5519974170113?text=Ol%C3%A1!%20Quero%20patrocinar%20a%20Revolution%20Thai." target="_blank" rel="noopener">Quero patrocinar</a></div>
 </div></section>
 
@@ -354,10 +407,10 @@ var A=[
  {id:12,n:"Gustavo Reis",ap:"Raio",c:3,ac:"Team Kombat",ci:"Sumaré"},
  {id:13,n:"Larissa Melo",ap:"Fênix",c:0,ac:"CT Sangue Bom",ci:"Valinhos"},
  {id:14,n:"Pedro Henrique",ap:"Gigante",c:4,ac:"Team Kombat",ci:"Campinas"},
- {id:15,n:"O Bruxo",ap:"O Bruxo",c:5,ac:"Fofo Team",h:1},
- {id:16,n:"Allan Turbo",ap:"Allan Turbo",c:5,ac:"Contini Fight",h:1},
- {id:17,n:"João Pink",ap:"João Pink",c:6,ac:"Foguinho Thai",h:1},
- {id:18,n:"Mini Porto",ap:"Mini Porto",c:6,ac:"CT Porto MT",h:1}
+ {id:15,n:"O Bruxo",ap:"O Bruxo",c:5,ac:"Fofo Team",h:1,img:"img/bruxo.jpg"},
+ {id:16,n:"Allan Turbo",ap:"Allan Turbo",c:5,ac:"Contini Fight",h:1,img:"img/allan.jpg"},
+ {id:17,n:"João Pink",ap:"João Pink",c:6,ac:"Foguinho Thai",h:1,img:"img/pink.jpg"},
+ {id:18,n:"Mini Porto",ap:"Mini Porto",c:6,ac:"CT Porto MT",h:1,img:"img/porto.jpg"}
 ];
 var E=[{id:"e12",n:"Edição 12",d:"14 de novembro de 2026"},{id:"e11",n:"Edição 11",d:"23 de agosto de 2026"},{id:"e13",n:"5 anos",d:"20 de março de 2027",fut:1}];
 var F=[
@@ -383,7 +436,7 @@ function ini(n){return n.split(" ").map(function(p){return p[0]}).slice(0,2).joi
 function rec(id){var v=BASE[id][0],d=BASE[id][1];F.forEach(function(f){if(!f.w)return;if(f.a==id||f.b==id){f.w==id?v++:d++}});return{v:v,d:d}}
 var curE="e12",curR=2;
 function evs(){$("#evs").innerHTML=E.map(function(e){return '<button class="chip'+(e.id==curE?' on':'')+'" data-e="'+e.id+'">'+e.n+(e.fut?' | Próxima':'')+'</button>'}).join("")}
-function side(id,w,r,fut){var a=ga(id),cls="fs"+(r?" r":"")+(fut?"":(w==id?" w":" l"));return '<div class="'+cls+'"><div class="av">'+ini(a.n)+'</div><div><div class="n"'+(a.h?'':' data-a="'+id+'"')+'>'+a.n+'</div><div class="a">'+(a.h?'':'"'+a.ap+'" | ')+a.ac+'</div></div></div>'}
+function side(id,w,r,fut){var a=ga(id),cls="fs"+(r?" r":"")+(fut?"":(w==id?" w":" l"));return '<div class="'+cls+'"><div class="av">'+(a.img?'<img src="'+a.img+'" alt="">':ini(a.n))+'</div><div><div class="n"'+(a.h?'':' data-a="'+id+'"')+'>'+a.n+'</div><div class="a">'+(a.h?'':'"'+a.ap+'" | ')+a.ac+'</div></div></div>'}
 function fights(hl){var ev=E.find(function(e){return e.id==curE});var list=F.filter(function(f){return f.e==curE});
  $("#fights").innerHTML='<div style="color:var(--mute);margin-bottom:14px;font-weight:600;display:flex;gap:8px;align-items:center"><svg class=\"ico\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg> '+ev.d+' | Clube Fonte São Paulo, Campinas</div>'+list.map(function(f,i){var fut=!f.w,pend=fut&&!ev.fut;var c=ga(f.a).c;
  return '<div class="fight'+(hl===F.indexOf(f)?' new':'')+'">'+(f.t?'<div class="win" style="left:50%;transform:translateX(-50%)">'+f.t.toUpperCase()+'</div>':'')+side(f.a,f.w,0,fut)+'<div class="mid">'+(fut?'<div class="vs">VS</div><div class="c">'+(pend?'<b style="color:#E6C77A">Aguardando resultado</b><br>':'')+CATS[c]+'</div>':'<div class="vs">VITÓRIA</div><div class="m">'+f.m+'</div><div class="c">Round '+f.r+' | '+CATS[c]+'</div><button class="shr" data-s="'+F.indexOf(f)+'"><svg class=\"ico\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7.5 7.5 12 3l4.5 4.5\"/></svg> Compartilhar</button>')+'</div>'+side(f.b,f.w,1,fut)+'</div>'}).join("")}
