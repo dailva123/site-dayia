@@ -108,13 +108,27 @@ footer b{color:#C9A55C}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:#1f9d55;color:#fff;font-weight:800;padding:14px 22px;border-radius:12px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 @media(max-width:900px){nav{display:none}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stats div{padding:12px 6px}.stats b{font-size:24px}.stats span{font-size:10px;letter-spacing:.03em}.how,.plans,.ea{grid-template-columns:1fr}.evs{grid-template-columns:1fr 1fr}.meth{grid-template-columns:1fr 1fr}.big{margin-left:0}.ph{padding:24px}.pb{padding:20px}.hide-m{display:none}section.sec{padding:64px 0}.sbar .btn{padding:12px 14px}}
+.flt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
+.st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;margin-top:6px}
+.st.ok{background:rgba(46,204,113,.12);color:#3DDC84}.st.no{background:rgba(227,21,31,.14);color:#ff6b70}
+.cs{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;max-width:860px;margin:0 auto 20px}
+.csvs{font-family:Oswald,Arial;font-size:36px;color:var(--gold)}
+.cmp{max-width:860px;margin:0 auto;background:linear-gradient(180deg,#1c1c20,#151518);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cr{display:grid;grid-template-columns:1fr 170px 1fr;text-align:center;border-bottom:1px solid var(--line)}
+.cr:last-child{border:0}.cr div{padding:14px 10px}.cr .lb{color:var(--mute);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;background:#111113;display:flex;align-items:center;justify-content:center}
+.cr b{font-family:Oswald,Arial;font-size:22px}
+.verd{padding:18px;text-align:center;font-weight:800;font-size:17px}
+.verd.ok{background:rgba(46,204,113,.12);color:#3DDC84}.verd.wa{background:rgba(217,180,90,.12);color:#E9C46A}.verd.no{background:rgba(227,21,31,.12);color:#ff6b70}
+.certw{background:#F7F3EA;color:#1b1b1b;border-radius:14px;padding:28px;margin:0;border:6px double #B8892E;text-align:center}
+.certw h3{font-size:28px;color:#1b1b1b}.certw .qr{width:110px;height:110px;margin:12px auto;display:grid;grid-template-columns:repeat(21,1fr)}.certw .qr i.b{background:#111}
+@media(max-width:900px){.flt{grid-template-columns:1fr}.cs{grid-template-columns:1fr}.csvs{text-align:center}.cr{grid-template-columns:1fr 110px 1fr}.cr b{font-size:18px}}
 </style>
 </head>
 <body>
 <div class="demo">Demonstração com nome provisório e atletas de exemplo. Nome, marca e regras são definidos com vocês.</div>
 <header><div class="wrap hd">
  <a class="brand" href="#"><div class="seal"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E6C77A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div><div><b>CARTEL OFICIAL</b><small>MUAY THAI BRASIL</small></div></a>
- <nav><a href="#atletas">Atletas</a><a href="#como">Como funciona</a><a href="#eventos">Eventos</a><a href="#planos">Planos</a><a class="btn o" href="#area" style="padding:10px 18px">Área do evento</a></nav>
+ <nav><a href="#atletas">Atletas</a><a href="#casar">Casar luta</a><a href="#como">Como funciona</a><a href="#eventos">Eventos</a><a href="#planos">Planos</a><a class="btn o" href="#area" style="padding:10px 18px">Área do evento</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -127,7 +141,14 @@ footer b{color:#C9A55C}
 
 <section class="sec" id="atletas"><div class="wrap">
  <div class="sh"><div><div class="k">Atletas</div><h2>Consulte o cartel</h2></div><p>Clique no atleta para ver todas as lutas, com evento, data, adversário e resultado.<br><span class="exn" style="margin-top:10px">Atletas de exemplo, só para demonstração</span></p></div>
+ <div class="flt"><select class="in" id="fc"><option value="">Todas as categorias</option></select><select class="in" id="fl"><option value="">Todos os níveis</option><option>Amador</option><option>Semi-pro</option><option>Profissional</option></select><select class="in" id="fe"><option value="">Todas as equipes</option></select></div>
  <div class="grid" id="ag"></div>
+</div></section>
+
+<section class="sec" id="casar"><div class="wrap">
+ <div class="sh"><div><div class="k">Para os eventos</div><h2>Casar luta</h2></div><p>Escolha dois atletas e veja lado a lado se a luta é equilibrada: cartel, categoria, nível e se estão liberados para lutar.</p></div>
+ <div class="cs"><select class="in" id="ca"></select><div class="csvs">VS</div><select class="in" id="cb"></select></div>
+ <div class="cmp" id="cmp"></div>
 </div></section>
 
 <section class="sec alt" id="como"><div class="wrap">
@@ -182,9 +203,9 @@ var A=[
  {n:"Lucas Ferraz",ap:"Faísca",eq:"Muay Thai Elite",ci:"Valinhos, SP",c:"67 kg",l:"Semi-pro"},
  {n:"Camila Rocha",ap:"Pantera",eq:"Team Kombat",ci:"Campinas, SP",c:"51 kg",l:"Profissional"},
  {n:"André Lacerda",ap:"Martelo",eq:"Muay Thai Elite",ci:"Indaiatuba, SP",c:"72,5 kg",l:"Profissional"},
- {n:"Bruno Teles",ap:"Trator",eq:"CT Leões",ci:"Hortolândia, SP",c:"67 kg",l:"Amador"},
+ {n:"Bruno Teles",ap:"Trator",eq:"CT Leões",ci:"Hortolândia, SP",c:"67 kg",l:"Amador",sus:"14/01/2027"},
  {n:"Júlia Nogueira",ap:"Furacão",eq:"Academia Thai Brasil",ci:"Americana, SP",c:"51 kg",l:"Semi-pro"},
- {n:"Felipe Duarte",ap:"Rocha",eq:"Academia Thai Brasil",ci:"Jundiaí, SP",c:"72,5 kg",l:"Profissional"}];
+ {n:"Felipe Duarte",ap:"Rocha",eq:"Academia Thai Brasil",ci:"Jundiaí, SP",c:"72,5 kg",l:"Profissional",sus:"05/01/2027"}];
 var EV=["Revolution Thai","Guerreiros do Ringue","Copa Paulista","Thai Combat Night"],CI={"Revolution Thai":"Campinas, SP","Guerreiros do Ringue":"Sorocaba, SP","Copa Paulista":"São Paulo, SP","Thai Combat Night":"Ribeirão Preto, SP"};
 var M=["Nocaute","Decisão","Nocaute técnico","Decisão","Desistência"];
 var F=[];
@@ -192,10 +213,10 @@ var F=[];
  pairs.forEach(function(p,i){var w=(i*7)%3==0?p[1]:p[0];var dt=new Date(d.getTime()-i*36*86400000);F.push({a:p[0],b:p[1],w:w,m:M[i%5],r:1+(i%3),ev:EV[i%4],d:dt})})})();
 function rec(i){var v=0,d=0,ko=0,dec=0;F.forEach(function(f){if(f.a==i||f.b==i){if(f.w==i){v++;if(f.m.indexOf("Nocaute")==0)ko++;else if(f.m=="Decisão")dec++}else d++}});return{v:v,d:d,ko:ko,dec:dec}}
 function av(cls){return '<div class="av'+(cls||"")+'">'+SIL+'<span class="avt">FOTO DO ATLETA</span></div>'}
-function grid(){var q=document.getElementById("q").value.toLowerCase();document.getElementById("ag").innerHTML=A.map(function(a,i){if((a.n+" "+a.ap+" "+a.eq).toLowerCase().indexOf(q)<0)return "";var r=rec(i);return '<div class="ath" data-i="'+i+'"><div class="top">'+av()+'<div><h3>'+a.n+'</h3><small>"'+a.ap+'" | '+a.eq+'</small><span class="lvl">'+a.l+'</span> <span class="ver"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cartel verificado</span></div></div><div class="rec"><span class="v"><b>'+r.v+'</b>Vitórias</span><span class="d"><b>'+r.d+'</b>Derrotas</span><span><b>'+(r.v+r.d)+'</b>Lutas</span></div></div>'}).join("")||'<p style="color:var(--mute)">Nenhum atleta encontrado.</p>'}
+function grid(){var q=document.getElementById("q").value.toLowerCase(),fc=document.getElementById("fc").value,fl=document.getElementById("fl").value,fe=document.getElementById("fe").value;document.getElementById("ag").innerHTML=A.map(function(a,i){if((a.n+" "+a.ap+" "+a.eq).toLowerCase().indexOf(q)<0||(fc&&a.c!=fc)||(fl&&a.l!=fl)||(fe&&a.eq!=fe))return "";var r=rec(i);return '<div class="ath" data-i="'+i+'"><div class="top">'+av()+'<div><h3>'+a.n+'</h3><small>"'+a.ap+'" | '+a.eq+'</small><span class="lvl">'+a.l+'</span> <span class="ver"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Cartel verificado</span>'+stat(a)+'</div></div><div class="rec"><span class="v"><b>'+r.v+'</b>Vitórias</span><span class="d"><b>'+r.d+'</b>Derrotas</span><span><b>'+(r.v+r.d)+'</b>Lutas</span></div></div>'}).join("")||'<p style="color:var(--mute)">Nenhum atleta encontrado.</p>'}
 document.getElementById("q").oninput=grid;
 function prof(i){var a=A[i],r=rec(i);var h=F.filter(function(f){return f.a==i||f.b==i}).sort(function(x,y){return y.d-x.d}).map(function(f){var o=A[f.a==i?f.b:f.a],v=f.w==i;return '<tr><td>'+f.d.toLocaleDateString("pt-BR")+'</td><td><b>'+f.ev+'</b><br><small style="color:var(--mute)">'+CI[f.ev]+'</small></td><td>'+o.n+'</td><td><span class="res '+(v?"v":"d")+'">'+(v?"Vitória":"Derrota")+'</span><br><small style="color:var(--mute)">'+f.m+' | R'+f.r+'</small></td><td class="hide-m"><span class="ver">Verificado</span></td></tr>'}).join("");
- document.getElementById("mc").innerHTML='<button class="x" type="button" onclick="cm()">×</button><div class="ph">'+av()+'<div><div class="k" style="font-size:12px">'+a.l+' | '+a.c+'</div><h3>'+a.n+'</h3><div style="color:var(--silver)">"'+a.ap+'" | '+a.eq+' | '+a.ci+'</div><span class="ver" style="margin-top:6px">Cartel verificado por eventos credenciados</span></div><div class="big">'+r.v+'-'+r.d+'<small>V-D</small></div></div><div class="pb"><div class="meth"><div><b style="color:#3DDC84">'+r.v+'</b><small>Vitórias</small></div><div><b style="color:#ff6b70">'+r.d+'</b><small>Derrotas</small></div><div><b>'+r.ko+'</b><small>Por nocaute</small></div><div><b>'+r.dec+'</b><small>Por decisão</small></div></div><div style="overflow:auto"><table><tr><th>Data</th><th>Evento</th><th>Adversário</th><th>Resultado</th><th class="hide-m">Status</th></tr>'+h+'</table></div><div class="pa"><button class="btn g" type="button" onclick="toast(\'Na versão final, baixa o certificado do cartel em PDF\')">Baixar certificado do cartel</button><button class="btn" type="button" onclick="toast(\'Link do perfil copiado (demonstração)\')">Compartilhar perfil</button></div></div>';document.getElementById("mo").classList.add("on")}
+ document.getElementById("mc").innerHTML='<button class="x" type="button" onclick="cm()">×</button><div class="ph">'+av()+'<div><div class="k" style="font-size:12px">'+a.l+' | '+a.c+'</div><h3>'+a.n+'</h3><div style="color:var(--silver)">"'+a.ap+'" | '+a.eq+' | '+a.ci+'</div><span class="ver" style="margin-top:6px">Cartel verificado por eventos credenciados</span>'+stat(a)+'</div><div class="big">'+r.v+'-'+r.d+'<small>V-D</small></div></div><div class="pb"><div class="meth"><div><b style="color:#3DDC84">'+r.v+'</b><small>Vitórias</small></div><div><b style="color:#ff6b70">'+r.d+'</b><small>Derrotas</small></div><div><b>'+r.ko+'</b><small>Por nocaute</small></div><div><b>'+r.dec+'</b><small>Por decisão</small></div></div><div style="overflow:auto"><table><tr><th>Data</th><th>Evento</th><th>Adversário</th><th>Resultado</th><th class="hide-m">Status</th></tr>'+h+'</table></div><div class="pa"><button class="btn g" type="button" onclick="cert('+i+')">Ver certificado do cartel</button><button class="btn" type="button" onclick="pedir('+i+')">Pedir inclusão de luta antiga</button><button class="btn" type="button" onclick="toast(\'Link do perfil copiado (demonstração)\')">Compartilhar perfil</button></div></div>';document.getElementById("mo").classList.add("on")}
 function cm(){document.getElementById("mo").classList.remove("on")}
 document.getElementById("mo").onclick=function(e){if(e.target.id=="mo")cm()};
 document.getElementById("ag").onclick=function(e){var t=e.target.closest("[data-i]");if(t)prof(+t.dataset.i)};
@@ -203,6 +224,18 @@ var opts=A.map(function(a,i){return '<option value="'+i+'">'+a.n+'</option>'}).j
 document.getElementById("fgo").onclick=function(){var w=+document.getElementById("fw").value,b=+document.getElementById("fa").value;if(w==b){toast("Escolha dois atletas diferentes");return}F.push({a:w,b:b,w:w,m:document.getElementById("fm").value,r:+document.getElementById("fr").value,ev:"Revolution Thai",d:new Date()});grid();toast("Resultado confirmado e lançado no cartel");setTimeout(function(){prof(w)},900)};
 var tt;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2300)}
 grid();
+function stat(a){return a.sus?'<span class="st no">Suspensão médica até '+a.sus+'</span>':'<span class="st ok">Liberado para lutar</span>'}
+(function(){var cs={},es={};A.forEach(function(a){cs[a.c]=1;es[a.eq]=1});document.getElementById("fc").innerHTML+=Object.keys(cs).map(function(c){return "<option>"+c+"</option>"}).join("");document.getElementById("fe").innerHTML+=Object.keys(es).sort().map(function(c){return "<option>"+c+"</option>"}).join("");["fc","fl","fe"].forEach(function(id){document.getElementById(id).onchange=grid})})();
+var co=A.map(function(a,i){return '<option value="'+i+'">'+a.n+' | '+a.c+'</option>'}).join("");document.getElementById("ca").innerHTML=co;document.getElementById("cb").innerHTML=co;document.getElementById("cb").value="1";
+function cmp(){var i=+document.getElementById("ca").value,j=+document.getElementById("cb").value,a=A[i],b=A[j],ra=rec(i),rb=rec(j);
+ function row(l,x,y){return '<div class="cr"><div><b>'+x+'</b></div><div class="lb">'+l+'</div><div><b>'+y+'</b></div></div>'}
+ var h=row("Atleta",a.n,b.n)+row("Equipe",'<span style="font-size:16px">'+a.eq+'</span>','<span style="font-size:16px">'+b.eq+'</span>')+row("Cartel",ra.v+"-"+ra.d,rb.v+"-"+rb.d)+row("Lutas",ra.v+ra.d,rb.v+rb.d)+row("Por nocaute",ra.ko,rb.ko)+row("Categoria",a.c,b.c)+row("Nível",a.l,b.l)+row("Situação",a.sus?'<span style="color:#ff6b70;font-size:16px">Suspenso</span>':'<span style="color:#3DDC84;font-size:16px">Liberado</span>',b.sus?'<span style="color:#ff6b70;font-size:16px">Suspenso</span>':'<span style="color:#3DDC84;font-size:16px">Liberado</span>');
+ var v,c;if(i==j){v="Escolha dois atletas diferentes";c="wa"}else if(a.sus||b.sus){v="Luta não recomendada: atleta em suspensão médica";c="no"}else if(a.c!=b.c){v="Atenção: categorias de peso diferentes";c="wa"}else if(a.l!=b.l||Math.abs((ra.v+ra.d)-(rb.v+rb.d))>3){v="Atenção: experiências diferentes, confira antes de fechar";c="wa"}else{v="Luta equilibrada: mesma categoria, mesmo nível e cartéis parecidos";c="ok"}
+ document.getElementById("cmp").innerHTML=h+'<div class="verd '+c+'">'+v+'</div>'}
+document.getElementById("ca").onchange=cmp;document.getElementById("cb").onchange=cmp;
+function cert(i){var a=A[i],r=rec(i),c="CMT-"+(48213+i*137);document.getElementById("mc").innerHTML='<button class="x" type="button" onclick="cm()">×</button><div style="padding:24px"><div class="certw"><div style="font-family:Oswald;letter-spacing:.3em;color:#8A6A2A;font-size:13px">CARTEL OFICIAL | MUAY THAI BRASIL</div><h3 style="margin:10px 0 4px">Certificado de cartel</h3><p style="margin:0 0 14px;color:#555">Certificamos que o atleta abaixo possui o seguinte cartel, lançado por eventos credenciados e confirmado pela arbitragem.</p><div style="font-family:Oswald;font-size:30px;text-transform:uppercase">'+a.n+'</div><div style="color:#555">"'+a.ap+'" | '+a.eq+' | '+a.c+' | '+a.l+'</div><div style="font-family:Oswald;font-size:46px;margin:10px 0">'+r.v+' vitórias | '+r.d+' derrotas</div><div class="qr" id="cqr"></div><div style="font-size:13px;color:#555">Código de verificação: <b>'+c+'</b><br>Aponte a câmera para o QR code para confirmar que este certificado é verdadeiro.</div><div style="font-size:12px;color:#8a8a8a;margin-top:10px">Emitido em '+new Date().toLocaleDateString("pt-BR")+'</div></div><div class="pa" style="justify-content:center"><button class="btn g" type="button" onclick="toast(\'Na versão final, baixa o certificado em PDF\')">Baixar em PDF</button><button class="btn" type="button" onclick="prof('+i+')">Voltar ao perfil</button></div></div>';var h="";for(var y=0;y<21;y++)for(var x=0;x<21;x++){var f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);var b=f?((x%6==0||y%6==0||(x>1&&x<5&&y>1&&y<5)||(x>15&&x<19&&y>1&&y<5)||(x>1&&x<5&&y>15&&y<19)||x==20&&y<7||y==20&&x<7||x==14&&y<7||y==14&&x<7)&&!(x==6&&y>6)):((x*(5+i)+y*13+x*y)%3==0);h+='<i class="'+(b?"b":"")+'"></i>'}document.getElementById("cqr").innerHTML=h;document.getElementById("mo").classList.add("on")}
+function pedir(i){var a=A[i];document.getElementById("mc").innerHTML='<button class="x" type="button" onclick="cm()">×</button><div style="padding:28px"><div class="k">'+a.n+'</div><h3 style="font-size:30px;margin:8px 0 6px">Pedir inclusão de luta antiga</h3><p style="color:var(--mute);margin:0 0 10px">A luta entra como "em análise" até o evento ou a arbitragem confirmar.</p><label class="fl">Evento</label><input class="in" placeholder="Nome do evento"><div class="row2"><div><label class="fl">Data</label><input class="in" type="date"></div><div><label class="fl">Adversário</label><input class="in" placeholder="Nome do adversário"></div></div><label class="fl">Resultado</label><select class="in"><option>Vitória</option><option>Derrota</option><option>Empate</option></select><label class="fl">Prova da luta</label><input class="in" placeholder="Link do vídeo ou do post da luta"><button class="btn g" style="width:100%;margin-top:16px" type="button" onclick="cm();toast(\'Pedido enviado! A luta fica em análise.\')">Enviar pedido</button></div>';document.getElementById("mo").classList.add("on")}
+cmp();
 </script>
 </body>
 </html>
