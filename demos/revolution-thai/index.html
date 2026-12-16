@@ -140,7 +140,7 @@ select{padding:16px 18px;border-radius:8px;border:1.5px solid var(--line);backgr
 .pc.b{background:linear-gradient(135deg,#2a2a30,#0d0d0f);border:1px solid var(--line)}
 .pc h3{font-size:40px;margin-bottom:10px}
 .pc p{color:#f1f1f1;margin:0 0 22px;max-width:380px}
-.pc .ic{position:absolute;right:30px;top:26px;font-size:64px;opacity:.9}
+.pc .ic{position:absolute;right:30px;top:30px;width:84px;height:84px;border-radius:50%;border:1.5px solid rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;color:#fff}
 /* form */
 .fm{display:grid;grid-template-columns:1fr 1fr;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:34px}
 .fm .f{display:flex;flex-direction:column;gap:6px}
@@ -159,8 +159,8 @@ select{padding:16px 18px;border-radius:8px;border:1.5px solid var(--line);backgr
 .ctg{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center}
 .cl a{display:flex;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px 20px;margin-bottom:12px;font-weight:700;font-size:17px}
 .cl a:hover{border-color:var(--red)}
-.cl a span{font-size:24px}
-footer{padding:34px 0;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.cl a .ci{width:46px;height:46px;flex:0 0 46px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red2));display:flex;align-items:center;justify-content:center;color:#fff}
+footer{padding:34px 0 110px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
 footer a b{color:#C9A55C}
 .wa{position:fixed;right:20px;bottom:20px;width:58px;height:58px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;z-index:60;box-shadow:0 10px 30px rgba(0,0,0,.5)}
@@ -188,12 +188,25 @@ footer a b{color:#C9A55C}
  .fight{grid-template-columns:1fr;text-align:center;padding-top:34px}
  .hero h1{font-size:40px}.fs,.fs.r{flex-direction:column;text-align:center}
  .sp{grid-template-columns:repeat(2,1fr)}
+ .pc .ic{position:static;width:64px;height:64px;margin-bottom:18px}.pc{padding:28px}
  .stats b{font-size:30px}
  .fm{grid-template-columns:1fr;padding:22px}
  .rr{grid-template-columns:50px 1fr 60px 60px;padding:14px}
  section.sec{padding:70px 0}
  .phone{max-width:360px;margin:0 auto}
 }
+.ico{flex:0 0 auto;vertical-align:middle}
+.k{display:inline-flex;align-items:center;gap:12px}.next .k:before,.mh .k:before,.pc .k:before{display:none}
+.k:before{content:"";width:28px;height:2px;background:var(--red)}
+.shr{display:inline-flex;align-items:center;gap:5px}
+.btn .ico{margin-right:2px}
+.stats{background:linear-gradient(90deg,#B30F17,#E3151F 50%,#B30F17)}
+.fight{background:linear-gradient(180deg,#1E1E22,#17171A)}
+.ath,.rk,.fm,.spc,.cl a{background:linear-gradient(180deg,#1E1E22,#17171A)}
+.sp div{border:1px solid #2F2F35;background:linear-gradient(180deg,#18181B,#111113);color:#D9DCE1;font-size:17px}
+h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 span{background:linear-gradient(180deg,#FF3B44,#C10F18);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ph .ok:before{content:"✓ "}
 </style>
 </head>
 <body>
@@ -213,11 +226,11 @@ footer a b{color:#C9A55C}
   <h1 style="margin-top:14px">Revolution Thai <span>Championship</span></h1>
   <p class="lead">Lutas, atletas e emoção ao vivo. Acompanhe os resultados, o cartel de cada atleta e o ranking de todas as categorias.</p>
   <div class="hb">
-   <a class="btn r" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener">🎟️ Garanta seu ingresso</a>
-   <a class="btn o" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener">▶ Pay per view</a>
+   <a class="btn r" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg> Garanta seu ingresso</a>
+   <a class="btn o" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5v15l12-7.5z" fill="currentColor" stroke="none"/></svg> Pay per view</a>
   </div>
   <div class="next">
-   <div><div class="k" style="font-size:12px">Próxima edição</div><div class="d">20 de março de 2027</div><div style="color:#fff;font-weight:700;font-size:14px">🏆 Edição de 5 anos</div><div style="color:var(--mute);font-size:14px">📍 Clube Fonte São Paulo, Campinas</div></div>
+   <div><div class="k" style="font-size:12px">Próxima edição</div><div class="d">20 de março de 2027</div><div style="color:#fff;font-weight:700;font-size:14px;display:flex;gap:6px;align-items:center;color:#E9C46A"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4.5a3 3 0 0 0 3.5 4M16 6h3.5a3 3 0 0 1-3.5 4M12 13v4M8 20h8M9.5 17h5"/></svg> Edição de 5 anos</div><div style="color:var(--mute);font-size:14px;display:flex;gap:6px;align-items:center"><svg class="ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg> Clube Fonte São Paulo, Campinas</div></div>
    <div class="cd" id="cd"></div>
   </div>
  </div>
@@ -262,7 +275,7 @@ footer a b{color:#C9A55C}
    <li><i>3</i>Resultado lançado direto do ringue</li>
    <li><i>4</i>Inscrições do site chegam para aprovação</li>
   </ul>
-  <p style="color:var(--red);font-weight:800;margin-top:24px">👉 Teste aqui ao lado: lance um resultado e veja aparecer no card de lutas.</p>
+  <p style="color:var(--red);font-weight:800;margin-top:24px">Teste aqui ao lado: lance um resultado e veja aparecer no card de lutas.</p>
  </div>
  <div class="phone"><div class="ph">
   <div class="top"><img src="logo-rt.png" alt=""><div><b>Revolution Thai</b><small>Área da organização</small></div></div>
@@ -272,7 +285,7 @@ footer a b{color:#C9A55C}
   <label>Como venceu</label><div class="row" id="pm"></div>
   <label>Round</label><div class="row" id="pr" style="grid-template-columns:repeat(5,1fr)"></div>
   <button class="go" id="pgo">Publicar resultado</button>
-  <div class="ok" id="pok">✓ Publicado! Já está no site.</div>
+  <div class="ok" id="pok">Publicado! Já está no site.</div>
   <div class="by">by DayIA</div>
  </div></div>
 </div></section>
@@ -280,8 +293,8 @@ footer a b{color:#C9A55C}
 <section class="sec" id="ingressos"><div class="wrap">
  <div class="sh rv"><div><div class="k">Ao vivo</div><h2>Assista de perto ou de casa</h2></div></div>
  <div class="ppv">
-  <div class="pc a rv"><div class="ic">🎟️</div><h3>Ingressos</h3><p>Garanta o seu lugar na edição de 5 anos, dia 20 de março de 2027, em Campinas.</p><a class="btn o" style="align-self:flex-start;border-color:#fff" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener">Comprar ingresso</a></div>
-  <div class="pc b rv"><div class="ic">📺</div><h3>Pay per view</h3><p>Todas as lutas ao vivo, com imagem de qualidade, de onde você estiver.</p><a class="btn r" style="align-self:flex-start" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener">Assistir ao vivo</a></div>
+  <div class="pc a rv"><div class="ic"><svg class="ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8a2 2 0 0 0 2-2h14a2 2 0 0 0 2 2v2a2 2 0 0 0 0 4v2a2 2 0 0 0-2 2H5a2 2 0 0 0-2-2v-2a2 2 0 0 0 0-4z"/><path d="M14 6v12" stroke-dasharray="2 2"/></svg></div><h3>Ingressos</h3><p>Garanta o seu lugar na edição de 5 anos, dia 20 de março de 2027, em Campinas.</p><a class="btn o" style="align-self:flex-start;border-color:#fff" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener">Comprar ingresso</a></div>
+  <div class="pc b rv"><div class="ic"><svg class="ico" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="13" rx="2"/><path d="m8 2.5 4 3.5 4-3.5"/><path d="M10 10.5v5l4-2.5z" fill="currentColor"/></svg></div><h3>Pay per view</h3><p>Todas as lutas ao vivo, com imagem de qualidade, de onde você estiver.</p><a class="btn r" style="align-self:flex-start" href="https://loja.infinitepay.io/revolutionthai" target="_blank" rel="noopener">Assistir ao vivo</a></div>
  </div>
 </div></section>
 
@@ -310,13 +323,13 @@ footer a b{color:#C9A55C}
 <section class="sec ct" id="contato"><div class="wrap ctg">
  <div class="rv"><div class="k">Contato</div><h2 style="font-size:clamp(36px,5vw,58px);margin-top:10px">Fale com a organização</h2><p style="color:var(--silver);font-size:19px">Dúvidas sobre ingressos, inscrições ou patrocínio? Chame a gente.</p></div>
  <div class="cl rv">
-  <a href="https://wa.me/5519974170113?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Revolution%20Thai." target="_blank" rel="noopener"><span>💬</span>WhatsApp (19) 97417-0113</a>
-  <a href="https://www.instagram.com/revolutionthai/" target="_blank" rel="noopener"><span>📸</span>@revolutionthai</a>
-  <a href="#"><span>📍</span>Clube Fonte São Paulo, Campinas</a>
+  <a href="https://wa.me/5519974170113?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Revolution%20Thai." target="_blank" rel="noopener"><span class="ci"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3.5 20l1.2-4.2A8.5 8.5 0 1 1 20.5 11.5z"/></svg></span>WhatsApp (19) 97417-0113</a>
+  <a href="https://www.instagram.com/revolutionthai/" target="_blank" rel="noopener"><span class="ci"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor"/></svg></span>@revolutionthai</a>
+  <a href="#"><span class="ci"><svg class="ico" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>Clube Fonte São Paulo, Campinas</a>
  </div>
 </div></section>
 
-<footer><div class="wrap"><div>© 2027 Revolution Thai Championship. Todos os direitos reservados.</div><a href="https://dayia.com.br" target="_blank" rel="noopener">Desenvolvido por <b>DayIA</b></a></div></footer>
+<footer><div class="wrap"><div>© 2026 Revolution Thai Championship. Todos os direitos reservados.</div><a href="https://dayia.com.br" target="_blank" rel="noopener">Desenvolvido por <b>DayIA</b></a></div></footer>
 <a class="wa" href="https://wa.me/5519974170113?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Revolution%20Thai." target="_blank" rel="noopener" aria-label="WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.6 2.1 1.1 1 2 1.3 2.3 1.4.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.7-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
 
 <div class="mo" id="mo"><div class="mc" id="mc"></div></div>
@@ -369,8 +382,8 @@ var curE="e12",curR=2;
 function evs(){$("#evs").innerHTML=E.map(function(e){return '<button class="chip'+(e.id==curE?' on':'')+'" data-e="'+e.id+'">'+e.n+(e.fut?' | Próxima':'')+'</button>'}).join("")}
 function side(id,w,r,fut){var a=ga(id),cls="fs"+(r?" r":"")+(fut?"":(w==id?" w":" l"));return '<div class="'+cls+'"><div class="av">'+ini(a.n)+'</div><div><div class="n"'+(a.h?'':' data-a="'+id+'"')+'>'+a.n+'</div><div class="a">'+(a.h?'':'"'+a.ap+'" | ')+a.ac+'</div></div></div>'}
 function fights(hl){var ev=E.find(function(e){return e.id==curE});var list=F.filter(function(f){return f.e==curE});
- $("#fights").innerHTML='<div style="color:var(--mute);margin-bottom:14px;font-weight:600">📅 '+ev.d+' | Clube Fonte São Paulo, Campinas</div>'+list.map(function(f,i){var fut=!f.w,pend=fut&&!ev.fut;var c=ga(f.a).c;
- return '<div class="fight'+(hl===F.indexOf(f)?' new':'')+'">'+(f.t?'<div class="win" style="left:50%;transform:translateX(-50%)">'+f.t.toUpperCase()+'</div>':'')+side(f.a,f.w,0,fut)+'<div class="mid">'+(fut?'<div class="vs">VS</div><div class="c">'+(pend?'<b style="color:#E6C77A">Aguardando resultado</b><br>':'')+CATS[c]+'</div>':'<div class="vs">VITÓRIA</div><div class="m">'+f.m+'</div><div class="c">Round '+f.r+' | '+CATS[c]+'</div><button class="shr" data-s="'+F.indexOf(f)+'">↗ Compartilhar</button>')+'</div>'+side(f.b,f.w,1,fut)+'</div>'}).join("")}
+ $("#fights").innerHTML='<div style="color:var(--mute);margin-bottom:14px;font-weight:600;display:flex;gap:8px;align-items:center"><svg class=\"ico\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15\" rx=\"2\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/></svg> '+ev.d+' | Clube Fonte São Paulo, Campinas</div>'+list.map(function(f,i){var fut=!f.w,pend=fut&&!ev.fut;var c=ga(f.a).c;
+ return '<div class="fight'+(hl===F.indexOf(f)?' new':'')+'">'+(f.t?'<div class="win" style="left:50%;transform:translateX(-50%)">'+f.t.toUpperCase()+'</div>':'')+side(f.a,f.w,0,fut)+'<div class="mid">'+(fut?'<div class="vs">VS</div><div class="c">'+(pend?'<b style="color:#E6C77A">Aguardando resultado</b><br>':'')+CATS[c]+'</div>':'<div class="vs">VITÓRIA</div><div class="m">'+f.m+'</div><div class="c">Round '+f.r+' | '+CATS[c]+'</div><button class="shr" data-s="'+F.indexOf(f)+'"><svg class=\"ico\" width=\"13\" height=\"13\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7.5 7.5 12 3l4.5 4.5\"/></svg> Compartilhar</button>')+'</div>'+side(f.b,f.w,1,fut)+'</div>'}).join("")}
 function athletes(){var q=$("#q").value.toLowerCase(),c=$("#fc").value;
  var l=A.filter(function(a){return !a.h&&(c===""||a.c==c)&&(a.n+" "+a.ap+" "+a.ac).toLowerCase().indexOf(q)>=0});
  $("#ag").innerHTML=l.length?l.map(function(a){var r=rec(a.id);return '<div class="ath" data-a="'+a.id+'"><div class="av">'+ini(a.n)+'</div><h3>'+a.n+'</h3><div class="cat">'+CATS[a.c]+'</div><div class="ac">"'+a.ap+'" | '+a.ac+'</div><div class="rec"><span class="v"><b>'+r.v+'</b>Vitórias</span><span class="d"><b>'+r.d+'</b>Derrotas</span><span><b>'+(r.v+r.d)+'</b>Lutas</span></div></div>'}).join(""):'<div style="color:var(--mute)">Nenhum atleta encontrado.</div>'}
@@ -378,7 +391,7 @@ function ranking(){$("#rcats").innerHTML=CATS.slice(0,5).map(function(c,i){retur
  var l=A.filter(function(a){return a.c==curR}).map(function(a){var r=rec(a.id);return{a:a,v:r.v,d:r.d,p:r.v*3-r.d}}).sort(function(x,y){return y.p-x.p||y.v-x.v});
  $("#rk").innerHTML='<div class="rr h"><div>#</div><div>Atleta</div><div>V-D</div><div>Pontos</div></div>'+l.map(function(x,i){return '<div class="rr" data-a="'+x.a.id+'"><div class="pos">'+(i+1)+'</div><div><b style="font-size:18px">'+x.a.n+'</b>'+(i==0?'<span class="belt">CAMPEÃO</span>':'')+'<div style="color:var(--mute);font-size:14px">'+x.a.ac+'</div></div><div style="font-weight:800">'+x.v+'-'+x.d+'</div><div class="os" style="font-size:22px">'+x.p+'</div></div>'}).join("")}
 function modal(id){var a=ga(id),r=rec(id);var h=F.filter(function(f){return f.w&&(f.a==id||f.b==id)}).map(function(f){var o=ga(f.a==id?f.b:f.a),ev=E.find(function(e){return e.id==f.e});var v=f.w==id;return '<div><span><span class="tagv '+(v?'v':'d')+'">'+(v?'V':'D')+'</span> vs '+o.n+'</span><span style="color:var(--mute)">'+f.m+' | R'+f.r+' | '+ev.n+'</span></div>'}).join("");
- $("#mc").innerHTML='<button class="x" onclick="cm()">×</button><div class="mh"><div class="av">'+ini(a.n)+'</div><div><div class="k" style="font-size:12px">'+CATS[a.c]+'</div><h3>'+a.n+'</h3><div style="color:var(--silver)">"'+a.ap+'" | '+a.ac+' | '+a.ci+'</div></div></div><div class="mb2"><div class="rec"><span class="v"><b>'+r.v+'</b>Vitórias</span><span class="d"><b>'+r.d+'</b>Derrotas</span><span><b>'+(r.v+r.d)+'</b>Lutas</span></div><div class="os" style="margin-top:24px;font-size:20px">Lutas na Revolution</div><div class="hist">'+(h||'<div style="color:var(--mute)">Ainda sem lutas registradas.</div>')+'</div><button class="btn r" style="margin-top:22px;width:100%;justify-content:center" onclick="alert(\'Na versão final, abre o compartilhamento no WhatsApp e no Instagram.\')">↗ Compartilhar perfil</button></div>';$("#mo").classList.add("on")}
+ $("#mc").innerHTML='<button class="x" onclick="cm()">×</button><div class="mh"><div class="av">'+ini(a.n)+'</div><div><div class="k" style="font-size:12px">'+CATS[a.c]+'</div><h3>'+a.n+'</h3><div style="color:var(--silver)">"'+a.ap+'" | '+a.ac+' | '+a.ci+'</div></div></div><div class="mb2"><div class="rec"><span class="v"><b>'+r.v+'</b>Vitórias</span><span class="d"><b>'+r.d+'</b>Derrotas</span><span><b>'+(r.v+r.d)+'</b>Lutas</span></div><div class="os" style="margin-top:24px;font-size:20px">Lutas na Revolution</div><div class="hist">'+(h||'<div style="color:var(--mute)">Ainda sem lutas registradas.</div>')+'</div><button class="btn r" style="margin-top:22px;width:100%;justify-content:center" onclick="alert(\'Na versão final, abre o compartilhamento no WhatsApp e no Instagram.\')"><svg class=\"ico\" width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M12 3v12M7.5 7.5 12 3l4.5 4.5\"/></svg> Compartilhar perfil</button></div>';$("#mo").classList.add("on")}
 function cm(){$("#mo").classList.remove("on")}
 $("#mo").addEventListener("click",function(e){if(e.target.id=="mo")cm()});
 document.addEventListener("click",function(e){var t=e.target.closest("[data-e],[data-r],[data-a],[data-s]");if(!t)return;
