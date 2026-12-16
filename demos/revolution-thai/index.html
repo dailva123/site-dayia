@@ -121,6 +121,21 @@ select{padding:16px 18px;border-radius:8px;border:1.5px solid var(--line);backgr
 .phone{background:#000;border:10px solid #222;border-radius:44px;padding:20px 16px;box-shadow:0 40px 80px -20px rgba(227,21,31,.45);position:relative}
 .phone:before{content:"";position:absolute;top:8px;left:50%;transform:translateX(-50%);width:90px;height:22px;background:#222;border-radius:12px}
 .ph{background:#F5F5F7;color:#111;border-radius:26px;padding:22px 18px 18px;margin-top:16px;min-height:560px}
+.ph{position:relative;overflow:hidden}
+.pinst{margin-left:auto;background:#111;color:#fff;border:0;border-radius:999px;padding:8px 13px;font-weight:800;font-size:13px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}
+@media(max-width:480px){.ph .top b{font-size:14px;white-space:nowrap}.ph .top small{white-space:nowrap}.pinst{padding:7px 10px;font-size:12px}}
+.pinst:hover{background:var(--red)}
+.home{position:absolute;inset:0;background:linear-gradient(160deg,#2b2d33,#0d0e10);border-radius:26px;display:none;flex-direction:column;align-items:center;padding:30px 18px 22px;color:#fff;z-index:5}
+.home.on{display:flex}
+.home .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 12px;width:100%;margin-top:6px}
+.home .ic{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#ddd}
+.home .ic i{width:52px;height:52px;border-radius:14px;background:#4a4d55;display:block}
+.home .ic.rt i{background:#fff center/cover no-repeat;box-shadow:0 0 0 3px var(--red);animation:pop .6s ease}
+.home .ic.rt img{width:100%;height:100%;border-radius:14px;object-fit:cover;display:block}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+.home .msg{background:#fff;color:#111;border-radius:16px;padding:16px;margin-top:auto;font-size:15px;line-height:1.45;text-align:center}
+.home .msg b{display:block;font-size:17px;margin-bottom:4px}
+.home .msg button{margin-top:12px;width:100%;background:var(--red);color:#fff;border:0;border-radius:10px;padding:12px;font-weight:800;font-size:15px;cursor:pointer}
 .ph .top{display:flex;align-items:center;gap:10px;margin-bottom:16px}
 .ph .top img{width:38px;height:38px}
 .ph .top b{font-family:Oswald,Arial,sans-serif;font-size:17px;text-transform:uppercase}
@@ -491,7 +506,7 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
  <div class="rv">
   <div class="k">Aplicativo da organização</div>
   <h2 style="font-size:clamp(34px,4.6vw,54px);margin-top:10px">Lançou no celular, apareceu no site</h2>
-  <p style="color:var(--silver);font-size:19px;margin-top:18px">A organização usa um aplicativo próprio para cadastrar atletas, montar os eventos e lançar os resultados. Tudo aparece aqui na hora, e o cartel e o ranking se atualizam sozinhos.</p>
+  <p style="color:var(--silver);font-size:19px;margin-top:18px">A organização tem uma área própria dentro do site, com login, para cadastrar atletas, montar os eventos e lançar os resultados. Não precisa baixar nada: se quiser, é só tocar em <b style="color:#fff">Instalar</b> e o ícone vai para a tela do celular, como um app. Tudo aparece aqui na hora, e o cartel e o ranking se atualizam sozinhos.</p>
   <ul>
    <li><i>1</i>Cadastro de atletas com foto (tirada na hora pelo celular ou escolhida da galeria), peso, categoria e academia</li>
    <li><i>2</i>Montagem do card de cada evento</li>
@@ -501,7 +516,7 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
   <p style="color:var(--red);font-weight:800;margin-top:24px">Teste aqui ao lado: lance um resultado e veja aparecer no card de lutas.</p>
  </div>
  <div class="phone"><div class="ph">
-  <div class="top"><img src="logo-rt.jpg" alt=""><div><b>Revolution Thai</b><small>Área da organização</small></div></div>
+  <div class="top"><img src="logo-rt.jpg" alt=""><div><b>Revolution Thai</b><small>Área da organização</small></div><button class="pinst" type="button" id="pinst"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>Instalar</button></div>
   <div class="ptabs" style="grid-template-columns:1fr 1fr 1fr"><button class="pt on" data-pt="res">Resultado</button><button class="pt" data-pt="cad">Atleta</button><button class="pt" data-pt="ing">Ingressos</button></div>
   <div id="ping" style="display:none"><div class="pk"><div><small>Vendidos</small><b id="iv">312</b></div><div><small>Faturado</small><b id="if">R$ 24.960</b></div></div><div class="pk" style="margin-top:8px"><div><small>Pay per view</small><b>148</b></div><div><small>Já entraram</small><b id="ie">0</b></div></div><label>Últimas vendas</label><div id="ilist"></div><label>Link da transmissão</label><div style="display:flex;gap:6px"><input class="opt" style="text-align:left;font-weight:400" placeholder="Cole aqui o link da transmissão" id="tlink"><button type="button" class="pt on" style="flex:0 0 auto;padding:0 12px" onclick="var o=document.getElementById('tok');o.style.display='block';setTimeout(function(){o.style.display='none'},1800)">Salvar</button></div><div class="ok" id="tok">Transmissão ligada! Quem comprou já pode assistir.</div>
 <button class="go" type="button" id="ival">Validar ingresso na entrada</button><div class="ok" id="iok">Ingresso válido! Entrada liberada.</div></div>
@@ -513,6 +528,8 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
   <label>Round</label><div class="row" id="pr" style="grid-template-columns:repeat(5,1fr)"></div>
   <button class="go" id="pgo">Publicar resultado</button>
   <div class="ok" id="pok">Publicado! Já está no site.</div></div>
+  <div class="home" id="phome"><div style="font-size:13px;color:#bbb">Tela do celular</div><div class="grid"><div class="ic"><i></i>App</div><div class="ic"><i></i>App</div><div class="ic"><i></i>App</div><div class="ic"><i></i>App</div><div class="ic"><i></i>App</div><div class="ic"><i></i>App</div><div class="ic rt"><i><img src="logo-rt.jpg" alt=""></i>Revolution</div><div class="ic"><i></i>App</div></div>
+   <div class="msg"><b>Pronto, instalado!</b>O ícone do Revolution Thai ficou na tela do celular. Toque nele e a área da organização abre direto, como um app. Não precisa baixar nada da loja.<button type="button" id="phback">Abrir o aplicativo</button></div></div>
   <div class="by">by DayIA</div>
  </div></div>
 </div></section>
@@ -742,5 +759,6 @@ function addChat(n,t){var box=document.getElementById("ctm");var d=document.crea
 document.getElementById("ctb").onclick=function(){var i=document.getElementById("cti");if(i.value.trim()){addChat("Você",i.value.trim());i.value=""}};
 document.getElementById("cti").onkeydown=function(e){if(e.key=="Enter")document.getElementById("ctb").click()};
 </script>
+<script>(function(){var h=document.getElementById('phome');document.getElementById('pinst').onclick=function(){h.classList.remove('on');void h.offsetWidth;h.classList.add('on')};document.getElementById('phback').onclick=function(){h.classList.remove('on')}})();</script>
 </body>
 </html>
