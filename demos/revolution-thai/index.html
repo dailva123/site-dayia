@@ -281,6 +281,8 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
 .pfoto{display:flex;gap:12px;align-items:center;border:1.5px dashed #c9c9cf;border-radius:12px;padding:12px;background:#fff;font-size:14px}
 .pfoto small{color:#888}
 .pfc{width:52px;height:52px;border-radius:50%;background:#2a2a30;display:flex;align-items:center;justify-content:center;flex:0 0 52px}
+.sp div{transition:.25s;cursor:pointer}
+.sp div:hover,.sp div:active,.sp div.on{border-color:var(--red)!important;color:#fff;box-shadow:0 0 0 1px var(--red),0 12px 30px -12px rgba(227,21,31,.6);transform:translateY(-3px)}
 </style>
 </head>
 <body>
@@ -531,6 +533,7 @@ var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isInte
 so.observe(document.querySelector(".stats"));
 evs();fights();athletes();ranking();pm();pfill();
 document.querySelector(".ptabs").addEventListener("click",function(e){var b=e.target.closest(".pt");if(!b)return;[].forEach.call(document.querySelectorAll(".pt"),function(x){x.classList.toggle("on",x==b)});document.getElementById("pcad").style.display=b.dataset.pt=="cad"?"block":"none";document.getElementById("pres").style.display=b.dataset.pt=="res"?"block":"none"});
+[].forEach.call(document.querySelectorAll(".sp div"),function(d){d.addEventListener("click",function(){[].forEach.call(document.querySelectorAll(".sp div"),function(x){x.classList.toggle("on",x==d)})})});
 </script>
 </body>
 </html>
