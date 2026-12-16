@@ -326,6 +326,14 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
 .tkt{background:linear-gradient(135deg,#1E1E22,#141416);border:1px dashed #3a3a42;border-radius:12px;padding:14px;margin:14px 0;text-align:left;font-size:14px}
 .tkt b{font-family:Oswald,Arial,sans-serif;font-size:18px;letter-spacing:.06em}
 .brand b{white-space:nowrap}nav a{font-size:13px}@media(max-width:1200px) and (min-width:901px){.brand small{display:none}nav{gap:14px}}
+.pk{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pk div{background:#fff;border:1.5px solid #e2e2e6;border-radius:12px;padding:10px 12px}
+.pk small{display:block;color:#777;font-size:11px;font-weight:800;text-transform:uppercase}
+.pk b{font-family:Oswald,Arial,sans-serif;font-size:24px;color:#111}
+.isl{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1.5px solid #e2e2e6;border-radius:10px;padding:9px 12px;margin-bottom:6px;font-size:13px}
+.isl b{display:block;font-size:14px}.isl small{color:#888}
+.isl .st{font-size:11px;font-weight:800;padding:3px 8px;border-radius:20px;background:#eef9f1;color:#0E7A3A}
+.isl .st.u{background:#f1f1f4;color:#666}
 </style>
 </head>
 <body>
@@ -418,7 +426,8 @@ h2{background:linear-gradient(180deg,#FFFFFF 40%,#C9CDD4);-webkit-background-cli
  </div>
  <div class="phone"><div class="ph">
   <div class="top"><img src="logo-rt.jpg" alt=""><div><b>Revolution Thai</b><small>Área da organização</small></div></div>
-  <div class="ptabs"><button class="pt on" data-pt="res">Lançar resultado</button><button class="pt" data-pt="cad">Cadastrar atleta</button></div>
+  <div class="ptabs" style="grid-template-columns:1fr 1fr 1fr"><button class="pt on" data-pt="res">Resultado</button><button class="pt" data-pt="cad">Atleta</button><button class="pt" data-pt="ing">Ingressos</button></div>
+  <div id="ping" style="display:none"><div class="pk"><div><small>Vendidos</small><b id="iv">312</b></div><div><small>Faturado</small><b id="if">R$ 24.960</b></div></div><div class="pk" style="margin-top:8px"><div><small>Pay per view</small><b>148</b></div><div><small>Já entraram</small><b id="ie">0</b></div></div><label>Últimas vendas</label><div id="ilist"></div><button class="go" type="button" id="ival">Validar ingresso na entrada</button><div class="ok" id="iok">Ingresso válido! Entrada liberada.</div></div>
   <div id="pcad" style="display:none"><label>Foto do atleta</label><div class="pfoto"><div class="pfc"><svg viewBox="0 0 24 24" width="58%" height="58%" fill="#9aa0a8"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.4-7.2 8.5-7.2s7.7 2.6 8.5 7.2z"/></svg></div><div><b>Adicionar foto do atleta</b><br><small>Tire na hora ou escolha da galeria</small></div></div><label>Nome</label><div class="opt" style="text-align:left;font-weight:400;color:#999">Nome do atleta</div><label>Categoria</label><div class="opt" style="text-align:left;font-weight:400;color:#999">Escolha a categoria</div><label>Academia</label><div class="opt" style="text-align:left;font-weight:400;color:#999">Nome da academia</div><button class="go" type="button" onclick="this.nextElementSibling.style.display='block'">Salvar atleta</button><div class="ok">Atleta salvo! Já aparece no site.</div></div>
   <div id="pres">
   <label>Luta</label><select id="pf"></select>
@@ -618,7 +627,7 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 var so=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;[].forEach.call(e.target.querySelectorAll("[data-n]"),function(b){var n=+b.dataset.n,s=b.dataset.s||"",t0=null;function st(t){t0=t0||t;var p=Math.min(1,(t-t0)/1400);var v=n*(1-Math.pow(1-p,3));b.textContent=(n%1?v.toFixed(1).replace(".",","):Math.round(v).toLocaleString("pt-BR"))+s;if(p<1)requestAnimationFrame(st)}requestAnimationFrame(st)});so.unobserve(e.target)})},{threshold:.4});
 so.observe(document.querySelector(".stats"));
 evs();fights();athletes();ranking();pm();pfill();
-document.querySelector(".ptabs").addEventListener("click",function(e){var b=e.target.closest(".pt");if(!b)return;[].forEach.call(document.querySelectorAll(".pt"),function(x){x.classList.toggle("on",x==b)});document.getElementById("pcad").style.display=b.dataset.pt=="cad"?"block":"none";document.getElementById("pres").style.display=b.dataset.pt=="res"?"block":"none"});
+document.querySelector(".ptabs").addEventListener("click",function(e){var b=e.target.closest(".pt");if(!b)return;[].forEach.call(document.querySelectorAll(".pt"),function(x){x.classList.toggle("on",x==b)});document.getElementById("pcad").style.display=b.dataset.pt=="cad"?"block":"none";document.getElementById("ping").style.display=b.dataset.pt=="ing"?"block":"none";document.getElementById("pres").style.display=b.dataset.pt=="res"?"block":"none"});
 [].forEach.call(document.querySelectorAll(".sp div"),function(d){d.addEventListener("click",function(){[].forEach.call(document.querySelectorAll(".sp div"),function(x){x.classList.toggle("on",x==d)})})});
 var CK={ing:0,ppv:0},PR={ing:85,ppv:70},BRL=function(v){return "R$ "+v.toFixed(2).replace(".",",")};
 function ckStep(n){for(var i=1;i<=4;i++)document.getElementById("ck"+i).style.display=i==n?"block":"none"}
@@ -635,6 +644,9 @@ document.getElementById("ckn4").onclick=function(){ckClose();if(CK.ppv)document.
 function unlock(){document.getElementById("lock").style.display="none";document.getElementById("onair").style.display="block"}
 document.getElementById("jac").onclick=function(){document.getElementById("cod").style.display="flex"};
 document.getElementById("codb").onclick=function(){if(document.getElementById("codi").value.trim().length>2)unlock();else document.getElementById("codi").focus()};
+(function(){var V=[["Marcos Vieira","2 ingressos","Pix"],["Aline Souza","1 ingresso + PPV","Cartão"],["Rodrigo Lima","Pay per view","Pix"],["Paula Mendes","3 ingressos","Pix"]];var used=0;
+function r(){document.getElementById("ilist").innerHTML=V.map(function(v,i){return '<div class="isl"><div><b>'+v[0]+'</b><small>'+v[1]+' | '+v[2]+'</small></div><span class="st'+(i<used?"":" u")+'">'+(i<used?"Entrou":"Pago")+'</span></div>'}).join("");document.getElementById("ie").textContent=used*2}
+r();document.getElementById("ival").onclick=function(){if(used<V.length)used++;r();var o=document.getElementById("iok");o.style.display="block";setTimeout(function(){o.style.display="none"},1600)}})();
 </script>
 </body>
 </html>
