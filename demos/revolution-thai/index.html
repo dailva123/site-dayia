@@ -669,7 +669,7 @@ $("#mo").addEventListener("click",function(e){if(e.target.id=="mo")cm()});
 document.addEventListener("click",function(e){var t=e.target.closest("[data-e],[data-r],[data-a],[data-s]");if(!t)return;
  if(t.dataset.e){curE=t.dataset.e;evs();fights()}else if(t.dataset.r){curR=+t.dataset.r;ranking()}else if(t.dataset.a){modal(+t.dataset.a)}else if(t.dataset.s){var f=F[+t.dataset.s];var txt=ga(f.w).n+" venceu por "+f.m.toLowerCase()+" no round "+f.r+" na Revolution Thai!";if(navigator.share){navigator.share({text:txt,url:location.href}).catch(function(){})}else{window.open("https://wa.me/?text="+encodeURIComponent(txt+" "+location.href))}}});
 $("#fc").innerHTML='<option value="">Todas as categorias</option>'+CATS.slice(0,5).map(function(c,i){return '<option value="'+i+'">'+c+'</option>'}).join("");
-$("#fcat").innerHTML='<option value="">Escolha</option>'+CATS.map(function(c){return '<option>'+c+'</option>'}).join("");
+$("#fcat").innerHTML='<option value="">Escolha</option>'+CATS.slice(0,5).concat(["60 kg","64 kg","Outra categoria"]).map(function(c){return '<option>'+c+'</option>'}).join("");
 $("#q").addEventListener("input",athletes);$("#fc").addEventListener("change",athletes);
 /* phone demo */
 var sel={w:null,m:"Nocaute",r:1};
