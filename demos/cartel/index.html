@@ -107,7 +107,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 footer b{color:#C9A55C}
 .toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(20px);background:#1f9d55;color:#fff;font-weight:800;padding:14px 22px;border-radius:12px;opacity:0;transition:.3s;z-index:99;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
-@media(max-width:900px){nav{display:none}.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stats div{padding:12px 6px}.stats b{font-size:24px}.stats span{font-size:10px;letter-spacing:.03em}.how,.plans,.ea{grid-template-columns:1fr}.evs{grid-template-columns:1fr 1fr}.meth{grid-template-columns:1fr 1fr}.big{margin-left:0}.ph{padding:24px}.pb{padding:20px}.hide-m{display:none}section.sec{padding:64px 0}.sbar .btn{padding:12px 14px}}
+@media(max-width:900px){.stats{grid-template-columns:1fr 1fr 1fr;gap:8px}.stats div{padding:12px 6px}.stats b{font-size:24px}.stats span{font-size:10px;letter-spacing:.03em}.how,.plans,.ea{grid-template-columns:1fr}.evs{grid-template-columns:1fr 1fr}.meth{grid-template-columns:1fr 1fr}.big{margin-left:0}.ph{padding:24px}.pb{padding:20px}.hide-m{display:none}section.sec{padding:64px 0}.sbar .btn{padding:12px 14px}}
 .flt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
 .st{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;margin-top:6px}
 .st.ok{background:rgba(46,204,113,.12);color:#3DDC84}.st.no{background:rgba(227,21,31,.14);color:#ff6b70}
@@ -158,13 +158,26 @@ footer b{color:#C9A55C}
 #area .form .fl{color:#3f434a}
 #area .form .in{background:#fff;color:#141414;border:1.5px solid #C9A55C}#area .form .in:focus{outline:0;border-color:#141414;box-shadow:0 0 0 3px rgba(20,20,20,.12)}
 #area .form>div:first-child{color:#141414}
+.mb{display:none;background:none;border:1.5px solid #3a3424;border-radius:10px;cursor:pointer;padding:9px 10px}
+.mb i{display:block;width:24px;height:3px;background:#E6C77A;margin:4px 0;border-radius:2px}
+.stats span{overflow-wrap:anywhere}
+@media(max-width:1100px){
+ .mb{display:block}
+ nav{display:none;position:absolute;top:74px;left:0;right:0;background:#0d0d0f;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;padding:14px 22px 20px;gap:4px}
+ nav.on{display:flex}
+ nav a{padding:12px 4px;font-size:16px;border-bottom:1px solid #1d1d20}
+ nav a.btn{margin-top:10px;border-bottom:1.5px solid var(--gold);text-align:center}
+ header{position:sticky}.hd{position:relative}
+ .stats span{font-size:11px;letter-spacing:.02em}
+}
 </style>
 </head>
 <body>
 <div class="demo">Demonstração com atletas de exemplo. O nome e o logo são provisórios: depois criamos juntos o nome e o logo oficiais.</div>
 <header><div class="wrap hd">
  <a class="brand" href="#"><div class="seal"><i><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E6C77A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i></div><div><b>CARTEL OFICIAL</b><small>MUAY THAI BRASIL</small></div></a>
- <nav><a href="#atletas">Atletas</a><a href="#casar">Casar luta</a><a href="#como">Como funciona</a><a href="#eventos">Eventos</a><a href="#planos">Planos</a><a class="btn o" href="#area" style="padding:10px 18px">Área do evento</a></nav>
+ <button class="mb" id="mb" type="button" aria-label="Menu"><i></i><i></i><i></i></button>
+ <nav id="nav"><a href="#atletas">Atletas</a><a href="#casar">Casar luta</a><a href="#como">Como funciona</a><a href="#eventos">Eventos</a><a href="#planos">Planos</a><a class="btn o" href="#area" style="padding:10px 18px">Área do evento</a></nav>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -272,6 +285,8 @@ document.getElementById("ca").onchange=cmp;document.getElementById("cb").onchang
 function cert(i){var a=A[i],r=rec(i),c="CMT-"+(48213+i*137);document.getElementById("mc").innerHTML='<button class="x" type="button" onclick="cm()">×</button><div style="padding:24px"><div class="certw"><div style="font-family:Oswald;letter-spacing:.3em;color:#8A6A2A;font-size:13px">CARTEL OFICIAL | MUAY THAI BRASIL</div><h3 style="margin:10px 0 4px">Certificado de cartel</h3><p style="margin:0 0 14px;color:#555">Certificamos que o atleta abaixo possui o seguinte cartel, lançado por eventos credenciados e confirmado pela arbitragem.</p><div style="font-family:Oswald;font-size:30px;text-transform:uppercase">'+a.n+'</div><div style="color:#555">"'+a.ap+'" | '+a.eq+' | '+a.c+' | '+a.l+'</div><div style="font-family:Oswald;font-size:46px;margin:10px 0">'+r.v+' vitórias | '+r.d+' derrotas</div><div class="qr" id="cqr"></div><div style="font-size:13px;color:#555">Código de verificação: <b>'+c+'</b><br>Aponte a câmera para o QR code para confirmar que este certificado é verdadeiro.</div><div style="font-size:12px;color:#8a8a8a;margin-top:10px">Emitido em '+new Date().toLocaleDateString("pt-BR")+'</div></div><div class="pa" style="justify-content:center"><button class="btn g" type="button" onclick="toast(\'Na versão final, baixa o certificado em PDF\')">Baixar em PDF</button><button class="btn" type="button" onclick="prof('+i+')">Voltar ao perfil</button></div></div>';var h="";for(var y=0;y<21;y++)for(var x=0;x<21;x++){var f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);var b=f?((x%6==0||y%6==0||(x>1&&x<5&&y>1&&y<5)||(x>15&&x<19&&y>1&&y<5)||(x>1&&x<5&&y>15&&y<19)||x==20&&y<7||y==20&&x<7||x==14&&y<7||y==14&&x<7)&&!(x==6&&y>6)):((x*(5+i)+y*13+x*y)%3==0);h+='<i class="'+(b?"b":"")+'"></i>'}document.getElementById("cqr").innerHTML=h;document.getElementById("mo").classList.add("on")}
 function pedir(i){var a=A[i];document.getElementById("mc").innerHTML='<button class="x" type="button" onclick="cm()">×</button><div style="padding:28px"><div class="k">'+a.n+'</div><h3 style="font-size:30px;margin:8px 0 6px">Pedir inclusão de luta antiga</h3><p style="color:var(--mute);margin:0 0 10px">A luta entra como "em análise" até o evento ou a arbitragem confirmar.</p><label class="fl">Evento</label><input class="in" placeholder="Nome do evento"><div class="row2"><div><label class="fl">Data</label><input class="in" type="date"></div><div><label class="fl">Adversário</label><input class="in" placeholder="Nome do adversário"></div></div><label class="fl">Resultado</label><select class="in"><option>Vitória</option><option>Derrota</option><option>Empate</option></select><label class="fl">Prova da luta</label><input class="in" placeholder="Link do vídeo ou do post da luta"><button class="btn g" style="width:100%;margin-top:16px" type="button" onclick="cm();toast(\'Pedido enviado! A luta fica em análise.\')">Enviar pedido</button></div>';document.getElementById("mo").classList.add("on")}
 cmp();
+document.getElementById("mb").onclick=function(){document.getElementById("nav").classList.toggle("on")};
+[].forEach.call(document.querySelectorAll("#nav a"),function(a){a.addEventListener("click",function(){document.getElementById("nav").classList.remove("on")})});
 </script>
 </body>
 </html>
