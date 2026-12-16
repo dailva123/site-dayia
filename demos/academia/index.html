@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Academia | Sistema da equipe by DayIA</title>
+<meta name="theme-color" content="#0B0B0C">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--red:#E3151F;--red2:#9E0B12;--bg:#0B0B0C;--bg2:#121214;--card:#18181B;--card2:#1F1F23;--line:#2A2A30;--ink:#fff;--silver:#D9DCE1;--mute:#A3A8B0;--ok:#2ECC71;--warn:#F5B942}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,Arial,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+button,input,select{font-family:inherit;font-size:16px}
+.os{font-family:Oswald,'Arial Narrow',Arial,sans-serif;text-transform:uppercase;letter-spacing:.03em}
+/* layout */
+.app{display:grid;grid-template-columns:260px 1fr;min-height:100vh}
+aside{background:var(--bg2);border-right:1px solid var(--line);padding:22px 16px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.brand{display:flex;gap:12px;align-items:center;padding:4px 8px 22px}
+.logo{width:48px;height:48px;border-radius:50%;background:linear-gradient(135deg,var(--red),var(--red2));display:flex;align-items:center;justify-content:center;font-family:Oswald,Arial;font-weight:700;font-size:20px;border:2px solid #3a3a42;flex:0 0 48px}
+.brand b{display:block;font-family:Oswald,Arial;text-transform:uppercase;font-size:18px;line-height:1.1}
+.brand small{color:var(--mute);font-size:12px}
+.nav a{display:flex;gap:12px;align-items:center;padding:13px 14px;border-radius:10px;color:var(--silver);text-decoration:none;font-weight:700;cursor:pointer;margin-bottom:4px}
+.nav a:hover{background:var(--card)}
+.nav a.on{background:linear-gradient(90deg,rgba(227,21,31,.22),rgba(227,21,31,.04));color:#fff;box-shadow:inset 3px 0 0 var(--red)}
+.nav svg{flex:0 0 22px}
+.by{margin-top:auto;color:var(--mute);font-size:13px;padding:8px 14px}.by b{color:#C9A55C}
+main{padding:26px 34px 110px;max-width:1200px;width:100%}
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.top h1{font-family:Oswald,Arial;text-transform:uppercase;font-size:34px;margin:0;line-height:1}
+.top p{margin:4px 0 0;color:var(--mute)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:10px;padding:13px 20px;font-weight:800;cursor:pointer;color:#fff;background:var(--card2);border:1px solid var(--line);font-size:15px}
+.btn.r{background:var(--red);border-color:var(--red);box-shadow:0 10px 24px -12px rgba(227,21,31,.9)}
+.btn.g{background:#1f9d55;border-color:#1f9d55}
+.btn.sm{padding:9px 14px;font-size:14px}
+.tb{display:flex;gap:10px}
+.inst{border:1.5px solid #C9A55C;color:#E9C46A;background:transparent}
+.demo{background:rgba(233,196,106,.1);border:1px solid rgba(233,196,106,.35);color:#E9C46A;font-weight:700;font-size:13px;padding:8px 14px;border-radius:10px;margin-bottom:20px}
+/* cards */
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
+.kpi{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:14px;padding:18px}
+.kpi small{color:var(--mute);font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.06em}
+.kpi b{display:block;font-family:Oswald,Arial;font-size:40px;line-height:1.1;margin-top:6px}
+.kpi.red b{color:#ff4d55}.kpi.ok b{color:var(--ok)}
+.grid2{display:grid;grid-template-columns:1.3fr 1fr;gap:16px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.box h3{margin:0 0 14px;font-family:Oswald,Arial;text-transform:uppercase;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.row{display:flex;align-items:center;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.row:last-child{border:0}
+.row .grow{flex:1;min-width:0}
+.row b{display:block}.row small{color:var(--mute)}
+.av{width:48px;height:48px;border-radius:50%;background:#26262b;border:2px solid #34343b;display:flex;align-items:center;justify-content:center;flex:0 0 48px;position:relative}
+.av svg{width:60%;height:60%}
+.avt{position:absolute;bottom:-7px;left:50%;transform:translateX(-50%);font-size:8px;font-weight:800;background:#2a2a30;border:1px solid #3a3a42;color:#C9CDD4;padding:0 5px;border-radius:10px;white-space:nowrap;letter-spacing:.05em}
+.tag{font-size:12px;font-weight:800;padding:4px 10px;border-radius:20px;white-space:nowrap}
+.tag.ok{background:rgba(46,204,113,.14);color:var(--ok)}
+.tag.late{background:rgba(227,21,31,.16);color:#ff5a61}
+.tag.soon{background:rgba(245,185,66,.14);color:var(--warn)}
+.belt{display:inline-block;width:26px;height:8px;border-radius:3px;vertical-align:middle;margin-right:6px;border:1px solid rgba(255,255,255,.25)}
+/* tools */
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.search{flex:1;min-width:220px;position:relative}
+.search input{width:100%;padding:14px 14px 14px 46px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:#fff}
+.search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%)}
+select,.in{padding:14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:#fff}
+.in:focus,select:focus,.search input:focus{outline:0;border-color:var(--red)}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:9px 16px;border-radius:30px;border:1.5px solid var(--line);background:transparent;color:var(--silver);font-weight:700;cursor:pointer;font-size:14px}
+.chip.on{background:#fff;color:#000;border-color:#fff}
+/* presence */
+.sw{width:54px;height:32px;border-radius:20px;background:#34343b;position:relative;cursor:pointer;flex:0 0 54px;transition:.2s;border:0}
+.sw:after{content:"";position:absolute;left:4px;top:4px;width:24px;height:24px;border-radius:50%;background:#fff;transition:.2s}
+.sw.on{background:var(--ok)}.sw.on:after{left:26px}
+.qrb{display:flex;gap:18px;align-items:center}
+.qr{width:130px;height:130px;background:#fff;border-radius:12px;padding:10px;display:grid;grid-template-columns:repeat(21,1fr);flex:0 0 130px}
+.qr i.b{background:#111}
+/* schedule */
+.sched{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.day b{display:block;text-align:center;font-family:Oswald,Arial;text-transform:uppercase;color:var(--mute);margin-bottom:8px}
+.cls{background:linear-gradient(180deg,#24242a,#1b1b1f);border:1px solid var(--line);border-left:3px solid var(--red);border-radius:10px;padding:10px;margin-bottom:8px;font-size:14px}
+.cls strong{display:block;font-size:15px}.cls small{color:var(--mute)}
+/* carteirinha */
+.cardw{display:grid;grid-template-columns:380px 1fr;gap:24px;align-items:start}
+.idc{border-radius:20px;padding:3px;background:linear-gradient(150deg,#F2F3F5,#8C9098 35%,#E3151F 70%,#5e070b)}
+.idi{border-radius:17px;background:radial-gradient(400px 200px at 80% 0,rgba(227,21,31,.35),transparent),#111113;padding:22px}
+.idh{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.idp{display:flex;gap:16px;align-items:center}
+.idp .av{width:86px;height:86px;flex:0 0 86px}
+.idp b{font-family:Oswald,Arial;text-transform:uppercase;font-size:26px;line-height:1.1;display:block}
+.idf{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.idf div{background:#1b1b1f;border-radius:10px;padding:10px 12px}
+.idf small{display:block;color:var(--mute);font-size:12px;font-weight:700;text-transform:uppercase}
+.idq{display:flex;gap:14px;align-items:center;background:#fff;color:#111;border-radius:12px;padding:12px}
+.idq .qr{width:96px;height:96px;flex:0 0 96px;padding:6px}
+/* modal */
+.mo{position:fixed;inset:0;background:rgba(0,0,0,.75);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+.mo.on{display:flex}
+.mc{background:var(--bg2);border:1px solid var(--line);border-radius:16px;width:100%;max-width:520px;max-height:92vh;overflow:auto;padding:24px;position:relative}
+.mc h3{font-family:Oswald,Arial;text-transform:uppercase;font-size:24px;margin:0 0 16px}
+.fl{display:block;font-weight:800;font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--silver);margin:12px 0 6px}
+.mc .in,.mc select{width:100%}
+.up{display:flex;gap:14px;align-items:center;border:1.5px dashed #3a3a42;border-radius:12px;padding:14px;cursor:pointer}
+.up small{color:var(--mute)}
+.x{position:absolute;right:14px;top:12px;background:#000a;border:0;color:#fff;width:38px;height:38px;border-radius:50%;font-size:22px;cursor:pointer}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#1f9d55;color:#fff;font-weight:800;padding:14px 22px;border-radius:12px;opacity:0;transition:.3s;z-index:90;pointer-events:none}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.view{display:none}.view.on{display:block;animation:fd .35s}
+@keyframes fd{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.bn{display:none}
+.mtop{display:none}
+@media(max-width:900px){
+ .app{grid-template-columns:1fr}aside{display:none}
+ main{padding:16px 16px 110px}
+ .mtop{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--bg2);position:sticky;top:0;z-index:30}
+ .mtop .brand{padding:0}
+ .bn{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;background:rgba(14,14,16,.97);border-top:1px solid var(--line);z-index:40;padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+ .bn a{display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mute);font-size:11px;font-weight:700;padding:6px 0;cursor:pointer}
+ .bn a.on{color:#fff}.bn a.on svg{color:var(--red)}
+ .kpis{grid-template-columns:1fr 1fr}.kpi b{font-size:32px}
+ .grid2,.cardw{grid-template-columns:1fr}
+ .sched{grid-template-columns:repeat(2,1fr)}
+ .top h1{font-size:28px}
+ .top .tb{display:none}
+}
+</style>
+</head>
+<body>
+<div class="mtop"><div class="brand"><div class="logo">CT</div><div><b>CT Leões</b><small>Muay Thai</small></div></div><button class="btn inst sm" type="button" onclick="toast('No celular, o sistema instala como aplicativo')">Instalar</button></div>
+<div class="app">
+<aside>
+ <div class="brand"><div class="logo">CT</div><div><b>CT Leões</b><small>Muay Thai | Campinas</small></div></div>
+ <nav class="nav" id="nav"></nav>
+ <div class="by">Desenvolvido por <b>DayIA</b></div>
+</aside>
+<main>
+ <div class="demo">Demonstração com academia e alunos de exemplo. Na versão final, entra o nome, o logo e as cores de cada academia.</div>
+
+ <!-- INICIO -->
+ <section class="view on" id="v-inicio">
+  <div class="top"><div><h1>Bom dia, professor</h1><p>Resumo da academia hoje</p></div><div class="tb"><button class="btn inst" type="button" onclick="toast('No celular, o sistema instala como aplicativo')">Instalar</button><button class="btn r" type="button" onclick="openAdd()">+ Novo aluno</button></div></div>
+  <div class="kpis">
+   <div class="kpi"><small>Alunos ativos</small><b id="k1">0</b></div>
+   <div class="kpi ok"><small>Presenças hoje</small><b id="k2">0</b></div>
+   <div class="kpi red"><small>Mensalidades atrasadas</small><b id="k3">0</b></div>
+   <div class="kpi"><small>Recebido no mês</small><b id="k4">R$ 0</b></div>
+  </div>
+  <div class="grid2">
+   <div class="box"><h3>Aulas de hoje</h3><div id="today"></div></div>
+   <div class="box"><h3>Mensalidades atrasadas <a class="btn sm" onclick="go('mens')">Ver todas</a></h3><div id="late"></div></div>
+  </div>
+  <div class="box"><h3>Atletas em competição</h3><div id="comp"></div></div>
+ </section>
+
+ <!-- ALUNOS -->
+ <section class="view" id="v-alunos">
+  <div class="top"><div><h1>Alunos</h1><p>Cadastro completo, com foto, graduação e plano</p></div><button class="btn r" type="button" onclick="openAdd()">+ Novo aluno</button></div>
+  <div class="tools"><div class="search"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="q" placeholder="Buscar aluno pelo nome"></div>
+  <select id="fp"><option value="">Todos os planos</option><option>Mensal</option><option>Trimestral</option><option>Kids</option></select></div>
+  <div class="chips" id="fs"><button class="chip on" data-s="">Todos</button><button class="chip" data-s="ok">Em dia</button><button class="chip" data-s="late">Atrasados</button><button class="chip" data-s="soon">Vence logo</button></div>
+  <div class="box" id="list"></div>
+ </section>
+
+ <!-- PRESENCA -->
+ <section class="view" id="v-pres">
+  <div class="top"><div><h1>Presença</h1><p id="pdate"></p></div><select id="pclass"></select></div>
+  <div class="grid2">
+   <div class="box"><h3>Lista da aula <span class="tag ok" id="pcount"></span></h3><div class="search" style="margin-bottom:8px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input id="pq" placeholder="Buscar aluno"></div><div id="plist"></div></div>
+   <div class="box"><h3>Presença pelo QR code</h3><div class="qrb"><div class="qr" id="qr1"></div><div><b>O aluno marca sozinho</b><p style="color:var(--mute);margin:6px 0 0">Deixe este QR code na entrada da academia. O aluno aponta a câmera e a presença entra na hora, sem fila e sem caderno.</p></div></div>
+   <h3 style="margin-top:22px">Frequência do mês</h3><div id="freq"></div></div>
+  </div>
+ </section>
+
+ <!-- MENSALIDADES -->
+ <section class="view" id="v-mens">
+  <div class="top"><div><h1>Mensalidades</h1><p>Quem pagou, quem está atrasado e quanto entrou</p></div></div>
+  <div class="kpis" style="grid-template-columns:repeat(3,1fr)">
+   <div class="kpi ok"><small>Recebido</small><b id="m1"></b></div>
+   <div class="kpi"><small>A receber</small><b id="m2"></b></div>
+   <div class="kpi red"><small>Em atraso</small><b id="m3"></b></div>
+  </div>
+  <div class="chips" id="ms"><button class="chip on" data-s="">Todos</button><button class="chip" data-s="late">Atrasados</button><button class="chip" data-s="soon">A vencer</button><button class="chip" data-s="ok">Pagos</button></div>
+  <div class="box" id="mlist"></div>
+  <p style="color:var(--mute);font-size:14px">O botão "Lembrar" abre a conversa com o aluno no WhatsApp com a mensagem pronta. O envio é feito por você, um de cada vez, sem risco para o seu número.</p>
+ </section>
+
+ <!-- AULAS -->
+ <section class="view" id="v-aulas">
+  <div class="top"><div><h1>Horários</h1><p>Grade de aulas da semana</p></div></div>
+  <div class="sched" id="sched"></div>
+ </section>
+
+ <!-- CARTEIRINHA -->
+ <section class="view" id="v-cart">
+  <div class="top"><div><h1>Área do aluno</h1><p>O que o aluno vê no celular dele</p></div></div>
+  <div class="cardw">
+   <div class="idc"><div class="idi">
+    <div class="idh"><div class="brand" style="padding:0"><div class="logo" style="width:40px;height:40px;flex:0 0 40px;font-size:16px">CT</div><div><b style="font-size:16px">CT Leões</b><small>Carteirinha do aluno</small></div></div><span class="tag ok">Em dia</span></div>
+    <div class="idp"><div class="av" id="cav"></div><div><b>Rafael Moura</b><span style="color:var(--mute)"><span class="belt" style="background:#E3151F"></span>Prajied vermelho</span></div></div>
+    <div class="idf"><div><small>Plano</small><b>Mensal</b></div><div><small>Vencimento</small><b>Dia 10</b></div><div><small>Presenças no mês</small><b>14 aulas</b></div><div><small>Aluno desde</small><b>Março de 2024</b></div></div>
+    <div class="idq"><div class="qr" id="qr2"></div><div><b>Check-in</b><br><small style="color:#555">Mostre este código na entrada para marcar presença</small></div></div>
+   </div></div>
+   <div>
+    <div class="box"><h3>Mensalidade</h3><div class="row"><div class="grow"><b>Janeiro de 2027</b><small>Vence dia 10 | R$ 150,00</small></div><button class="btn g sm" type="button" onclick="toast('Código Pix copiado (demonstração)')">Pagar com Pix</button></div><div class="row"><div class="grow"><b>Dezembro de 2026</b><small>Pago em 08/12</small></div><span class="tag ok">Pago</span></div></div>
+    <div class="box"><h3>Avisos da academia</h3><div class="row"><div class="grow"><b>Revolution Thai | 20 de março</b><small>Atletas interessados em lutar, falar com o professor até 30/01.</small></div></div><div class="row"><div class="grow"><b>Recesso de fim de ano</b><small>Sem aulas de 24/12 a 02/01.</small></div></div></div>
+   </div>
+  </div>
+ </section>
+</main>
+</div>
+<nav class="bn" id="bn"></nav>
+
+<div class="mo" id="add"><div class="mc">
+ <button class="x" type="button" onclick="closeAdd()">×</button>
+ <h3>Novo aluno</h3>
+ <label class="fl">Foto do aluno</label>
+ <label class="up"><input type="file" accept="image/*" hidden><div class="av" style="width:56px;height:56px;flex:0 0 56px">__SIL__</div><div><b>Adicionar foto do aluno</b><br><small>Tire na hora ou escolha da galeria</small></div></label>
+ <label class="fl">Nome completo</label><input class="in" id="an" placeholder="Nome do aluno">
+ <label class="fl">Data de nascimento</label><input class="in" type="date">
+ <label class="fl">WhatsApp</label><input class="in" inputmode="tel" placeholder="(19) 91234-5678">
+ <label class="fl">Responsável (se for menor de idade)</label><input class="in" placeholder="Nome e telefone do responsável">
+ <label class="fl">Plano</label><select id="apl"><option>Mensal | R$ 150</option><option>Trimestral | R$ 400</option><option>Kids | R$ 120</option></select>
+ <label class="fl">Graduação</label><select id="agr"></select>
+ <button class="btn r" style="width:100%;margin-top:18px;padding:16px" type="button" onclick="saveAdd()">Salvar aluno</button>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+var SIL='<svg viewBox="0 0 24 24" fill="#6b6f78"><circle cx="12" cy="8" r="4.2"/><path d="M3.5 21c.8-4.6 4.4-7.2 8.5-7.2s7.7 2.6 8.5 7.2z"/></svg>';
+document.getElementById("add").innerHTML=document.getElementById("add").innerHTML.replace("__SIL__",SIL);
+var I={
+inicio:'<path d="M3 11.5 12 4l9 7.5"/><path d="M5.5 10v10h13V10"/>',
+alunos:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.3-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><circle cx="17.5" cy="9" r="2.6"/><path d="M16.5 14.6c2.6.2 4.4 1.9 5 5"/>',
+pres:'<rect x="4" y="4" width="16" height="17" rx="2"/><path d="M8 2.5v3M16 2.5v3M8.5 13l2.5 2.5 4.5-5"/>',
+mens:'<rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/>',
+aulas:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2"/>',
+cart:'<rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="11" r="2.2"/><path d="M5.8 16c.5-1.6 1.7-2.4 3.2-2.4s2.7.8 3.2 2.4M14.5 10h4M14.5 13.5h3"/>'};
+var NAV=[["inicio","Início"],["alunos","Alunos"],["pres","Presença"],["mens","Mensalidades"],["aulas","Horários"],["cart","Área do aluno"]];
+function ic(k){return '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+I[k]+'</svg>'}
+document.getElementById("nav").innerHTML=NAV.map(function(n){return '<a data-v="'+n[0]+'" class="'+(n[0]=="inicio"?"on":"")+'">'+ic(n[0])+n[1]+'</a>'}).join("");
+document.getElementById("bn").innerHTML=NAV.filter(function(n){return n[0]!="aulas"}).map(function(n){return '<a data-v="'+n[0]+'" class="'+(n[0]=="inicio"?"on":"")+'">'+ic(n[0])+(n[0]=="cart"?"Aluno":n[1])+'</a>'}).join("");
+function go(v){[].forEach.call(document.querySelectorAll(".view"),function(x){x.classList.toggle("on",x.id=="v-"+v)});[].forEach.call(document.querySelectorAll("[data-v]"),function(a){a.classList.toggle("on",a.dataset.v==v)});window.scrollTo(0,0)}
+document.addEventListener("click",function(e){var a=e.target.closest("[data-v]");if(a)go(a.dataset.v)});
+var GR=[["Prajied branco","#f2f2f2"],["Prajied amarelo","#F5C542"],["Prajied verde","#2ECC71"],["Prajied azul","#3B82F6"],["Prajied vermelho","#E3151F"],["Prajied marrom","#8B5A2B"],["Prajied preto","#111"]];
+document.getElementById("agr").innerHTML=GR.map(function(g){return "<option>"+g[0]+"</option>"}).join("");
+var NM=["Rafael Moura","Camila Rocha","Diego Alencar","Júlia Nogueira","Thiago Santana","Larissa Melo","Mateus Prado","Bruno Teles","Gustavo Reis","Vinícius Lima","Ana Beatriz Costa","Felipe Duarte","Marina Souza","Pedro Henrique","Lucas Ferraz","Beatriz Almeida","Caio Ribeiro","Renata Gomes","João Vitor Silva","Sofia Martins"];
+var PL=["Mensal","Mensal","Trimestral","Mensal","Kids","Mensal","Trimestral","Mensal","Mensal","Kids","Mensal","Trimestral","Mensal","Mensal","Mensal","Kids","Mensal","Trimestral","Mensal","Mensal"];
+var ST=["ok","ok","late","ok","soon","ok","ok","late","ok","ok","soon","ok","late","ok","ok","ok","late","ok","soon","ok"];
+var AL=NM.map(function(n,i){return{n:n,p:PL[i],s:ST[i],g:(i*3)%7,f:6+(i*7)%13,v:[10,5,15,20][i%4],comp:i%6==0}});
+var PRICE={Mensal:150,Trimestral:400,Kids:120};
+function brl(v){return "R$ "+Math.round(v).toLocaleString("pt-BR")}
+function av(){return '<div class="av">'+SIL+'<span class="avt">FOTO</span></div>'}
+function stTag(s){return s=="ok"?'<span class="tag ok">Em dia</span>':s=="late"?'<span class="tag late">Atrasado</span>':'<span class="tag soon">Vence logo</span>'}
+function belt(g){return '<span class="belt" style="background:'+GR[g][1]+'"></span>'+GR[g][0]}
+var fS="",mS="";
+function renderList(){var q=document.getElementById("q").value.toLowerCase(),p=document.getElementById("fp").value;
+ var l=AL.filter(function(a){return a.n.toLowerCase().indexOf(q)>=0&&(!p||a.p==p)&&(!fS||a.s==fS)});
+ document.getElementById("list").innerHTML=l.length?l.map(function(a){return '<div class="row">'+av()+'<div class="grow"><b>'+a.n+'</b><small>'+belt(a.g)+' | Plano '+a.p+'</small></div>'+stTag(a.s)+'</div>'}).join(""):'<p style="color:var(--mute)">Nenhum aluno encontrado.</p>'}
+document.getElementById("q").oninput=renderList;document.getElementById("fp").onchange=renderList;
+document.getElementById("fs").onclick=function(e){var c=e.target.closest(".chip");if(!c)return;fS=c.dataset.s;[].forEach.call(this.children,function(x){x.classList.toggle("on",x==c)});renderList()};
+var CL=[["Muay Thai | Iniciante","07:00",["seg","qua","sex"]],["Muay Thai | Avançado","12:00",["seg","ter","qua","qui","sex"]],["Kids","17:00",["ter","qui"]],["Muay Thai | Todos os níveis","19:00",["seg","ter","qua","qui","sex"]],["Equipe de competição","20:30",["seg","qua","sex"]],["Aulão de sábado","10:00",["sab"]]];
+var DS=["seg","ter","qua","qui","sex","sab"],DN={seg:"Segunda",ter:"Terça",qua:"Quarta",qui:"Quinta",sex:"Sexta",sab:"Sábado"};
+document.getElementById("sched").innerHTML=DS.map(function(d){return '<div class="day"><b>'+DN[d]+'</b>'+CL.filter(function(c){return c[2].indexOf(d)>=0}).map(function(c){return '<div class="cls"><strong>'+c[1]+'</strong>'+c[0]+'<br><small>Prof. Wesley</small></div>'}).join("")+'</div>'}).join("");
+document.getElementById("today").innerHTML=CL.slice(0,5).filter(function(c,i){return i!=2}).map(function(c,i){return '<div class="row"><div class="av" style="background:linear-gradient(135deg,#2a2a30,#1a1a1d)"><b style="font-family:Oswald;font-size:14px">'+c[1].slice(0,2)+'h</b></div><div class="grow"><b>'+c[0]+'</b><small>'+c[1]+' | '+[12,8,21,9][i]+' alunos confirmados</small></div></div>'}).join("");
+function renderLate(){document.getElementById("late").innerHTML=AL.filter(function(a){return a.s=="late"}).map(function(a){return '<div class="row">'+av()+'<div class="grow"><b>'+a.n+'</b><small>Venceu dia '+a.v+' | '+brl(PRICE[a.p])+'</small></div><button class="btn sm" type="button" onclick="lembrar(\''+a.n+'\')">Lembrar</button></div>'}).join("")||'<p style="color:var(--mute)">Ninguém atrasado.</p>'}
+document.getElementById("comp").innerHTML=AL.filter(function(a){return a.comp}).map(function(a){return '<div class="row">'+av()+'<div class="grow"><b>'+a.n+'</b><small>'+belt(a.g)+'</small></div><span class="tag soon">Revolution Thai | 20/03</span></div>'}).join("");
+function lembrar(n){toast("Abre o WhatsApp de "+n.split(" ")[0]+" com a mensagem pronta")}
+function renderMens(){var rec=0,ar=0,lt=0;AL.forEach(function(a){var v=PRICE[a.p];if(a.s=="ok")rec+=v;else if(a.s=="late")lt+=v;else ar+=v});
+ document.getElementById("m1").textContent=brl(rec);document.getElementById("m2").textContent=brl(ar);document.getElementById("m3").textContent=brl(lt);
+ document.getElementById("k4").textContent=brl(rec);document.getElementById("k3").textContent=AL.filter(function(a){return a.s=="late"}).length;document.getElementById("k1").textContent=AL.length;
+ var l=AL.filter(function(a){return !mS||a.s==mS});
+ document.getElementById("mlist").innerHTML=l.map(function(a,i){var idx=AL.indexOf(a);return '<div class="row">'+av()+'<div class="grow"><b>'+a.n+'</b><small>Plano '+a.p+' | vence dia '+a.v+' | '+brl(PRICE[a.p])+'</small></div>'+stTag(a.s)+(a.s!="ok"?' <button class="btn sm" type="button" onclick="lembrar(\''+a.n+'\')">Lembrar</button> <button class="btn g sm" type="button" onclick="pago('+idx+')">Pago</button>':'')+'</div>'}).join("");renderLate()}
+function pago(i){AL[i].s="ok";renderMens();renderList();toast("Pagamento de "+AL[i].n.split(" ")[0]+" registrado")}
+document.getElementById("ms").onclick=function(e){var c=e.target.closest(".chip");if(!c)return;mS=c.dataset.s;[].forEach.call(this.children,function(x){x.classList.toggle("on",x==c)});renderMens()};
+var PR={};
+document.getElementById("pclass").innerHTML=CL.map(function(c,i){return '<option value="'+i+'">'+c[1]+' | '+c[0]+'</option>'}).join("");document.getElementById("pclass").value="3";
+function renderPres(){var q=document.getElementById("pq").value.toLowerCase();var k=document.getElementById("pclass").value;PR[k]=PR[k]||AL.map(function(a,i){return i%3!=1});
+ document.getElementById("plist").innerHTML=AL.map(function(a,i){if(a.n.toLowerCase().indexOf(q)<0)return "";return '<div class="row">'+av()+'<div class="grow"><b>'+a.n+'</b><small>'+belt(a.g)+'</small></div><button class="sw'+(PR[k][i]?" on":"")+'" type="button" data-pi="'+i+'" aria-label="Presença"></button></div>'}).join("");
+ var c=PR[k].filter(Boolean).length;document.getElementById("pcount").textContent=c+" presentes";document.getElementById("k2").textContent=c}
+document.getElementById("plist").onclick=function(e){var s=e.target.closest("[data-pi]");if(!s)return;var k=document.getElementById("pclass").value;PR[k][+s.dataset.pi]=!PR[k][+s.dataset.pi];renderPres()};
+document.getElementById("pq").oninput=renderPres;document.getElementById("pclass").onchange=renderPres;
+document.getElementById("pdate").textContent="Hoje, "+new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
+document.getElementById("freq").innerHTML=AL.slice().sort(function(a,b){return b.f-a.f}).slice(0,5).map(function(a){return '<div class="row"><div class="grow"><b>'+a.n+'</b><div style="height:8px;background:#26262b;border-radius:6px;margin-top:6px"><div style="height:8px;border-radius:6px;background:linear-gradient(90deg,var(--red2),var(--red));width:'+(a.f/18*100)+'%"></div></div></div><b class="os" style="font-size:20px">'+a.f+'</b></div>'}).join("");
+function qr(el,seed){var h="";for(var y=0;y<21;y++)for(var x=0;x<21;x++){var f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);var b=f?((x%6==0||y%6==0||(x>1&&x<5&&y>1&&y<5)||(x>15&&x<19&&y>1&&y<5)||(x>1&&x<5&&y>15&&y<19)||x==20&&y<7||y==20&&x<7||x==14&&y<7||y==14&&x<7)&&!(x==6&&y>6)):((x*seed+y*13+x*y)%3==0);h+='<i class="'+(b?"b":"")+'"></i>'}el.innerHTML=h}
+qr(document.getElementById("qr1"),7);qr(document.getElementById("qr2"),11);
+document.getElementById("cav").innerHTML=SIL+'<span class="avt">FOTO DO ALUNO</span>';
+function openAdd(){document.getElementById("add").classList.add("on")}
+function closeAdd(){document.getElementById("add").classList.remove("on")}
+document.getElementById("add").onclick=function(e){if(e.target.id=="add")closeAdd()};
+function saveAdd(){var n=document.getElementById("an").value.trim()||"Novo aluno";AL.unshift({n:n,p:document.getElementById("apl").value.split(" |")[0],s:"ok",g:document.getElementById("agr").selectedIndex,f:0,v:10});closeAdd();renderList();renderMens();renderPres();go("alunos");toast("Aluno salvo!")}
+var tt;function toast(m){var t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(tt);tt=setTimeout(function(){t.classList.remove("on")},2300)}
+renderList();renderMens();renderPres();
+</script>
+</body>
+</html>
