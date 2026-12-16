@@ -139,6 +139,10 @@ footer b{color:#C9A55C}
 .lt2 .verd.ok{background:#E8F7EE;color:#137a3f}.lt2 .verd.wa{background:#FBF3DF;color:#8A6A2A}.lt2 .verd.no{background:#FDECEC;color:#b3121a}
 .lgph{display:flex;flex-direction:column;align-items:center;gap:4px;max-width:150px;margin:0 auto 12px;border:1.5px dashed #C3C7CE;border-radius:8px;padding:10px 6px;color:#7d828b}
 .lgph small{font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.lt .flt .in{background:#fff;color:#141414;border-color:#D9DCE2}
+.lt .plan>div{background:#141416;color:#fff}.lt .plan h3{color:#fff}
+.lt .ath h3{color:#fff}.lt .ath{box-shadow:0 24px 40px -28px rgba(0,0,0,.55)}
+.ev .lgph{border-color:#4a4a52;color:#9aa0a8}
 </style>
 </head>
 <body>
@@ -156,13 +160,13 @@ footer b{color:#C9A55C}
  <div class="stats"><div><b>1.248</b><span>Atletas</span></div><div><b>3.917</b><span>Lutas registradas</span></div><div><b>64</b><span>Eventos credenciados</span></div></div>
 </div></section>
 
-<section class="sec" id="atletas"><div class="wrap">
+<section class="sec lt" id="atletas"><div class="wrap">
  <div class="sh"><div><div class="k">Atletas</div><h2>Consulte o cartel</h2></div><p>Clique no atleta para ver todas as lutas, com evento, data, adversário e resultado.<br><span class="exn" style="margin-top:10px">Atletas de exemplo, só para demonstração</span></p></div>
  <div class="flt"><select class="in" id="fc"><option value="">Todas as categorias</option></select><select class="in" id="fl"><option value="">Todos os níveis</option><option>Amador</option><option>Semi-pro</option><option>Profissional</option></select><select class="in" id="fe"><option value="">Todas as equipes</option></select></div>
  <div class="grid" id="ag"></div>
 </div></section>
 
-<section class="sec lt2" id="casar"><div class="wrap">
+<section class="sec" id="casar"><div class="wrap">
  <div class="sh"><div><div class="k">Para os eventos</div><h2>Casar luta</h2></div><p>Escolha dois atletas e veja lado a lado se a luta é equilibrada: cartel, categoria, nível e se estão liberados para lutar.</p></div>
  <div class="cs"><select class="in" id="ca"></select><div class="csvs">VS</div><select class="in" id="cb"></select></div>
  <div class="cmp" id="cmp"></div>
@@ -177,7 +181,7 @@ footer b{color:#C9A55C}
  </div>
 </div></section>
 
-<section class="sec lt" id="eventos"><div class="wrap">
+<section class="sec alt" id="eventos"><div class="wrap">
  <div class="sh"><div><div class="k">Eventos credenciados</div><h2>Quem lança os resultados</h2></div><p>Eventos de todo o estado de São Paulo, e depois do Brasil.<br><span class="exn" style="margin-top:10px">Lista de exemplo</span></p></div>
  <div class="evs">
   <div class="ev"><span class="lgph"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2.5"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><small>Logo do evento</small></span><b>Revolution Thai</b><small>Campinas, SP</small></div>
@@ -187,7 +191,7 @@ footer b{color:#C9A55C}
  </div>
 </div></section>
 
-<section class="sec alt" id="planos"><div class="wrap">
+<section class="sec lt" id="planos"><div class="wrap">
  <div class="sh"><div><div class="k">Planos</div><h2>Para eventos e atletas</h2></div><p>Valores definidos por vocês.</p></div>
  <div class="plans">
   <div class="plan"><div><div class="k">Para eventos</div><h3 style="margin-top:8px">Evento credenciado</h3><ul><li>Consulta ilimitada de cartel antes de fechar as lutas</li><li>Lançamento dos resultados pelo celular</li><li>Selo de evento credenciado no site</li><li>Página do evento com todos os cards</li></ul><a class="btn g" href="#area">Credenciar evento</a></div></div>
