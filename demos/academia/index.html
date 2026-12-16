@@ -136,6 +136,38 @@ body{background:radial-gradient(1200px 500px at 70% -10%,rgba(201,165,92,.10),tr
 aside{background:linear-gradient(180deg,#111112,#0c0c0d)}
 .brand b{color:#fff}
 .demo{border-color:rgba(201,165,92,.35)}
+
+/* equilibrio: area principal clara */
+.app main{background:#F3F4F6;color:#141414;min-height:100vh;max-width:none}
+.app main>section,.app main>.demo{max-width:1150px}
+.top h1{background:none;-webkit-background-clip:initial;background-clip:initial;color:#141414}
+.top p{color:#4a4d55}
+.box,.kpi{background:#fff;border:1px solid #E3E5EA;box-shadow:0 18px 36px -28px rgba(0,0,0,.35);color:#141414}
+.kpi small{color:#5d6169}.kpi b{color:#141414}.kpi.ok b{color:#1f9d55}.kpi.red b{color:#d6363e}
+.kpi:after{background:radial-gradient(rgba(201,165,92,.22),transparent 70%)}
+.box h3{color:#141414}
+.row{border-color:#ECEEF2}.row small{color:#5d6169}
+.av{background:#EEF0F3;border-color:#DADDE3}.av svg{fill:#9aa0a8}
+.avt{background:#fff;border-color:#DADDE3;color:#5d6169}
+.btn{background:#fff;color:#141414;border-color:#DADDE3}
+.btn.r{color:#141414}.btn.g{color:#fff}
+.inst{background:#141414;color:#E9C46A;border-color:#141414}
+.search input,select,.in{background:#fff;color:#141414;border-color:#DADDE3}
+.search svg{stroke:#141414}
+.chip{border-color:#CDD1D8;color:#2a2d33}.chip.on{background:#141414;color:#E9C46A;border-color:#141414}
+.sw{background:#D5D8DE}
+.cls{background:#fff;border-color:#E3E5EA;color:#141414}.cls small{color:#5d6169}
+.day b{color:#5d6169}
+.demo{background:#FBF3DF;border-color:#E3CF9C;color:#7A5C1E}
+.freqbar{background:#ECEEF2}
+.tag.ok{background:#E8F7EE;color:#137a3f}.tag.late{background:#FDECEC;color:#b3121a}.tag.soon{background:#FBF3DF;color:#8A6A2A}
+.idi{color:#fff}.idi .av{background:#26262b;border-color:#3a3528}.idi .avt{background:#2a2a30;border-color:#3a3a42;color:#C9CDD4}
+.idf div{color:#fff}
+p[style*="--mute"]{color:#5d6169!important}
+.mc{background:#fff;color:#141414}.mc .fl{color:#3f434a}.mc .up{border-color:#CDD1D8}.mc .up small{color:#5d6169}
+.av[style] b{color:#E9C46A}
+.mtop .inst{border:1.5px solid #C9A55C}
+@media(max-width:900px){.app main{min-height:auto}}
 </style>
 </head>
 <body>
@@ -293,7 +325,7 @@ function renderPres(){var q=document.getElementById("pq").value.toLowerCase();va
 document.getElementById("plist").onclick=function(e){var s=e.target.closest("[data-pi]");if(!s)return;var k=document.getElementById("pclass").value;PR[k][+s.dataset.pi]=!PR[k][+s.dataset.pi];renderPres()};
 document.getElementById("pq").oninput=renderPres;document.getElementById("pclass").onchange=renderPres;
 document.getElementById("pdate").textContent="Hoje, "+new Date().toLocaleDateString("pt-BR",{weekday:"long",day:"numeric",month:"long"});
-document.getElementById("freq").innerHTML=AL.slice().sort(function(a,b){return b.f-a.f}).slice(0,5).map(function(a){return '<div class="row"><div class="grow"><b>'+a.n+'</b><div style="height:8px;background:#26262b;border-radius:6px;margin-top:6px"><div style="height:8px;border-radius:6px;background:linear-gradient(90deg,#8A6A2A,#E6C77A);width:'+(a.f/18*100)+'%"></div></div></div><b class="os" style="font-size:20px">'+a.f+'</b></div>'}).join("");
+document.getElementById("freq").innerHTML=AL.slice().sort(function(a,b){return b.f-a.f}).slice(0,5).map(function(a){return '<div class="row"><div class="grow"><b>'+a.n+'</b><div class="freqbar" style="height:8px;border-radius:6px;margin-top:6px"><div style="height:8px;border-radius:6px;background:linear-gradient(90deg,#8A6A2A,#E6C77A);width:'+(a.f/18*100)+'%"></div></div></div><b class="os" style="font-size:20px">'+a.f+'</b></div>'}).join("");
 function qr(el,seed){var h="";for(var y=0;y<21;y++)for(var x=0;x<21;x++){var f=(x<7&&y<7)||(x>13&&y<7)||(x<7&&y>13);var b=f?((x%6==0||y%6==0||(x>1&&x<5&&y>1&&y<5)||(x>15&&x<19&&y>1&&y<5)||(x>1&&x<5&&y>15&&y<19)||x==20&&y<7||y==20&&x<7||x==14&&y<7||y==14&&x<7)&&!(x==6&&y>6)):((x*seed+y*13+x*y)%3==0);h+='<i class="'+(b?"b":"")+'"></i>'}el.innerHTML=h}
 qr(document.getElementById("qr1"),7);qr(document.getElementById("qr2"),11);
 document.getElementById("cav").innerHTML=SIL+'<span class="avt">FOTO DO ALUNO</span>';
